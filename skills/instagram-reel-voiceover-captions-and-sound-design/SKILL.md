@@ -108,3 +108,10 @@ ffmpeg -i master.wav -af ebur128=peak=true -f null -
 - Every word intelligible on a phone speaker at ~30% volume; music never masks speech.
 - Captions match the spoken words exactly, appear with the words, and sit in the safe zone on rendered frames.
 - SFX land on their visual events; no clipping; no unintended silence gaps; loudness measured, not guessed.
+
+## Non-Negotiable Karaoke Caption, Sync & SFX Guardrails
+
+- **Shared typographic baseline:** Always render every word in a caption line on a single shared baseline (e.g., Pillow `anchor="ls"` with `font.getmetrics()` ascent/descent). Never offset individual words by their own bounding-box top (`bb[1]`), which causes vertical jumping between tall and short words.
+- **High-contrast active highlight:** Render the active spoken word in bright amber (`#FBBF24`) directly on an 85–90% opaque dark plate (`#0F172A`). Never draw a semi-transparent colored fill rectangle on an RGBA Pillow `ImageDraw` canvas (it replaces pixels instead of alpha-blending and creates unreadable yellow-on-yellow boxes).
+- **Pause-anchored word timing:** When `faster-whisper` is unavailable, run 10 ms RMS energy VAD on each beat WAV to detect internal silence islands (`>140 ms`) and align script clauses to actual speech islands before distributing word timestamps so `<short pause>` beats never drift.
+- **Layered UI foley SFX:** Avoid bare single sine-wave beeps. Layer harmonic overtones, short attack transients, and subtle stereo panning, high-passed at 160 Hz, before sidechain ducking and two-pass `loudnorm` (`I=-14`, `TP=-1.5`).

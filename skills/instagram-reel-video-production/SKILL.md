@@ -101,3 +101,29 @@ Check:
 - Cover reads correctly in the 3:4 grid simulation.
 
 Fix, re-render and re-check until clean. Deliver the MP4, the cover, the QC sheets, and a short technical summary (duration, resolution, fps, loudness).
+
+## Non-Negotiable Layout, Animation & Visual QC Guardrails
+
+### 1. Three-Band Zero-Overlap Layout Architecture (1080×1920)
+Never overlay text directly onto raw full-height generated plates without checking illustration bounds. Enforce three non-overlapping horizontal bands all centered on the Instagram safe-zone midpoint (`x = 495`, inside `x 90–900, y 250–1440`):
+- **Top Headline Band (`y 255–485`):** Category pill (`y 258–314`) + neo-brutalist headline card (`y 330–476`, ≤6 words, max 2 lines).
+- **Middle Illustration Stage (`x 95–895, y 505–1135`, center `(495, 820)`):** Extract foreground artwork from each generated plate (removing uniform background) and scale proportionally to fit strictly inside `770×600 px` centered at `(495, 820)`. This prevents any collision between headlines, illustrations, captions, and footers and eliminates horizontal offset between art and UI overlays.
+- **Lower Caption & Footer Band (`y 1175–1432`):** Burned-in karaoke captions at `y 1185–1345`; optional end-card footer pill at `y 1372–1428`.
+
+### 2. True Motion Graphics Over Flat Slideshows
+Ken Burns zooms/pans alone are not sufficient. Every scene must combine:
+- Spring-eased entrance transitions (`ease_out_back`) on beat changes, and
+- Subject-specific layered animations tied to the storyboard (e.g., expanding soundwave rings, traveling data dots, live equalizer bars, blinking live indicators, falling drips, SFX-synced stamped crosses, pulsing halos, twinkling sparkles, spring-popping checkmarks, and callback arrow pulses).
+
+### 3. Export Quality & Drive Upload Balance
+- Target `libx264` `yuv420p`, `30 fps`, `-preset slow -tune animation`, `-crf 18–21`, `AAC 48 kHz 192 kbps`, `-movflags +faststart`.
+- Do not degrade flat-illustration Reels past CRF 21 unless explicitly required by a platform size cap.
+
+### 4. Mandatory Visual QC Gate Before Upload
+Before delivering or uploading any rendered Reel to Drive, extract and visually inspect:
+1. Full `6×4` contact sheet (`fps=0.55,scale=216:-1,tile=6x4`).
+2. Frame 0 (verify full hook card + motion, zero black frames).
+3. Full-resolution frames of at least 3 dense scenes (multi-card scene, checklist scene, and end card with footer) to confirm:
+   - Zero overlap between headlines, illustrations, captions, and footer.
+   - Flat horizontal caption baselines and high-contrast amber active words.
+   - Zero AI watermarks, stray generated text, or off-center UI elements.
