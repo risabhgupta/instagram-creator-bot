@@ -62,3 +62,50 @@ RECOMMENDED NEXT POST
   Runner-ups: ...
 ```
 Nothing is posted. This produces a researched recommendation and ideas only.
+
+## 7. Reel Teardown & Comment-Mining Playbook
+Use this after the outlier scan (section 3) to turn top Reels into new ideas. It works for any niche.
+
+### 7.1 Traverse top Reels in and next to your niche
+1. Build a watch list of 6-12 accounts: direct competitors, adjacent niches with the same audience, and 2-3 bigger accounts for format only.
+2. On each account, open the Reels tab and sort by what stands out: pinned Reels, the most-viewed recent Reels, and anything above 3x that account's median (section 3). Aim for 20-40 Reels per teardown session.
+3. Also check adjacent formats that travel between niches: "how it works" explainers, myth-vs-fact, before/after, POV sketches, ranking/tier lists, and reaction formats.
+4. If Instagram hides counts or needs a login, use public YouTube Shorts or TikTok pages as a second corpus. Browse at human speed; do not scrape at volume.
+
+### 7.2 Reverse-engineer each outlier
+Fill one row per Reel:
+
+| Account | Outlier x | Hook (spoken) | First on-screen text | Visual device in 0-2 s | Pattern interrupts (when) | Open loops | Payoff | Share/save trigger | Length | CTA |
+|---|---|---|---|---|---|---|---|---|---|---|
+
+- **Hook:** write it verbatim and label its formula (recognition, bad news up front, expectation vs reality, reaction, contrarian, question, deadline).
+- **Visual device:** what moves or changes in frame 1 (object in motion, split screen, zoom, unexpected prop, text pop).
+- **Share trigger:** who would send this to whom, and why (see the matrix below).
+- Keep the formula, not the script, footage, voice or edit. Credit the source account for every example and never invent view counts.
+
+### 7.3 Mine comments for the next posts
+Spend about 10 minutes per strong Reel (yours and outliers) reading the top comments with a "what next?" lens. Sort comments into:
+- **Questions** ("How does X work?", "What about Y?") -> explainer or FAQ Reels. Open the follow-up by quoting the question on screen ("You asked: ...").
+- **Requests for more** ("Part 2?", "Do one for beginners") -> sequels and series.
+- **Objections and corrections** ("That's not true for ...") -> myth-busting or nuance posts; verify before using.
+- **Personal stories** ("This happened to my mom") -> relatability angles and Story polls.
+- **Tags of friends** -> proof of a share trigger; note which kind of person gets tagged.
+Track repeats: a question asked 3+ times across posts outranks a one-off.
+
+### 7.4 The 4-Pillar Share-Trigger Matrix
+Tag every candidate idea with its main pillar (and a second if it has one). Ideas with no pillar usually get likes but few sends.
+
+| Pillar | Why people send it | Example shape (any niche) | Best ask |
+|---|---|---|---|
+| **Identity / Relatability** | "This is so us / so you" | "When you're the kind of person who ..." ; expectation vs reality | "Send this to the friend who ..." |
+| **Utility / Warning** | Protects or helps someone specific | A scam alert, a hidden setting, a checklist before a deadline | "Send this to your parents / family group" or "Save this" |
+| **Debate / Hot Take** | Invites a side | Contrarian claim, "Is X worth it?", a rule that affects everyone | "Agree or disagree? Comment" (pinned debate comment) |
+| **Aha / How-It-Works** | Makes the sender look smart | The hidden mechanism behind an everyday thing | "Save this" + "Send to the curious one" |
+
+Recognition-style openings ("when you're...", "you know that feeling when...", expectation vs reality, bad news up front) tend to beat generic "how to" openings; in a 2026 study of 231,626 Reels, recognition hooks beat instructional hooks by about 25% against each account's own median (Trender, Sep 2026). Wrap lessons in a situation the viewer recognises.
+
+### 7.5 Idea bank upkeep
+- Keep a running idea bank file with: title, format, score (/25 from section 5), 0-2 s hook, visual mechanism, save/share trigger, pillar, and source/angle.
+- Group ideas into tiers: timely/trending, high-share warning/utility, high-save how-it-works.
+- Re-score timely ideas each research pass; drop or refresh anything already posted or past its deadline.
+- Record which pillars and hook formulas the account's own winners used, so the bank learns from results.

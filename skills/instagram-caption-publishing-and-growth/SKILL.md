@@ -68,3 +68,37 @@ Compare against the account's own median, state the sample, and propose one conc
 
 ## Deliver
 Copy-ready caption, pinned comment, alt text, checklist results, live post URL, verification screenshot, and later an Insights readout with next-post recommendations.
+
+## 7. Delivery & Distribution Accelerator
+Use after the post is prepared. Publishing and any comment or Story posted in the owner's name still need the owner's approval (section 4).
+
+### 7.1 Trial Reels testing ladder (eligible accounts)
+Trial Reels are shown to non-followers first and do not appear on the profile grid until shared more widely. Availability depends on account type and follower thresholds, so check the option in the app.
+1. **Hypothesis:** write what you are testing (e.g. recognition hook vs news hook, 20 s vs 40 s cut, cover A vs cover B). Change one variable per trial.
+2. **Trial:** publish the variant as a Trial Reel.
+3. **Read (~24 h):** compare views, likes, comments and shares with earlier trials and the account median. Look at skip/hold in the first seconds if Insights shows it.
+4. **Decide:** share a clear winner to followers and the grid; re-cut losers (new hook or first frame) and trial again; drop ideas that lose twice.
+5. **Log** each trial's variable and result so future hooks are chosen from evidence.
+
+### 7.2 First-hour velocity protocol
+- **Minute 0-5:** verify the live post, then post and pin a debate-style starter comment (a question with two defensible sides, e.g. "Would you trust this, or is it overreach?").
+- **Minute 0-15:** share the post to Stories with a bridge: one line of context plus a poll, quiz or slider sticker that sends viewers back to the Reel.
+- **First 60 minutes:** reply to early comments with substance (answer, follow-up question, or "good point, here's why"). Heart genuine comments. Never post spammy or automated replies.
+- **Same day:** note recurring questions for comment-mined follow-ups.
+
+### 7.3 Sends-per-reach optimisation checklist
+Sends (shares) per reach are a key signal for reaching people who do not follow the account.
+- [ ] The payoff is useful or meaningful to one specific person the viewer knows.
+- [ ] The ask names that person ("Send this to the friend who always ...") and appears once, at the payoff.
+- [ ] The idea maps to a share pillar: identity/relatability, utility/warning, debate/hot take, or aha/how-it-works.
+- [ ] On-screen text is understandable with sound off, so a forwarded Reel still makes sense.
+- [ ] Caption line 1 supports the send or save rather than repeating the hook.
+- [ ] Original footage/edit, no other app's watermark, not a repost.
+- [ ] After 24-72 h, compare sends per reach with the account median; low sends with good retention means reframe the payoff and CTA.
+
+### 7.4 Carousel-after-Reel follow-up cadence
+1. **Day 0:** publish the Reel.
+2. **Day 1-3:** publish a companion carousel that turns the Reel into a saveable sequence (steps, checklist, timeline, myth vs fact). Link them: mention the carousel in a Story, and point carousel readers to the Reel.
+3. **Day 3-7:** use comment questions from the Reel for a Part 2 Reel or FAQ carousel.
+4. **Weekly:** review which pairing (Reel alone vs Reel + carousel) produced more saves, sends and follows, and repeat the better pattern.
+Keep each piece original in format; do not re-upload the same video.
