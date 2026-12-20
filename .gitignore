@@ -1,0 +1,32 @@
+# OS
+.DS_Store
+Thumbs.db
+
+# Editors
+.vscode/
+.idea/
+*.swp
+
+# Secrets and local config
+.env
+.env.*
+*.pem
+*.key
+credentials*.json
+token*.json
+
+# Media and generated output (keep Drive content packs out of the repo)
+*.mp4
+*.mov
+*.wav
+*.mp3
+*.png
+*.jpg
+*.jpeg
+output/
+downloads/
+
+# Tooling
+node_modules/
+__pycache__/
+.venv/
