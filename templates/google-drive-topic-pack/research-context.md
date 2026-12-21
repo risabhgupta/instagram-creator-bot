@@ -12,6 +12,8 @@
 
 {{One paragraph: why this topic is the strongest next post for this account.}}
 
+**Locked nameable topic (Your Algorithm):** {{one short noun phrase a viewer could add in Your Algorithm}}
+
 **Trend signals ({{DATE RANGE}}):**
 - **{{DATE}}:** {{Signal: news, announcement, seasonal moment, trending search or viral post}} ({{SOURCE}})
 - **{{DATE}}:** {{Signal}} ({{SOURCE}})

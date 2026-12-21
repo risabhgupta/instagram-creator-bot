@@ -14,7 +14,7 @@ Produce a finished, checked 9:16 Reel from a script/storyboard.
 | Frame rate | 30 fps (60 fps only if the motion style needs it) |
 | Video | H.264, yuv420p, CRF ~18, MP4 with `-movflags +faststart` |
 | Audio | AAC, 48 kHz, stereo (or mono voice), ~192 kbps |
-| Length | 15-45 s typical |
+| Length | 15-45 s typical; 45-60 s explainers are valid when they outperform same-length peers |
 | Loudness | about -14 LUFS integrated, true peak at or below -1 dBTP |
 
 ## Safe zones (1080x1920)
@@ -43,7 +43,8 @@ Cover / profile grid: the grid shows a 3:4 tile, i.e. the middle 1080x1440 of a 
 - Scene boundaries, caption cues and visual triggers follow the real audio, not the script's estimates.
 
 ## 3. Visual rules
-- Frame 0 already shows the full hook text and motion; no blank or fade-in intro.
+- Frame 0 already shows the full hook text and motion; no blank or fade-in intro. Frame 0 and the cover must also earn an Explore tap to full-screen.
+- A small in-video beat progress counter (for example `03 / 10`) is allowed. Do not burn in episode/issue numbering (`#06`, `Ep 7`).
 - One focal point per scene; change the frame every beat.
 - Continuous, purposeful motion (push-ins, parallax, progressive reveals) rather than static slides.
 - Type: bold sans-serif (700+), high contrast (white with dark outline/shadow or a boxed panel). Headline large (on 1080 width, roughly 80 px+), body captions roughly 48-64 px. Minimum supporting text ~44 px.
