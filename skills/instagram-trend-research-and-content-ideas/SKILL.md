@@ -1,6 +1,6 @@
 ---
 name: Instagram Trend Research and Content Ideas
-description: "Use when deciding what to post next on Instagram (Reel, carousel or post): research what is trending and what is working in a niche, rank evidence by outlier performance, and turn it into a shortlist of specific content ideas with angles."
+description: "Use when deciding what to post next on Instagram (Reel, carousel or post): research what is trending and what is working in a niche, rank evidence by outlier performance, lock one nameable topic for Your Algorithm matching, and turn it into a shortlist of specific content ideas with angles."
 ---
 
 # Instagram Trend Research and Content Ideas
@@ -41,6 +41,14 @@ Score each candidate 1-5 on: trend momentum/timeliness, niche fit and audience u
 
 Choose format by the idea: motion, a payoff that must be seen, or a quick explainer -> Reel. Sequence that people re-read or screenshot (steps, checklist, framework) -> carousel. One strong image or quote -> static post.
 
+### 5.1 Lock one nameable topic (Your Algorithm)
+Instagram's *Your Algorithm* has been live globally across Feed, Reels and Explore since June 2026. Viewers can see the topics Instagram associates with them, add topics they want more of, and remove ones they want less of. Changes apply across all three surfaces as one system. Recommended posts can even carry a topic label such as "From Running" or "From Street Style".
+
+- Lock each recommended post to **one clear, nameable topic** a person could type or tap (for example "budget travel tips", "beginner strength training", "weeknight pasta"). Two topics on one post split the match.
+- Write that topic as a short noun phrase. Avoid vibes ("cozy", "aesthetic") and formats ("Reel ideas") as the topic name.
+- Plan the same topic so it is recoverable from the spoken hook, the first on-screen text, caption search phrases and alt text. Viewers who opted into that topic in *Your Algorithm* then get matched reliably.
+- Record the locked topic in the recommendation output and pass it to scripting, captioning and publishing.
+
 ## 6. Output
 ```
 TREND SCAN  ·  <date>  ·  sources: <n>
@@ -56,6 +64,7 @@ OUTLIERS IN NICHE (multiple x account median)
 
 RECOMMENDED NEXT POST
   Topic: ...
+  Locked nameable topic (Your Algorithm): <one short noun phrase>
   Hook angle: "<a line the creator could say tomorrow>"
   Format and length: ...
   Key facts to verify / sources: <urls>
@@ -105,7 +114,7 @@ Tag every candidate idea with its main pillar (and a second if it has one). Idea
 Recognition-style openings ("when you're...", "you know that feeling when...", expectation vs reality, bad news up front) tend to beat generic "how to" openings; in a 2026 study of 231,626 Reels, recognition hooks beat instructional hooks by about 25% against each account's own median (Trender, Sep 2026). Wrap lessons in a situation the viewer recognises.
 
 ### 7.5 Idea bank upkeep
-- Keep a running idea bank file with: title, format, score (/25 from section 5), 0-2 s hook, visual mechanism, save/share trigger, pillar, and source/angle.
+- Keep a running idea bank file with: title, locked nameable topic, format, score (/25 from section 5), 0-2 s hook, visual mechanism, save/share trigger, pillar, and source/angle.
 - Group ideas into tiers: timely/trending, high-share warning/utility, high-save how-it-works.
 - Re-score timely ideas each research pass; drop or refresh anything already posted or past its deadline.
 - Record which pillars and hook formulas the account's own winners used, so the bank learns from results.

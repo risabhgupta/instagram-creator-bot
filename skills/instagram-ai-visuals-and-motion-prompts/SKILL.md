@@ -9,7 +9,7 @@ Produce scene images, consistent characters and animated clips for Instagram con
 
 ## 1. Lock the visual system first
 Write a short style bible before generating anything and reuse it verbatim in every prompt:
-- Style family and render look (e.g. bright 3D clay render, flat vector, editorial photo, paper collage).
+- Style family and render look (e.g. bright 3D clay render, flat vector, editorial photo, paper collage). High-contrast light editorial and neo-brutalist grid styles work alongside dark styles, so the palette can vary by topic while type, layout and cover system stay recognisable.
 - Palette with hex codes, lighting (direction, softness, colour temperature), background treatment.
 - Line/shape language, texture, camera feel.
 - Recurring mascot/character description (see section 3).
@@ -41,8 +41,9 @@ Describe what IS present rather than what is absent; keep negatives for clean ex
 AI text is unreliable, especially small text. Default workflow:
 - Generate plates with "no text, no letters, no numbers, no signage" and reserve **clean negative space** where overlays go: top third or centre band inside the safe zone.
 - Add all headlines, labels, captions and the handle afterwards as real graphic layers (HTML/CSS, design tool, or video renderer) so spelling, fonts and brand are exact.
+- A small in-video beat progress counter (for example `03 / 10`) may be added later as a scene indicator. Do not generate or overlay episode/issue numbering (`#06`, `Ep 7`) on plates, covers or hook cards.
 - If text must be generated in-image (rare), use a higher-resolution setting and a model strong at typography, keep it to a few words, and proofread every letter at full size.
-Reel safe zone for overlays on 1080x1920: roughly x 90-900, y 250-1440. Cover text must also sit inside the 3:4 grid crop (rows ~280-1640).
+Reel safe zone for overlays on 1080x1920: roughly x 90-900, y 250-1440. Cover text must also sit inside the 3:4 grid crop (rows ~280-1640). The cover and first frame are also the Explore tap target: keep the topic readable at thumbnail size.
 
 ## 5. Animate stills (image-to-video)
 Lock identity, framing, aspect ratio and composition in the still first. The motion prompt then describes only motion, not what is already in the image.

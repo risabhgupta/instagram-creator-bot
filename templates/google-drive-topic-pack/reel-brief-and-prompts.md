@@ -12,6 +12,7 @@
 {{Two or three short paragraphs explaining the topic accurately.}}
 
 **The core story, in one line:** {{one sentence}}
+**Locked nameable topic (Your Algorithm):** {{one short noun phrase, used in spoken audio, on-screen text, caption and alt text}}
 
 ### Why it's trending right now ({{DATE}})
 - **{{DATE}}:** {{signal + source}}
@@ -21,12 +22,14 @@
 
 ## 2. Hook options
 
+Default to recognition hooks. Include at least two recognition formulas. Use a "How to..." opening only if it clearly beats the recognition options.
+
 | # | Formula | Spoken hook | On-screen hook (3-7 words) |
 |---|---|---|---|
-| 1 | {{Number / stat}} | "{{...}}" | "{{...}}" |
-| 2 | {{Nobody tells you}} | "{{...}}" | "{{...}}" |
-| 3 | {{Mistake}} | "{{...}}" | "{{...}}" |
-| 4 | {{Question}} | "{{...}}" | "{{...}}" |
+| 1 | {{Bad news up front}} | "{{...}}" | "{{...}}" |
+| 2 | {{You know that feeling when}} | "{{...}}" | "{{...}}" |
+| 3 | {{Expectation vs reality}} | "{{...}}" | "{{...}}" |
+| 4 | {{Number / stat / question / other}} | "{{...}}" | "{{...}}" |
 
 **Chosen hook:** #{{n}}, because {{reason}}.
 
@@ -66,7 +69,7 @@ Word count: {{n}}. Estimated length: {{s}} s. Voice direction: {{tone, pace, emp
 
 ## 6. Style bible (reuse verbatim in every prompt)
 
-- **Style:** {{e.g. bright 3D clay render / flat vector / editorial photo}}
+- **Style:** {{e.g. bright 3D clay render / flat vector / editorial photo / high-contrast light editorial / neo-brutalist grid / dark editorial}}
 - **Palette:** {{hex codes}}
 - **Lighting:** {{direction, softness, colour temperature}}
 - **Background:** {{treatment}}
@@ -113,6 +116,8 @@ Vertical 9:16 Instagram Reel cover background for "{{topic}}". {{Subject}}. {{St
 
 - Add the cover title (3-7 words) in editing: "{{COVER TITLE}}".
 - Title must sit inside rows ~280-1640 so it survives the 3:4 profile grid crop.
+- Cover and frame 0 must earn an Explore tap to full-screen: readable locked topic, strong contrast.
+- Optional in-video beat counter (`03 / 10`) is allowed. Do not put episode/issue numbering (`#06`, `Ep 7`) on the cover or hook card.
 
 ---
 
