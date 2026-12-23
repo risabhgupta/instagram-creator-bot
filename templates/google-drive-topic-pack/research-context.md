@@ -2,7 +2,7 @@
 
 **Account:** {{ACCOUNT_NAME}} ({{HANDLE}})
 **Niche:** {{NICHE}}
-**Format:** {{FORMAT, e.g. ~45-second 9:16 Reel / 8-slide carousel}}
+**Format:** {{FORMAT, e.g. 50-65 second full-bleed motion-first 9:16 Reel / 8-slide carousel}}
 **Prepared:** {{DATE}}
 **Status:** Content pack written. Media not generated yet.
 
@@ -22,14 +22,32 @@
 **Why it fits the account:**
 - **Timeliness:** {{upcoming date, season or moment, if any}}
 - **Audience value:** {{what the viewer learns, saves or can use}}
-- **Visual potential:** {{what can be shown clearly}}
-- **Save and send triggers:** {{checklist, list, or "send this to..." angle}}
+- **Visual motion potential:** {{process, journey or transformation that can be shown in full-bleed motion; not a list of cards}}
+- **Depth for ≥50 s complete storytelling:** {{why this can fill 50-65 s without filler}}
+- **Save and send triggers:** {{specific save reason, and who forwards it to whom in DM}}
 - **Variety:** {{how it differs from recent posts}}
 
+**Idea scoring rubric (0-3 each, max 15):**
+| Dimension | Score | Note |
+|---|---|---|
+| Send potential | {{0-3}} | {{who forwards it to whom}} |
+| Save utility | {{0-3}} | {{why someone saves it}} |
+| Visual motion potential | {{0-3}} | {{journey / process / transformation}} |
+| Depth for ≥50 s complete storytelling | {{0-3}} | {{beats that fill 50-65 s}} |
+| Single-topic clarity for Your Algorithm | {{0-3}} | {{locked noun phrase}} |
+| **Total** | **{{n}}/15** | Recommend a Reel at 11+ with no dimension at 0 |
+
 **Outliers in the niche (views / account median):**
-| Multiple | Account | Hook line | Format | Length |
-|---|---|---|---|---|
-| {{12.4x}} | {{account}} | "{{hook}}" | {{Reel}} | {{30 s}} |
+| Multiple | Account | Hook formula | First-frame visual | Beat count | Re-hooks | Send trigger | Comment trigger | Payoff type | Loop device | Length |
+|---|---|---|---|---|---|---|---|---|---|---|
+| {{12.4x}} | {{account}} | {{recognition}} | {{what moves in frame 0}} | {{n}} | {{~15 s, ~32 s}} | {{who sends to whom}} | {{debate/identity question}} | {{reveal/demo/...}} | {{echo of hook}} | {{50-65 s}} |
+
+**Structure borrowed (never material):** {{one line mapping the outlier skeleton onto this original topic. Do not copy script, footage, voice or edit.}}
+
+**Closed-loop notes from the last review:**
+- Winning hook formula: {{...}}
+- Winning re-hook timestamps: {{...}}
+- Winning send trigger: {{...}}
 
 ---
 
@@ -53,5 +71,15 @@
 
 ## 4. Runner-up topics
 
-1. **{{Runner-up 1}}**: {{why it could work, format}}
-2. **{{Runner-up 2}}**: {{why it could work, format}}
+1. **{{Runner-up 1}}**: {{why it could work, format, rubric /15}}
+2. **{{Runner-up 2}}**: {{why it could work, format, rubric /15}}
+
+---
+
+## 5. Pre-Delivery Quality Gate (research)
+
+- [ ] Single locked nameable topic
+- [ ] Facts sourced
+- [ ] Idea can become a ≥50.0 s complete motion-first Reel (or is correctly assigned to a carousel)
+- [ ] Card-list ideas redesigned as a visual journey, or moved to a carousel
+- [ ] Specific send trigger and specific debate/identity comment prompt recorded

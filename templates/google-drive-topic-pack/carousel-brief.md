@@ -39,6 +39,8 @@
 - One visual system across the deck; handle small in the footer; slide numbers (3/8).
 - Keep cover text in the central area, clear of ~120 px on every side, for the 3:4 grid crop.
 - Use only owned or licensed images; do not fabricate screenshots of real products or people.
+- Card layouts belong on this carousel. A companion Reel for the same topic is a separate ≥50.0 s full-bleed motion-first video, not a slide deck of these cards.
+- The carousel caption uses always 15 tiered hashtags (see instagram-description.md).
 
 ## 4. Checks before upload
 
@@ -46,3 +48,4 @@
 - [ ] Cover readable at thumbnail size and in the grid crop
 - [ ] Facts checked against research-context.md
 - [ ] Last slide has exactly one CTA
+- [ ] Caption prepared with exactly 15 tiered hashtags
