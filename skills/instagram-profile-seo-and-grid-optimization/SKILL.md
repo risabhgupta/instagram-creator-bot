@@ -47,8 +47,8 @@ ffmpeg -pattern_type glob -i 'covers/*.png' -vf "crop=iw:iw*4/3:0:(ih-iw*4/3)/2,
 
 ## 4. Trial Reels testing
 - Trial Reels are shown to non-followers first; later you (or automatic rules) decide whether followers see them. Available to eligible professional accounts above a follower minimum.
-- Good use: test two hooks or two covers/openings of the same Reel as trials, compare non-follower views, skip rate and shares after ~24-72 h, then share the winner with followers.
-- Change one variable per test and record the result.
+- Good use: test two hooks or two covers/openings of the same Reel as trials, compare trials only against other trials (non-follower views, skip rate and shares) after ~24-72 h, then rebuild the winner with a fresh opening, edit, voiceover or caption before sharing more widely. Do not repost an identical video.
+- Change one variable per test and record the result. Owner approval is required. Keep every trial ≥50.0 s and motion-first.
 
 ## 5. Account health and originality
 - Check Account Status (Settings > Account Status) for recommendation eligibility or content issues.

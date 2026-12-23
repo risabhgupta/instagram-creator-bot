@@ -39,10 +39,10 @@ The bot creates `instagram-content/<topic-slug>/` containing:
 
 | File | Contents |
 |---|---|
-| `research-context.md` | Trend signals, locked nameable topic, verified facts with sources, accuracy guardrails, runner-up topics |
-| `reel-brief-and-prompts.md` | Locked topic, recognition-hook options, storyboard, voiceover, captions, style bible, Nano Banana scene prompts, motion prompts, 3:4-safe cover prompt |
-| `carousel-brief.md` | (optional) Slide-by-slide carousel brief |
-| `instagram-description.md` | Ready-to-paste caption locked to one nameable topic, hashtags (tight 3-5 set or up to 30 when the owner prefers maximum discoverability), pinned starter comment, alt text, posting checklist |
+| `research-context.md` | Trend signals, outlier structure deconstruction, 5-dimension idea scores, locked nameable topic, verified facts with sources, accuracy guardrails, runner-up topics |
+| `reel-brief-and-prompts.md` | Locked topic, recognition-hook options, 50-65 s full-bleed motion-first storyboard with camera/transition and continuity columns, voiceover, kinetic captions, style bible, Verbatim Continuity Block, Nano Banana scene prompts, cinematography-first motion prompts, 3:4-safe cover prompt, Pre-Delivery Quality Gate |
+| `carousel-brief.md` | (optional) Slide-by-slide carousel brief. Card layouts belong here, not on Reels |
+| `instagram-description.md` | Ready-to-paste caption locked to one nameable topic, **always 15** tiered hashtags (3 exact-topic + 4 niche + 3 format/audience + 3 broader category + 2 series/brand), specific send CTA, debate/identity pinned starter comment, alt text, posting checklist |
 
 Blank templates are in [`templates/google-drive-topic-pack/`](templates/google-drive-topic-pack/).
 
@@ -54,12 +54,12 @@ Blank templates are in [`templates/google-drive-topic-pack/`](templates/google-d
 ### 6. Publish with the bot
 Say: *"Folder updated, publish the post."*
 
-The bot re-reads the Markdown instructions, downloads and checks the media (specs, safe zones, loudness, cover crop, caption), and publishes only on your request. It verifies the signed-in handle, uses the custom cover and Original 9:16 crop, keeps Share to Facebook and Trial Reel OFF unless you enabled them, verifies the live post and grid, and posts and pins the starter comment. If Instagram returns a security checkpoint, it checks the grid for duplicates before any retry.
+The bot re-reads the Markdown instructions, downloads and checks the media (specs, ≥50.0 s runtime, freeze-detect motion QC, safe zones, loudness, cover crop, caption, 15 hashtags), and publishes only on your request. It verifies the signed-in handle, uses the custom cover and Original 9:16 crop, keeps Share to Facebook and Trial Reel OFF unless you enabled them, verifies the live post and grid, and posts and pins the starter comment. If Instagram returns a security checkpoint, it checks the grid for duplicates before any retry.
 
 ### 7. Amplify, optimise and iterate
 - Share the post to Stories with a poll or question sticker in the first hour.
 - Audit the profile: searchable name, bio keywords, pinned posts, Highlights, 3:4 grid.
-- After ~48 hours, review Insights (3-second hold, `reels_skip_rate` vs the account's 20-Reel median, watch time vs same-length Reels, Explore first-frame tap, sends and saves per reach) and decide what to repeat, re-cut or stop.
+- After ~48 hours, review Insights (3-second hold, 50 s+ retention at 3 s, 8 s, 15 s, 32 s, 45 s and the end, `reels_skip_rate` vs the account's 20-Reel median, watch time vs same-length Reels, Explore first-frame tap, sends and saves per reach) and decide what to repeat, re-cut or stop. Feed the winning hook formula, re-hook timestamps and send trigger into the next brief.
 - Repeat from step 4 for the next topic.
 
 ---
@@ -69,17 +69,17 @@ The bot re-reads the Markdown instructions, downloads and checks the media (spec
 | # | Skill | Triggers when... |
 |---|---|---|
 | 1 | [Instagram Account Onboarding and Delivery](skills/instagram-account-onboarding-and-delivery/SKILL.md) | onboarding a new creator or launching an account, setting up the Drive workspace, and coordinating every stage to delivery |
-| 2 | [Instagram Trend Research and Content Ideas](skills/instagram-trend-research-and-content-ideas/SKILL.md) | deciding what to post next and locking one nameable topic |
-| 3 | [Instagram Reel Script and Storyboard](skills/instagram-reel-script-and-storyboard/SKILL.md) | writing or fixing a Reel before production, including recognition hooks and a single-topic storyboard |
-| 4 | [Instagram AI Visuals and Motion Prompts](skills/instagram-ai-visuals-and-motion-prompts/SKILL.md) | creating AI-generated visuals, consistent characters, text-free plates or image-to-video prompts |
-| 5 | [Instagram Reel Voiceover, Captions and Sound Design](skills/instagram-reel-voiceover-captions-and-sound-design/SKILL.md) | building the voiceover, burned-in captions, SFX, music and loudness of a Reel |
-| 6 | [Instagram Reel Video Production](skills/instagram-reel-video-production/SKILL.md) | turning a storyboard into a finished 1080x1920 MP4 and cover, or checking one |
+| 2 | [Instagram Trend Research and Content Ideas](skills/instagram-trend-research-and-content-ideas/SKILL.md) | deciding what to post next, deconstructing outlier structure, scoring ideas on a 5-dimension rubric, and locking one nameable topic |
+| 3 | [Instagram Reel Script and Storyboard](skills/instagram-reel-script-and-storyboard/SKILL.md) | writing or fixing a 50-65 s motion-first Reel before production, including recognition hooks, re-hooks and a single-topic storyboard |
+| 4 | [Instagram AI Visuals and Motion Prompts](skills/instagram-ai-visuals-and-motion-prompts/SKILL.md) | creating full-bleed AI visuals, consistent characters, layered plates, continuity locking or cinematography-first image-to-video prompts |
+| 5 | [Instagram Reel Voiceover, Captions and Sound Design](skills/instagram-reel-voiceover-captions-and-sound-design/SKILL.md) | building the 50-65 s voiceover, kinetic in-scene captions, re-hook SFX, music and loudness of a Reel |
+| 6 | [Instagram Reel Video Production](skills/instagram-reel-video-production/SKILL.md) | turning a storyboard into a finished ≥50.0 s full-bleed 1080x1920 MP4 and cover, or checking one |
 | 7 | [Instagram Carousel and Static Post Design](skills/instagram-carousel-and-static-post-design/SKILL.md) | creating a carousel or single-image feed post |
-| 8 | [Instagram Caption, Publishing and Growth](skills/instagram-caption-publishing-and-growth/SKILL.md) | preparing and publishing a post: single-topic caption, flexible hashtags, pinned comment, alt text, QA, handle and checkpoint checks, verification |
+| 8 | [Instagram Caption, Publishing and Growth](skills/instagram-caption-publishing-and-growth/SKILL.md) | preparing and publishing a post: single-topic caption, always 15 tiered hashtags, pinned comment, alt text, QA, handle and checkpoint checks, verification |
 | 9 | [Instagram Stories, Highlights and Engagement Funnels](skills/instagram-stories-highlights-and-engagement-funnels/SKILL.md) | planning Stories that support a post, organising Highlights, designing opt-in DM flows |
 | 10 | [Instagram Profile SEO and Grid Optimization](skills/instagram-profile-seo-and-grid-optimization/SKILL.md) | auditing or improving the profile, pins, Highlights and grid |
-| 11 | [Instagram Retention Diagnostics and Iteration](skills/instagram-retention-diagnostics-and-iteration/SKILL.md) | reviewing how published posts performed, including skip rate, same-length watch time and Explore tap, and planning the next iteration |
-| 12 | [Instagram Content Repurposing and Series Kits](skills/instagram-content-repurposing-and-series-kits/SKILL.md) | turning one topic into a coordinated Reel, carousel, Story and series kit |
+| 11 | [Instagram Retention Diagnostics and Iteration](skills/instagram-retention-diagnostics-and-iteration/SKILL.md) | reviewing how published posts performed, including 50 s+ retention checkpoints, skip rate, same-length watch time, Explore tap, Trial Reels A/B tests, and closed-loop feedback |
+| 12 | [Instagram Content Repurposing and Series Kits](skills/instagram-content-repurposing-and-series-kits/SKILL.md) | turning one topic into a coordinated Reel, carousel, Story and series kit that still obeys ≥50 s, motion-first Reels and 15 hashtags |
 
 ---
 
@@ -133,14 +133,19 @@ instagram-content/
 
 ---
 
-## Recent skill updates
+## Owner rules (December 2026)
 
+- Every Reel is a **complete story of at least 50.0 seconds**. Target **50-65 seconds** (~125-175 spoken words at 150-165 wpm). 2026 length research: 30-60 s maximizes reach (FeedHive 2026) and 45-60 s maximizes engagement (Socialinsider 2026); 65-90 s can be tested selectively; Reels longer than 3 minutes lose non-follower recommendations.
+- Reels are **full-bleed continuous-motion 9:16** stories. Slide-style, PowerPoint and static card-deck Reels are banned. Kinetic text sits inside the moving scene. UI safe zones stay `x 90-900, y 250-1440`. Card layouts are reserved for carousels or an explicit owner request. QC fails any shot with no meaningful motion for more than 2-3 seconds (`freezedetect=n=0.003:d=2.5` plus `fps=1,tile=10x6`).
+- Every caption uses **always 15** relevant, non-duplicate hashtags: 3 exact-topic + 4 niche + 3 format/audience + 3 broader category + 2 series/brand. No spam tags. Instagram's Help Center documents a 5-tag policy, so if the uploader ever rejects more than 5 tags on a specific account or surface, trim to the top 5 exact-topic/niche tags; otherwise publish all 15 (verified working on Instagram web).
 - Each post locks **one clear, nameable topic** and repeats it in spoken audio, on-screen text, caption search phrases and alt text, so Instagram *Your Algorithm* (live globally across Feed, Reels and Explore since June 2026) can match viewers who opted into that topic.
-- Reel ranking notes: Meta predicts watch time against **same-length Reels**, and predicts whether a viewer taps an Explore Reel open full-screen. `reels_skip_rate` is compared with the account's own 20-Reel median.
-- Storyboards default to **recognition hooks** ("Bad news up front", "You know that feeling when…", expectation vs reality) ahead of "How to…" openings.
-- Hashtags follow the owner: a tight 3-5 niche set, or up to 30 relevant tags when maximum discoverability is requested.
+- Reel ranking notes: Meta predicts watch time against **same-length Reels**, and predicts whether a viewer taps an Explore Reel open full-screen. `reels_skip_rate` is compared with the account's own 20-Reel median. 50 s+ retention is also read at 3 s, 8 s, 15 s, 32 s, 45 s and the end.
+- Storyboards default to **recognition hooks** ("Bad news up front", "You know that feeling when…", expectation vs reality) ahead of "How to…" openings, with re-hooks at ~15 s and ~32 s.
+- Outlier research borrows **structure**, never material, under Instagram's April 2026 originality rules.
 - Web publishing checks the signed-in handle, Original 9:16 crop, Share to Facebook OFF and Trial Reel OFF unless enabled, and treats `checkpoint_required` as a stop-and-verify event before any retry.
-- Visual palettes may vary by topic, including high-contrast light editorial and neo-brutalist grids. In-video beat counters such as `03 / 10` are allowed. Keep episode/issue numbering (`#06`, `Ep 7`) off covers and hook cards.
+- Visual palettes may vary by topic, including high-contrast light editorial and neo-brutalist grids. In-video beat counters such as `03 / 10` are allowed. Keep episode/issue numbering (`#06`, `Ep 7`) off covers and hooks.
+- Before a pack is saved to Drive, the **Pre-Delivery Quality Gate** runs deterministic checks, then scores Hook, Motion, Payoff and Send potential from 0-3. Revise any score below 2.
+- Whenever skills are upgraded, keep **3-5 fixed test briefs** and compare outputs with those deterministic checks plus blind side-by-side reviews.
 
 ## Safety and platform rules
 

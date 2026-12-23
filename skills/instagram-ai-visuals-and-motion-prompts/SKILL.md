@@ -1,71 +1,129 @@
 ---
 name: Instagram AI Visuals and Motion Prompts
-description: "Use when creating AI-generated visuals for Instagram Reels, covers, carousels or Stories: writing image prompts (Nano Banana / Gemini image, Flux and similar), keeping a character or mascot consistent across scenes, making text-free base plates that leave room for graphic overlays, and writing image-to-video motion prompts for Veo, Kling, Seedance, Runway or Sora."
+description: "Use when creating AI-generated visuals for Instagram Reels, covers, carousels or Stories: writing image prompts (Nano Banana / Gemini image, Flux and similar), keeping a character or mascot consistent across scenes, making full-bleed moving worlds for Reels, locking continuity with reference/ingredient tools, and writing cinematography-first image-to-video motion prompts for Veo, Kling, Seedance, Runway or Sora."
 ---
 
 # Instagram AI Visuals and Motion Prompts
 
 Produce scene images, consistent characters and animated clips for Instagram content, without garbled text or drifting style.
 
+**Reel owner rules**
+- Reels are **full-bleed moving worlds**, not static plates with headline boxes.
+- Generate **layered plates** (background / subject / foreground) so the edit can add parallax.
+- Kinetic text is integrated into the scene later: attached to objects, revealed by camera moves, or placed on surfaces.
+- Every scene prompt repeats a **Verbatim Continuity Block**.
+- Plan **8-12 clips of 4-8 s each** for a 50-65 s Reel.
+
+Card layouts and reserved negative-space headline bands belong on carousels, static posts, covers, or when the owner explicitly requests them.
+
 ## 1. Lock the visual system first
 Write a short style bible before generating anything and reuse it verbatim in every prompt:
 - Style family and render look (e.g. bright 3D clay render, flat vector, editorial photo, paper collage). High-contrast light editorial and neo-brutalist grid styles work alongside dark styles, so the palette can vary by topic while type, layout and cover system stay recognisable.
 - Palette with hex codes, lighting (direction, softness, colour temperature), background treatment.
-- Line/shape language, texture, camera feel.
-- Recurring mascot/character description (see section 3).
+- Line/shape language, texture, camera feel / lens.
+- Recurring mascot/character description (see section 3) and a recurring hero object.
 - Aspect ratio and resolution for each asset type: 9:16 for Reel scenes and covers, 4:5 or 3:4 for carousel/feed, 9:16 for Stories.
 Build a **master image** first (style + character + palette), get it approved, then branch each scene 1-2 edits from the master. Long chains of sequential edits soften detail.
 
+### 1.1 Verbatim Continuity Block
+Write this block once and paste it **unchanged** into every Reel scene prompt and every motion prompt:
+
+```
+CONTINUITY: subject identity = {{full character/subject spec}}; palette = {{hex codes}}; lighting = {{direction, softness, colour temperature}}; lens feel = {{e.g. 35mm, slight wide, shallow depth}}; recurring hero object = {{object, colour, material, scale}}. Keep these identical to the master.
+```
+
+Models have no memory between generations. A shortened or paraphrased continuity block is a continuity break.
+
+### 1.2 Reference and ingredient locking
+- **Nano Banana 3:** request layered outputs (background plate, subject plate, foreground plate) so production can parallax them. Pass the master and character sheet as references on every scene.
+- **Veo 3.1 Ingredients:** lock character, hero object, palette and environment as ingredients; reuse the same ingredient set on every clip.
+- **Kling 3.0 Elements:** lock Elements for subject identity, wardrobe and hero object; attach the same Elements to every clip.
+- Other models: pass the master image plus the continuity block, and state each reference's role.
+
 ## 2. Image prompt recipe
 Write 1-2 natural-language paragraphs in cause-and-effect order, not tag soup:
-1. Deliverable and purpose (e.g. "Vertical 9:16 background plate for an explainer Reel scene about ...").
+1. Deliverable and purpose (e.g. "Vertical 9:16 full-bleed moving-world plate for a Reel scene about ...").
 2. Subject and action.
-3. Environment.
-4. Composition and camera (framing, angle, where the subject sits).
+3. Environment that fills the 9:16 frame edge to edge.
+4. Composition and camera (framing, angle, where the subject sits). For Reels, compose a world the camera can travel through.
 5. Lighting and materials.
 6. Style stack from the style bible.
-7. Layout instructions (negative space).
-8. Constraints / avoid list.
+7. Layer note: background / subject / foreground, and any surface where kinetic text can later sit (a label, a wall, a page, a screen in the world).
+8. Verbatim Continuity Block.
+9. Constraints / avoid list.
 Use physical specifics ("soft window light from the left, matte plastic surfaces") instead of filler like "cinematic, masterpiece, 8k, stunning".
 Describe what IS present rather than what is absent; keep negatives for clean exclusions such as "no text, no logos, no watermarks".
+
+For **carousels, static posts and covers**, clean negative space for a title is still appropriate. For **Reels**, fill the frame; do not leave a top headline band or a bottom caption band as empty cards.
 
 ## 3. Character / mascot consistency
 - Create a **character spec** first: name, species/type, face shape, eyes, colours, outfit, accessories, proportions, personality, signature pose. Get approval before generating many scenes.
 - Generate a **character sheet**: front, 3/4, side, back, plus an expression row (neutral, happy, surprised, confused, worried), neutral background, evenly lit.
-- In every scene prompt, pass the sheet (and/or master) as a reference image and **repeat the full identity block**. Models have no memory between generations.
+- In every scene prompt, pass the sheet (and/or master) as a reference image and **repeat the full identity block** inside the Continuity Block.
 - State each reference's role and what NOT to copy: "Image 1 = character sheet: use face, colours, outfit only; ignore its background."
 - For edits, change one thing per turn and end with a keep clause: "Keep the exact character, camera angle, lighting and background identical. Change nothing else."
 - Never depict real people without consent; avoid real brand logos unless the owner supplied them.
 
-## 4. Text-free base plates
+## 4. Text-free plates, then kinetic in-scene type
 AI text is unreliable, especially small text. Default workflow:
-- Generate plates with "no text, no letters, no numbers, no signage" and reserve **clean negative space** where overlays go: top third or centre band inside the safe zone.
-- Add all headlines, labels, captions and the handle afterwards as real graphic layers (HTML/CSS, design tool, or video renderer) so spelling, fonts and brand are exact.
-- A small in-video beat progress counter (for example `03 / 10`) may be added later as a scene indicator. Do not generate or overlay episode/issue numbering (`#06`, `Ep 7`) on plates, covers or hook cards.
+- Generate plates with "no text, no letters, no numbers, no signage".
+- Add headlines, labels, captions and the handle afterwards as real graphic layers (HTML/CSS, design tool, or video renderer) so spelling, fonts and brand are exact.
+- On Reels, place those layers **in the scene**: tracked to an object, revealed by a camera move, or sitting on a surface. Keep them inside the safe zone `x 90-900, y 250-1440` on 1080x1920.
+- A small in-video beat progress counter (for example `03 / 10`) may be added later as a scene indicator. Do not generate or overlay episode/issue numbering (`#06`, `Ep 7`) on plates, covers or hooks.
 - If text must be generated in-image (rare), use a higher-resolution setting and a model strong at typography, keep it to a few words, and proofread every letter at full size.
-Reel safe zone for overlays on 1080x1920: roughly x 90-900, y 250-1440. Cover text must also sit inside the 3:4 grid crop (rows ~280-1640). The cover and first frame are also the Explore tap target: keep the topic readable at thumbnail size.
+Cover text must sit inside the 3:4 grid crop (rows ~280-1640). The cover and first frame are also the Explore tap target: keep the topic readable at thumbnail size.
 
 ## 5. Animate stills (image-to-video)
-Lock identity, framing, aspect ratio and composition in the still first. The motion prompt then describes only motion, not what is already in the image.
-- Lead with subject and action; style goes last.
-- **One primary camera move per clip**: slow push-in/dolly forward, pull back, pan left/right, tilt up/down, orbit, crane up, or static with subject motion only. Don't stack moves in a 5-second clip.
-- Add subtle ambient motion: "steam rising", "lights gently pulsing", "particles drifting in the light beam", "screen UI elements sliding in".
-- Name the end frame: "ends on the finished dish on the table, centred" (or whatever the scene's payoff is).
-- Keep clips short (about 4-8 s) and stitch them in the edit; plan which frames must loop or cut cleanly.
+
+### 5.1 Cinematography-First Motion Prompt Template
+Lock identity, framing, aspect ratio and composition in the still first. The motion prompt then describes motion, not a new look.
+
+```
+[Camera move] + [Subject] + [Action] + [Secondary ambient motion] + [End-frame matching next shot] + [Continuity block] + No new text
+```
+
+Example:
+```
+Slow push-in on the mascot as they lift the lid off the steaming pot; steam rises and kitchen lights pulse gently. Ends on the open pot centred, matching the next shot's first frame. CONTINUITY: subject identity = ...; palette = ...; lighting = ...; lens feel = ...; recurring hero object = the copper pot. No new text, no morphing, no extra objects.
+```
+
+Rules:
+- **One primary camera move per clip**: slow push-in/dolly forward, pull back, pan left/right, tilt up/down, orbit, crane up, or a locked camera with strong subject motion. Don't stack moves in a 4-8 s clip.
+- Secondary ambient motion is required so the clip never sits still: steam, drifting particles, cloth, light pulse, background traffic, a second object moving.
+- Name the end frame so it can seed the next clip.
+- Keep clips **4-8 s**. A 50-65 s Reel needs **8-12 clips**.
 - Ask for "no new text, no morphing, no extra objects" where the model accepts constraints.
 - Upscale or normalise to 1080x1920, 30 fps after generation; trim any AI-generated audio unless wanted.
+- Ken Burns zooms over a still plate are not enough on their own. Pair camera motion with subject or ambient motion.
 
-Example motion prompt:
-```
-The mascot leans forward and lifts the lid off the steaming pot; a puff of steam rises and the mascot's eyes light up. Slow push-in on the pot. Warm kitchen lights glow gently. Ends on the mascot smiling at camera. No new text, keep character design identical.
-```
+### 5.2 Transition Playbook
+Plan the handoff in the storyboard's Camera / Transition Out column:
+- **Match cuts:** same shape, colour or motion across the cut.
+- **First/last frame transitions:** design clip N's last frame to become clip N+1's first frame.
+- **Frame chaining:** seed clip N+1's first frame with clip N's last frame (image-to-video start frame).
+- **Whip / push-through:** camera travels through a foreground object into the next world.
+- **Object morphs:** the hero object transforms into the next beat's subject, with identity locked by the continuity block.
+
+Avoid hard cuts onto a static card, a freeze, or a new unrelated plate.
+
+### 5.3 Layered plates for parallax
+For each Reel scene, prefer three layers:
+1. Background world (slowest move).
+2. Subject / hero object (primary action).
+3. Foreground occluder (fastest move: leaves, steam, a hand, a door frame).
+
+Production can then push, drift and parallax even when a model returns a still. A single flat plate with a headline box is a slide, not a Reel scene.
 
 ## 6. Quality check (look at every asset)
 - Character identical across scenes (face, colours, outfit, proportions).
-- Style, palette and lighting consistent with the master.
+- Continuity Block present and identical in every prompt.
+- Style, palette, lighting direction and lens feel consistent with the master.
+- Full-bleed 9:16 world; no empty headline band, no caption card baked into the plate.
+- Layered plates available where parallax is planned.
+- Motion prompts name camera, subject action, ambient motion, end frame, continuity block, and "No new text".
 - No garbled text, fake logos, watermarks, extra fingers/limbs, warped objects.
-- Negative space is clean where overlays will go; key subject not in UI-covered zones.
+- Key subject and later kinetic text stay inside UI-safe zones.
 - Correct aspect ratio; no letterboxing.
 - Rights: use only references the owner owns or may use; label realistic AI media as AI-generated when the platform requires it.
 
-Deliver: style bible, character spec/sheet, per-scene image prompts, generated plates, motion prompts, and a list of any regenerations needed.
+Deliver: style bible, Verbatim Continuity Block, character spec/sheet, per-scene layered image prompts, generated plates, cinematography-first motion prompts, transition plan, and a list of any regenerations needed.

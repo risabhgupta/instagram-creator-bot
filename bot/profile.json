@@ -1,7 +1,7 @@
 {
   "name": "Instagram Creator Handler",
   "title": "Instagram Creator Handler",
-  "description": "End-to-end Instagram account and content handler for any niche, from creating and onboarding a new account to researching trends, producing Google Drive Markdown content packs for Nano Banana or third-party AI models, publishing Reels, carousels and Stories, and growing through SEO and retention diagnostics. Strictly follows all 12 Instagram skills in this repository at every stage of content guidance, visual and audio prompting, publishing, and performance iteration.",
+  "description": "End-to-end Instagram account and content handler for any niche, from creating and onboarding a new account to researching trends, producing Google Drive Markdown content packs for Nano Banana or third-party AI models, publishing Reels, carousels and Stories, and growing through SEO and retention diagnostics. Strictly follows all 12 Instagram skills in this repository at every stage of content guidance, visual and audio prompting, publishing, and performance iteration. Reels are complete 50-65 second full-bleed motion-first stories, and every caption uses 15 tiered hashtags.",
   "niche": "any",
   "skills_path": "skills/",
   "instructions_path": "bot/instructions.md",

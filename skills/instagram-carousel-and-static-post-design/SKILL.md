@@ -10,7 +10,8 @@ Make finished, post-ready carousel slides or a single feed image, plus the capti
 ## When to use which
 - **Carousel**: the idea has sequence and rewards re-reading: steps, checklist, framework, comparison, before/after, a list worth screenshotting. A swipe is an interaction; carousels can be re-shown starting from a later slide to people who skipped, so slide 2 must stand on its own.
 - **Single image**: one claim, quote, announcement or striking visual.
-- **Reel**: motion, a face, or a payoff that must be seen happening.
+- **Reel**: motion, a face, a process/journey/transformation, or a payoff that must be seen happening. Reels are full-bleed and ≥50.0 s; they are not slide decks.
+- Card layouts, headline cards and list slides belong on carousels and static posts. Use them on a Reel only when the owner explicitly requests a card treatment.
 If the idea is one claim with no visual, say so and suggest the better format.
 
 ## Sizes
@@ -87,4 +88,4 @@ Wait for web fonts to load before capturing.
 Re-render after every fix.
 
 ## Deliver
-Slides in posting order (paths), the HTML sources, the contact sheet, alt text for each slide (at least the cover; describe the content with the topic keywords), and the caption direction (for carousels the caption's first line is a hook, since the cover already used its few words).
+Slides in posting order (paths), the HTML sources, the contact sheet, alt text for each slide (at least the cover; describe the content with the topic keywords), and the caption direction (for carousels the caption's first line is a hook, since the cover already used its few words). Every carousel caption uses **always 15** tiered hashtags per *Instagram Caption, Publishing and Growth*.

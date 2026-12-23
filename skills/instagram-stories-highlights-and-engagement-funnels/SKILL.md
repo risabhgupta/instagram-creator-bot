@@ -15,7 +15,7 @@ Stories reach mostly existing followers. Their job is depth and conversation: am
 ## 1. Amplify a new post in the first hours
 Sequence of 3-5 frames, posted soon after the feed post goes live:
 1. **Teaser**: a face/hand, motion, or the most surprising frame from the post, with one line of context.
-2. **Share the post** with the "add post" sticker, plus a reason to watch ("the checklist is at 0:32"). Never reshare a post with no comment; it is the most ignored frame.
+2. **Share the post** with the "add post" sticker, plus a reason to watch ("the proof beat is at 0:32"). Never reshare a post with no comment; it is the most ignored frame. When the post is a Reel, it is a ≥50.0 s motion-first story; point to a real beat, not a slide.
 3. **Interaction**: one sticker tied to the topic (poll or quiz).
 4. **Follow-up**: answer, extra tip, or "part 2 coming".
 Early replies and sticker taps from followers are engagement signals; reply to responses personally.
