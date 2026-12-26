@@ -33,3 +33,12 @@ Save as `instagram-content/_brand/brand-brief.md`. Every topic pack reads this f
 ## Permissions
 - **Always needs approval:** {{default: every publish, comment, DM and profile change}}
 - **Claims needing care:** {{health, finance, legal}}
+
+## House rules (learned from feedback)
+Rules the owner has confirmed. They win over the bot's defaults and apply to every job.
+
+| Date | The owner's words | Rule from now on |
+|---|---|---|
+| {{date}} | "{{note}}" | {{rule}} |
+
+- **Baseline Reel:** {{link to the last Reel the owner approved; new Reels must be at least this good}}

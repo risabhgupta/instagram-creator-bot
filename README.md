@@ -99,7 +99,7 @@ The bot re-reads the Markdown instructions, downloads and checks the media (spec
 | 1 | [Instagram Account Onboarding and Delivery](skills/instagram-account-onboarding-and-delivery/SKILL.md) | onboarding a new creator or launching an account, setting up the Drive workspace, and coordinating every stage to delivery |
 | 2 | [Instagram Trend Research and Content Ideas](skills/instagram-trend-research-and-content-ideas/SKILL.md) | deciding what to post next, deconstructing outlier structure, scoring ideas on a 5-dimension rubric, and locking one nameable topic |
 | 3 | [Instagram Reel Script and Storyboard](skills/instagram-reel-script-and-storyboard/SKILL.md) | writing or fixing a 50-65 s motion-first Reel before production, including recognition hooks, re-hooks and a single-topic storyboard |
-| 4 | [Instagram AI Visuals and Motion Prompts](skills/instagram-ai-visuals-and-motion-prompts/SKILL.md) | creating full-bleed AI visuals, consistent characters, layered plates, continuity locking or cinematography-first image-to-video prompts |
+| 4 | [Instagram AI Visuals and Motion Prompts](skills/instagram-ai-visuals-and-motion-prompts/SKILL.md) | creating full-bleed AI visuals, consistent characters, video clips, continuity locking or cinematography-first image-to-video prompts |
 | 5 | [Instagram Reel Voiceover, Captions and Sound Design](skills/instagram-reel-voiceover-captions-and-sound-design/SKILL.md) | building the 50-65 s voiceover, kinetic in-scene captions, re-hook SFX, music and loudness of a Reel |
 | 6 | [Instagram Reel Video Production](skills/instagram-reel-video-production/SKILL.md) | turning a storyboard into a finished ≥50.0 s full-bleed 1080x1920 MP4 and cover, or checking one |
 | 7 | [Instagram Carousel and Static Post Design](skills/instagram-carousel-and-static-post-design/SKILL.md) | creating a carousel or single-image feed post |
@@ -187,6 +187,10 @@ instagram-content/
 - Facts are verified and sourced; nothing is invented.
 - Only owned or licensed media and music are used; realistic AI media is labelled where required.
 - Engagement funnels are opt-in; no bulk unsolicited DMs, engagement pods or scraping.
+
+## Credits
+
+The story contract, evidence-based review and fix log are adapted from [Video Creation Skills](https://github.com/atlan-oss/video-creation-skills) by Atlan contributors (MIT), reworked for live-action Reels. No code was copied.
 
 ## License
 

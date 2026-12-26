@@ -2,7 +2,7 @@
 import { existsSync } from "node:fs";
 import { resolve } from "node:path";
 import { DESIGN, countWords } from "./lib.mjs";
-import { LAYOUTS, TRANSITIONS } from "./reel.mjs";
+import { LAYOUTS, TRANSITIONS, isStill } from "./reel.mjs";
 import { SFX } from "./synth.mjs";
 import { SCENES } from "./scenes/catalog.mjs";
 
@@ -28,9 +28,13 @@ export function validateProject(p, base = ".") {
       if (!LAYOUTS[layout]) return errs.push(`${w}: unknown layout "${layout}"`);
       if (panels(s).length !== LAYOUTS[layout]) errs.push(`${w}: layout "${layout}" needs ${LAYOUTS[layout]} panel(s)`);
       if (!((s.transition ?? "cut") in TRANSITIONS)) errs.push(`${w}: unknown transition "${s.transition}"`);
+      if (p.look !== "animated") {
+        if (layout !== "full") errs.push(`${w}: film Reels fill the frame with one continuous scene; use layout "full", not "${layout}"`);
+        if (!["cut", "fade"].includes(s.transition ?? "cut")) errs.push(`${w}: "${s.transition}" looks like a slideshow; film Reels use "cut" or "fade"`);
+      }
       if (k && !s.at) errs.push(`${w}: say which word it starts "at"`);
       for (const q of panels(s)) {
-        if (q.file) { if (!existsSync(resolve(base, q.file))) errs.push(`${w}: clip not found: ${q.file}`); continue; }
+        if (q.file) { if (!existsSync(resolve(base, q.file))) errs.push(`${w}: clip not found: ${q.file}`); else if (isStill(q.file)) errs.push(`${w}: ${q.file} is a picture; Reels need moving video`); continue; }
         const c = SCENES[q.scene];
         if (c && p.look !== "animated") { errs.push(`${w}: "${q.scene}" is 3D animation, and Reels must look like real film. Give a "file" with real or photorealistic footage, or set "look": "animated" if the owner asked for animation`); continue; }
         if (!c) { errs.push(`${w}: unknown scene "${q.scene}". Choose: ${Object.keys(SCENES).join(", ")}, or give a "file"`); continue; }
@@ -75,7 +79,7 @@ export function plan(p, narration) {
       if (c.scratch) { const [u, v] = c.scratch(cues); scratch.push([zero + u, Math.min(zero + v, start + frames / FPS)]); }
     }
     if (i && TRANSITIONS[flat[i - 1].s.transition ?? "cut"]) sfx.push({ t: start + 0.1, type: "whoosh", gain: -6 });
-    if (s.caption) places.push({ start: s.caption.from !== undefined ? when(b, s.caption.from) - 0.1 : start, end: start + frames / FPS, x: s.caption.x ?? 495, y: s.caption.y });
+    if (s.caption) places.push({ start: s.caption.from !== undefined ? when(b, s.caption.from) - 0.1 : start, end: start + frames / FPS, x: s.caption.x, y: s.caption.y });
     shots.push(shot);
   });
   beats.forEach(b => (b.sfx ?? []).forEach(x => sfx.push({ t: when(b, x.at ?? 0) + (x.offset ?? 0), type: x.type, gain: x.gain ?? -3 })));

@@ -3,12 +3,13 @@
 import { copyFileSync, existsSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { basename, dirname, extname, join, resolve } from "node:path";
 import { spawnSync } from "node:child_process";
+import { isPhoto } from "./motion.mjs";
 import { DESIGN, args, duration, ensureDir, fail, font, isMain, run, theme } from "./lib.mjs";
 
 const W = 1080, H = 1920, FPS = 30, TR = 0.3;
 export const LAYOUTS = { full: 1, split: 2, wipe: 2, pip: 2, strips: 3 };
 export const TRANSITIONS = { cut: null, whip: "smoothleft", push: "slideup", zoom: "zoomin", reveal: "circleopen", fade: "fade" };
-const isStill = f => /\.(png|jpe?g|webp)$/i.test(f);
+export const isStill = f => /\.(png|jpe?g|webp)$/i.test(f);
 
 export function validateReel(r, base = ".") {
   const errs = [], warnings = [];
@@ -22,7 +23,7 @@ export function validateReel(r, base = ".") {
     if (!((s.transition ?? "cut") in TRANSITIONS)) errs.push(`${at}: unknown transition "${s.transition}". Choose: ${Object.keys(TRANSITIONS).join(", ")}`);
     for (const c of s.clips ?? []) {
       if (!existsSync(resolve(base, c))) errs.push(`${at}: clip not found: ${c}`);
-      else if (isStill(c)) warnings.push(`${at}: ${c} is a still; a camera push alone is weaker than real motion`);
+      else if (isStill(c)) errs.push(`${at}: ${c} is a picture. Reels need moving video: film it, or turn the picture into a video clip with an image-to-video model`);
     }
   });
   return { errs, warnings, seconds: r.shots.reduce((a, s) => a + (s.duration || 0), 0) };
@@ -30,11 +31,7 @@ export function validateReel(r, base = ".") {
 
 function renderShot(s, len, base, accent, file) {
   const inputs = [], prep = (i, w, h) => {
-    const f = resolve(base, s.clips[i]), from = s.from?.[i] ?? 0, frames = Math.ceil(len * FPS);
-    if (isStill(f)) {
-      inputs.push("-i", f);
-      return `[${i}:v]scale=${w * 2}:${h * 2}:force_original_aspect_ratio=increase,crop=${w * 2}:${h * 2},zoompan=z='1+0.14*on/${frames}':x='(iw-iw/zoom)/2':y='(ih-ih/zoom)/2':d=${frames}:s=${w}x${h}:fps=${FPS},setsar=1`;
-    }
+    const f = resolve(base, s.clips[i]), from = s.from?.[i] ?? 0;
     const have = duration(f) - from;
     if (have < len - 0.05) throw new Error(`${s.clips[i]} has ${have.toFixed(2)} s from ${from} s, but the shot needs ${len.toFixed(2)} s (including the transition)`);
     inputs.push("-ss", String(from), "-i", f);
@@ -67,6 +64,11 @@ export function assemble(r, { base, out, draft, log = console.log }) {
     const d = duration(path("audio"));
     if (Math.abs(d - v.seconds) > 0.5) throw new Error(`audio is ${d.toFixed(2)} s but shots add up to ${v.seconds.toFixed(2)} s; match them so nothing is cut off`);
   } else log("warning: no audio given; adding a silent track");
+
+  // A photo with a zoom counts as movement to a freeze check, so look for movement inside the scene.
+  const photos = r.shots.flatMap((s, i) => s.clips.filter((c, k) => isPhoto(resolve(base, c), s.from?.[k] ?? 0, s.duration)).map(c => `shot ${i + 1}: ${c} is a still picture, or a picture with only a zoom or pan. Use a clip where people or objects really move`));
+  if (photos.length && !draft) throw new Error(photos.join("\n"));
+  photos.forEach(x => log(`warning: ${x}`));
 
   out = resolve(out); ensureDir(dirname(out));
   const work = mkdtempSync(join(dirname(out), ".reel-")), qc = ensureDir(join(dirname(out), "qc"));
@@ -110,6 +112,11 @@ export function assemble(r, { base, out, draft, log = console.log }) {
     run("ffmpeg", ["-y", "-i", out, "-vf", "fps=1,scale=180:-1,tile=10x7", "-frames:v", "1", "-update", "1", join(qc, "contact-sheet.jpg")]);
     run("ffmpeg", ["-y", "-i", out, "-frames:v", "1", "-update", "1", join(qc, "first.jpg")]);
     run("ffmpeg", ["-y", "-sseof", "-0.2", "-i", out, "-frames:v", "1", "-update", "1", join(qc, "last.jpg")]);
+    const joins = r.shots.slice(0, -1).reduce((a, s) => [...a, (a.at(-1) ?? 0) + s.duration], []);
+    if (joins.length) {
+      const pick = joins.flatMap(j => [j - 0.1, j + 0.4]).map(x => `eq(n,${Math.round(x * FPS)})`).join("+");
+      run("ffmpeg", ["-y", "-i", out, "-vf", `select='${pick}',scale=270:-1,tile=6x${Math.ceil(joins.length / 3)}:padding=6`, "-fps_mode", "vfr", "-frames:v", "1", "-update", "1", join(qc, "cuts.jpg")]);
+    }
     return { seconds: d, problems, qc };
   } finally { rmSync(work, { recursive: true, force: true }); }
 }

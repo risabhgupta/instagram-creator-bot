@@ -105,3 +105,6 @@ Re-render after every fix.
 
 ## Deliver
 Slides in posting order (paths), the HTML sources, the contact sheet, alt text for each slide (at least the cover; describe the content with the topic keywords), and the caption direction (for carousels the caption's first line is a hook, since the cover already used its few words). Every carousel caption uses **always 15** tiered hashtags per *Instagram Caption, Publishing and Growth*.
+
+## Alignment (every slide)
+Follow **Text and layout alignment** in `instagram-reel-voiceover-captions-and-sound-design`. Keep the title, body, rows and handle on the same edges on every slide, so nothing jumps during the swipe. `carousel.mjs` stops and names any block that is out of line, but still look at each slide at full size.

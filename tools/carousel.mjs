@@ -76,8 +76,8 @@ function css(t, H, indic) {
       .row,.panel{border:6px solid ${p.ink};box-shadow:12px 12px 0 ${p.ink}}.title{text-transform:uppercase}.items{gap:34px}
       .kicker{background:${p.surface};border:5px solid ${p.ink};padding:12px 26px}`,
     arch: `.slide.cover .bgfx::before,.slide.quote .bgfx::before,.slide.number .bgfx::before,.slide.cta .bgfx::before{content:"";position:absolute;left:44px;right:44px;top:44px;bottom:0;border-radius:500px 500px 0 0;background:${p.surface}}
-      .slide.cover .box,.slide.cta .box,.slide.quote .box,.slide.number .box{text-align:center;align-items:center;padding-top:150px}
-      .row,.panel{border-radius:36px}`,
+      .slide.cover .box,.slide.cta .box,.slide.quote .box,.slide.number .box{text-align:center;align-items:center;padding-top:150px${H === 1920 ? ";left:180px" : ""}}
+      .slide.cover .grow,.slide.cta .grow,.slide.quote .grow,.slide.number .grow{align-items:center}.slide.cover .body,.slide.cta .body,.slide.quote .body,.slide.number .body{text-wrap:balance}.row,.panel{border-radius:36px}`,
     swiss: `.bgfx::before{content:"";position:absolute;left:88px;right:88px;top:72px;height:10px;background:${p.ink}}.row{background:none;border-top:3px solid ${p.ink};border-radius:0;padding-left:0}
       .box{padding-top:44px}`,
     chrome: `.bgfx{background:radial-gradient(700px circle at 85% 8%,#7a5cff55,transparent 70%),radial-gradient(600px circle at 0 100%,${p.second}40,transparent 70%)}
@@ -157,6 +157,13 @@ function fitAndCheck(H) {
   const same = Math.min(...pair.map(e => parseFloat(e.style.fontSize)));
   for (const e of pair) e.style.fontSize = same + "px";
   if (cramped()) errs.push("content does not fit; shorten the copy");
+  // Every block starts on one left edge, or is centred on the slide. A pixel or two is rounding.
+  const inner = box.getBoundingClientRect(), centred = getComputedStyle(box).textAlign === "center";
+  for (const el of box.querySelectorAll(".title,.body,.kicker,.num,.items,.halves,.pill")) {
+    if (el.closest(".panel") || getComputedStyle(el).transform !== "none") continue;
+    const r = el.getBoundingClientRect(), off = centred ? (r.left + r.right) / 2 - 540 : r.left - inner.left;
+    if (Math.abs(off) > 2) errs.push(`"${el.textContent.slice(0, 40)}" is ${Math.round(Math.abs(off))} px out of line`);
+  }
   for (const el of box.querySelectorAll(".row span")) if (over(el)) errs.push(`"${el.textContent}" is too wide`);
   for (const el of box.querySelectorAll(".title,.body,.kicker,.num,.row,.pill")) {
     const r = el.getBoundingClientRect();

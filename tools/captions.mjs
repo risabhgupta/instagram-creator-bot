@@ -5,11 +5,13 @@ import { dirname, join, resolve } from "node:path";
 import { DESIGN, args, contrast, ensureDir, fail, font, isMain, missing, num, parseFont, theme } from "./lib.mjs";
 
 // Bottom 35% of the frame can sit under Instagram's UI, so captions end above y=1248.
-const LEFT = 90, RIGHT = 900, CX = 495, BASE_Y = 1230, MAXW = RIGHT - LEFT, LEAD = 1.12;
+// Text is centred on the frame itself, so it is narrowed evenly to stay clear of the buttons on the right.
+const LEFT = 90, RIGHT = 900, CX = 540, TOP = 250, BOTTOM = 1440, BASE_Y = 1230, LEAD = 1.12;
+const room = x => 2 * Math.min(x - LEFT, RIGHT - x);
 export const STYLES = {
-  pop: { words: 3, em: 128, min: 72, lines: 2, upper: true },
-  karaoke: { words: 7, em: 72, min: 56, lines: 2 },
-  editorial: { words: 6, em: 82, min: 56, lines: 2 },
+  pop: { words: 3, em: 128, min: 56, lines: 2, upper: true },
+  karaoke: { words: 7, em: 72, min: 48, lines: 2 },
+  editorial: { words: 6, em: 82, min: 52, lines: 2 },
 };
 
 const cs = t => Math.round(t * 100);
@@ -52,13 +54,13 @@ export function wrap(words, width, lines) {
   return { lines: best, w };
 }
 
-function layout(words, f, st) {
+function layout(words, f, st, max = room(CX)) {
   for (let em = st.em; em >= st.min; em -= 4) {
     const one = f.width(words.join(" "), em);
-    if (one <= MAXW) return { em, lines: [words.map((_, i) => i)] };
+    if (one <= max) return { em, lines: [words.map((_, i) => i)] };
     for (let n = 2; n <= st.lines; n++) {
       const r = wrap(words, s => f.width(s, em), n);
-      if (r.w <= MAXW) return { em, lines: r.lines };
+      if (r.w <= max) return { em, lines: r.lines };
     }
   }
   throw new Error(`caption is too wide even at the smallest size: "${words.join(" ")}"`);
@@ -103,7 +105,7 @@ export function buildAss(input, t, { style, hook, hookEnd = 2.6, places = [], em
     const hw = clean(hook).split(/\s+/), marks = [];
     let on = false;
     for (const w of hw) { const stars = (w.match(/\*/g) ?? []).length; marks.push(on || stars > 0); if (stars % 2) on = !on; }
-    const txt = hw.map(w => caseOf(w.replace(/\*/g, ""))), hf = fontFor(txt.join(" "), [display]), l = layout(txt, hf, { em: 168, min: 84, lines: 4 });
+    const txt = hw.map(w => caseOf(w.replace(/\*/g, ""))), hf = fontFor(txt.join(" "), [display]), l = layout(txt, hf, { em: 168, min: 72, lines: 4 });
     // Complete on frame 0, then grows slowly so it never sits still.
     l.lines.forEach((x, j) => add(2, 0, cs(hookEnd), "Hook",
       `{\\an5\\pos(${CX},${Math.round(600 + (j - (l.lines.length - 1) / 2) * l.em * LEAD)})\\fn${hf.family}\\b${+hf.bold}\\fs${hf.fs(l.em)}\\fscx96\\fscy96\\t(0,${Math.round(hookEnd * 1000)},\\fscx100\\fscy100)\\fad(0,120)}`
@@ -115,16 +117,19 @@ export function buildAss(input, t, { style, hook, hookEnd = 2.6, places = [], em
     // While the hook is up it is the caption, so nothing is said twice on screen.
     if (hook && (full.start + full.end) / 2 < hookEnd) continue;
     const c = hook ? { ...full, start: Math.max(full.start, hookEnd) } : full;
-    const txt = c.words.map(w => caseOf(w.word)), f = fontFor(txt.join(" "), order), l = layout(txt, f, st);
-    const pl = places.find(q => c.start >= q.start && c.start < q.end) ?? {};
+    const txt = c.words.map(w => caseOf(w.word)), f = fontFor(txt.join(" "), order);
+    const pl = places.find(q => c.start >= q.start && c.start < q.end) ?? {}, x0 = pl.x ?? CX, want = pl.y ?? BASE_Y, l = layout(txt, f, st, room(x0));
+    if (want > BOTTOM || want < TOP) throw new Error(`the caption "${txt.join(" ")}" at y ${want} is outside the safe area (${TOP}-${BOTTOM})`);
+    const y0 = Math.max(want, TOP + l.lines.length * l.em * LEAD); // a tall block moves down, never up under the top bar
     c.words.forEach((w, k) => {
       const a = Math.max(cs(c.start), cs(k ? w.start : c.start)), b = cs(c.words[k + 1]?.start ?? c.end);
       const pop = k === 0 && style === "pop" ? "\\fscx88\\fscy88\\t(0,90,\\fscx100\\fscy100)" : "";
-      const colour = i => `\\c${ass((style !== "editorial" && i === k) || keys.has(bare(c.words[i].word)) ? hi : "#ffffff")}`;
-      const show = i => (style === "editorial" ? `\\alpha${i > k ? "&HFF&" : "&H00&"}` : "");
+      const colour = i => `\\c${ass((style !== "editorial" && i === k) || (i <= k && keys.has(bare(c.words[i].word))) ? hi : "#ffffff")}`;
+      // Words still to come are dimmed, not hidden: a hidden word leaves a hole and the line looks off-centre.
+      const show = i => (style === "editorial" ? `\\alpha${i > k ? "&H88&" : "&H00&"}` : "");
       // One event per line: every word on a line shares a baseline, and leading is ours to set.
       l.lines.forEach((x, j) => add(1, a, b, "Cap",
-        `{\\an2\\pos(${pl.x ?? CX},${Math.round((pl.y ?? BASE_Y) - (l.lines.length - 1 - j) * l.em * LEAD)})\\fn${f.family}\\b${+f.bold}\\fs${f.fs(l.em)}${pop}}`
+        `{\\an2\\pos(${x0},${Math.round(y0 - (l.lines.length - 1 - j) * l.em * LEAD)})\\fn${f.family}\\b${+f.bold}\\fs${f.fs(l.em)}${pop}}`
         + x.map(i => `{${colour(i)}${show(i)}}${txt[i]}`).join(" ")));
     });
   }

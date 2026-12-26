@@ -29,7 +29,7 @@
     { "id": "pen", "music": "quiet", "lines": [{ "text": "But then came the pen.", "speed": 0.95, "pause": 0.55 }, { "text": "A reporter wrote short sentences and kept the page out of view.", "pause": 0.4 }], "sfx": [{ "type": "riser", "at": 0, "offset": -0.15, "gain": -4 }],
       "shots": [{ "scene": "pen-covered", "cues": { "cover": "kept" }, "options": { "text": "meet me at nine" } }] },
     { "id": "worked", "lines": ["The AI wrote them back.", { "text": "Word for word.", "speed": 0.95, "pause": 0.3 }, { "text": "Several times.", "speed": 0.95, "pause": 0.65 }],
-      "shots": [{ "scene": "notes-copied", "cues": { "reveal": "word", "more": "several" }, "options": { "texts": ["meet me at nine", "the red door", "call me after six"] }, "caption": { "y": 290 }, "transition": "whip" }] },
+      "shots": [{ "scene": "notes-copied", "cues": { "reveal": "word", "more": "several" }, "options": { "texts": ["meet me at nine", "the red door", "call me after six"] }, "caption": { "y": 350 }, "transition": "whip" }] },
     { "id": "unlock", "lines": [{ "text": "So here's what changes.", "pause": 0.3 }, { "text": "In public, unlock with your face or fingerprint.", "pause": 0.3 }],
       "shots": [{ "scene": "fingerprint", "cues": { "touch": "fingerprint" }, "caption": { "y": 480 } }] },
     { "id": "cover", "lines": ["Cover your screen."], "shots": [{ "scene": "screen-cover" }] },

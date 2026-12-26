@@ -42,11 +42,21 @@ Default to recognition hooks. Include at least two recognition formulas. Use a "
 
 ---
 
+## 2b. Story contract
+
+**One example used throughout:** {{person, object or case}}
+
+| Beat | Question it answers for the viewer | Why it matters to them | Why the next beat follows |
+|---|---|---|---|
+| {{hook}} | {{...}} | {{...}} | {{...}} |
+
+---
+
 ## 3. Storyboard ({{50-65}} s, 50-65 s Retention Architecture)
 
 Write every shot as live-action film: name its shot size, lens, camera move, light source and action.
 
-Give each shot a layout (`full`, `split`, `wipe`, `pip`, `strips`) at the start of its Visual / motion cell. Default to `full`; change on a re-hook.
+Give each shot a layout (`full`, `split`, `wipe`, `pip`, `strips`) at the start of its Visual / motion cell. Film Reels are `full` throughout. Every shot is moving video, never a picture.
 
 | Time | Beat | Voiceover | On-screen text | Visual / motion | Camera / Transition Out | Continuity Anchor | Audio cue |
 |---|---|---|---|---|---|---|---|
@@ -100,17 +110,17 @@ Word count: {{n}}. Estimated length: {{s}} s (must be ≥50.0; target 50-65). Vo
 CONTINUITY: subject identity = {{...}}; palette = {{hex codes}}; lighting = {{direction, softness, colour temperature}}; lens feel = {{...}}; surroundings = {{...}}; recurring hero object = {{...}}. Keep these identical to the master.
 ```
 
-Reference locking: Nano Banana 3 layered outputs (background / subject / foreground); Veo 3.1 Ingredients; Kling 3.0 Elements.
+Reference locking: Nano Banana 3 for first frames only; Veo 3.1 Ingredients; Kling 3.0 Elements.
 
 ---
 
 ## 7. Scene prompts (Nano Banana or other image model)
 
-Generate text-free **full-bleed layered plates** (background / subject / foreground) and add all kinetic text later as graphic layers in the scene.
+These images are **first frames only**. Turn every one into a video clip with the matching prompt in section 8; never put an image in the Reel. Add all kinetic text later, in the scene.
 
 **Scene 1: Hook**
 ```
-Live-action film still, vertical 9:16 full-bleed, for an Instagram Reel scene about {{topic}}. {{Shot size, lens, depth}}. Natural skin and material texture. Photorealistic photography; no illustration, no 3D render. {{Subject and action}}. {{Environment filling the frame}}. {{Composition and camera}}. {{Lighting and materials}}. {{Style bible line}}. {{Layer note: background / subject / foreground; surface where kinetic text can later sit}}. CONTINUITY: subject identity = {{...}}; palette = {{...}}; lighting = {{...}}; lens feel = {{...}}; surroundings = {{...}}; recurring hero object = {{...}}. No text, no letters, no logos, no watermarks.
+Live-action film still, vertical 9:16 full-bleed, for an Instagram Reel scene about {{topic}}. {{Shot size, lens, depth}}. Natural skin and material texture. Photorealistic photography; no illustration, no 3D render. {{Subject and action}}. {{Environment filling the frame}}. {{Composition and camera}}. {{Lighting and materials}}. {{Style bible line}}. {{Depth: background and foreground; surface where kinetic text can later sit}}. CONTINUITY: subject identity = {{...}}; palette = {{...}}; lighting = {{...}}; lens feel = {{...}}; surroundings = {{...}}; recurring hero object = {{...}}. No text, no letters, no logos, no watermarks.
 ```
 
 **Scene 2: {{Beat}}**
@@ -131,7 +141,7 @@ Template: `[Camera move] + [Subject] + [Action] + [Secondary ambient motion] + [
 
 **Scene 1**
 ```
-{{Camera move}} on {{subject}} as {{action}}; {{secondary ambient motion}}. Ends on {{end frame matching next shot}}. CONTINUITY: {{verbatim block}}. No new text, no morphing, no extra objects.
+{{Camera move}} on {{subject}}. 0-2 s: {{action}}. 2-4 s: {{action}}. 4-6 s: {{action, continuing into the next shot}}. In the background, {{secondary ambient motion}}. Ends on {{end frame matching next shot}}. CONTINUITY: {{verbatim block}}. No new text, no morphing, no extra objects.
 ```
 
 **Transitions:** match cuts, first/last-frame transitions, frame chaining (clip N last frame seeds clip N+1 first frame), whip / push-through, cut on action.
@@ -174,6 +184,10 @@ Live-action film still, vertical 9:16, Instagram Reel cover background for "{{to
 **Deterministic checks**
 - [ ] Runtime plan ≥50.0 s (target 50-65 s; 125-175 words)
 - [ ] All 12 skills accounted for and every check cross-verified in the log in `research-context.md`
+- [ ] Every shot is moving video with people or objects acting; no image, zoomed image or slide transition
+- [ ] One continuous film: each shot picks up the action of the last
+- [ ] Text alignment: one axis, true centre, nothing cut, touching or covering the subject
+- [ ] Review with evidence: every row 4 or more, timestamps for anything lower than 5
 - [ ] Film Look: every shot photorealistic, with shot size, lens, camera move and light named
 - [ ] Zero slide / card beats; no planned static hold >2-3 s
 - [ ] Re-hooks at ~15 s and ~32 s

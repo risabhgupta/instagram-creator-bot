@@ -83,13 +83,25 @@ Build the payoff as something one specific person needs to see. Prefer "Send thi
 
 Plan a **specific debate or identity comment prompt** for the pinned starter comment. Never use a generic "Thoughts?". Examples: "Would you trust this, or is it overreach?" / "Are you the friend who always packs too much?"
 
+## Story contract
+Before the storyboard, write three things for every beat. A beat that cannot fill all three has no job, so cut it.
+| Beat | The one question it answers for the viewer | Why the answer matters to them | Why the next beat must follow |
+|---|---|---|---|
+
+- **One example thread.** Choose one concrete person, object or case. The hook, the problem and the proof all use that same example. A hook about one thing and proof about another feels like two videos.
+- **Stay on what the viewer cares about.** Cut set-up, settings and background that do not change their answer.
+- **Picture before word.** What a line talks about is already on screen, or arrives with the word, never after it. Put a noun in each line that the shot can show.
+- **Frame 0 states the stake.** The first frame, muted, shows the number, contrast or problem.
+- **Write for the ear.** 6-20 words a sentence, one idea each. Say numbers as spoken and keep the exact figure in the caption. Never speak file names, codes or links.
+- **Cold read.** Reread only the spoken lines as someone who has not seen the source, or ask someone else to. Note what each beat taught, what was unclear and where they would stop watching. Fix those before any voice or footage is made.
+
 ## Storyboard
 Produce a table:
 
 | Time | Beat | Voiceover | On-screen text | Visual / motion | Camera / Transition Out | Continuity Anchor | Audio cue |
 |---|---|---|---|---|---|---|---|
 
-- **Visual / motion:** the person or object, one action, the real place, shot size and light source.
+- **Visual / motion:** a moving shot, never a picture: who or what moves, second by second, what moves behind them, the real place, shot size and light source.
 - **Camera / Transition Out:** lens, one motivated camera move, and how this shot hands off (cut on action, match cut, first/last-frame chain, whip, push-through).
 - **Continuity Anchor:** the subject identity, palette, lighting direction, lens feel, and recurring hero object that must match the next shot.
 
@@ -98,9 +110,11 @@ Then, if the visuals will be AI-generated:
 - One visual prompt per scene: full-bleed moving world, subject, composition, motion, style, continuity block, and "no text in the image" if kinetic text is added later in editing.
 - A cover prompt (1080x1920) with the title kept inside the 3:4 grid crop (rows ~240-1680, ideally 280-1640) and away from edges. The cover is also the Explore first-frame tap target: readable topic, strong contrast, no episode/issue number.
 
+Write the storyboard as **one continuous film**: one lead, linked places, and each shot carrying on the action of the last. State how each shot picks up from the one before.
+
 Plan **8-12 clips of 4-8 s each** so a 50-65 s Reel stays in continuous motion.
 
-Name the **theme**, and give each shot a **layout** (`full`, `split`, `wipe`, `pip`, `strips`) and a **sound of the place**. Most shots are `full`; change layout on a re-hook. Write the voiceover with blank lines between beats and `[short pause]` before each re-hook, then run `node tools/script-check.mjs script.txt --theme <id>`.
+Name the **theme**, and give each shot a **layout** (`full`, `split`, `wipe`, `pip`, `strips`) and a **sound of the place**. Film Reels are `full` throughout; make the re-hook with a new angle, place or action. Write the voiceover with blank lines between beats and `[short pause]` before each re-hook, then run `node tools/script-check.mjs script.txt --theme <id>`.
 
 ## Output
 1. Locked nameable topic, then a hook options table with formula labels and the chosen one.
