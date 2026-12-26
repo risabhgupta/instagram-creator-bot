@@ -44,6 +44,8 @@ Default to recognition hooks. Include at least two recognition formulas. Use a "
 
 ## 3. Storyboard ({{50-65}} s, 50-65 s Retention Architecture)
 
+Write every shot as live-action film: name its shot size, lens, camera move, light source and action.
+
 Give each shot a layout (`full`, `split`, `wipe`, `pip`, `strips`) at the start of its Visual / motion cell. Default to `full`; change on a re-hook.
 
 | Time | Beat | Voiceover | On-screen text | Visual / motion | Camera / Transition Out | Continuity Anchor | Audio cue |
@@ -82,13 +84,13 @@ Word count: {{n}}. Estimated length: {{s}} s (must be ≥50.0; target 50-65). Vo
 
 ## 6. Style bible (reuse verbatim in every prompt)
 
-- **Style:** {{e.g. bright 3D clay render / flat vector / editorial photo / high-contrast light editorial / neo-brutalist grid / dark editorial}}
+- **Style:** live-action film, photorealistic; {{film reference in plain words, e.g. quiet handheld documentary}}
 - **Palette:** {{hex codes}}
 - **Lighting:** {{direction, softness, colour temperature}}
-- **Lens feel:** {{e.g. 35mm, slight wide}}
+- **Lenses:** {{e.g. 35mm for place, 50mm for people, macro for detail}}; 24 fps motion blur, light grain
 - **Surroundings:** set {{...}}; props {{...}}; moving air {{...}}; one imperfection {{...}}
 - **Background:** {{full-bleed world}}
-- **Characters / mascot:** {{character spec, if any}}
+- **Lead person:** {{age, face, hair, skin detail, wardrobe; real person with consent, or an invented one}}
 - **Recurring hero object:** {{object, colour, material, scale}}
 - **Typography for overlays:** {{font, weight}} (added in editing as kinetic in-scene type, not generated)
 
@@ -108,7 +110,7 @@ Generate text-free **full-bleed layered plates** (background / subject / foregro
 
 **Scene 1: Hook**
 ```
-Vertical 9:16 full-bleed moving-world plate for an Instagram Reel scene about {{topic}}. {{Subject and action}}. {{Environment filling the frame}}. {{Composition and camera}}. {{Lighting and materials}}. {{Style bible line}}. {{Layer note: background / subject / foreground; surface where kinetic text can later sit}}. CONTINUITY: subject identity = {{...}}; palette = {{...}}; lighting = {{...}}; lens feel = {{...}}; surroundings = {{...}}; recurring hero object = {{...}}. No text, no letters, no logos, no watermarks.
+Live-action film still, vertical 9:16 full-bleed, for an Instagram Reel scene about {{topic}}. {{Shot size, lens, depth}}. Natural skin and material texture. Photorealistic photography; no illustration, no 3D render. {{Subject and action}}. {{Environment filling the frame}}. {{Composition and camera}}. {{Lighting and materials}}. {{Style bible line}}. {{Layer note: background / subject / foreground; surface where kinetic text can later sit}}. CONTINUITY: subject identity = {{...}}; palette = {{...}}; lighting = {{...}}; lens feel = {{...}}; surroundings = {{...}}; recurring hero object = {{...}}. No text, no letters, no logos, no watermarks.
 ```
 
 **Scene 2: {{Beat}}**
@@ -132,14 +134,14 @@ Template: `[Camera move] + [Subject] + [Action] + [Secondary ambient motion] + [
 {{Camera move}} on {{subject}} as {{action}}; {{secondary ambient motion}}. Ends on {{end frame matching next shot}}. CONTINUITY: {{verbatim block}}. No new text, no morphing, no extra objects.
 ```
 
-**Transitions:** match cuts, first/last-frame transitions, frame chaining (clip N last frame seeds clip N+1 first frame), whip / push-through, object morphs.
+**Transitions:** match cuts, first/last-frame transitions, frame chaining (clip N last frame seeds clip N+1 first frame), whip / push-through, cut on action.
 
 ---
 
 ## 9. Cover prompt (1080x1920, 3:4 grid safe)
 
 ```
-Vertical 9:16 Instagram Reel cover background for "{{topic}}". {{Subject}}. {{Style bible line}}. {{Continuity Block}}. Keep the central area calm for a large title. No text, no logos, no watermarks.
+Live-action film still, vertical 9:16, Instagram Reel cover background for "{{topic}}". Photorealistic photography; no illustration, no 3D render. {{Subject}}. {{Style bible line}}. {{Continuity Block}}. Keep the central area calm for a large title. No text, no logos, no watermarks.
 ```
 
 - Add the cover title (3-7 words) in editing: "{{COVER TITLE}}".
@@ -171,6 +173,7 @@ Vertical 9:16 Instagram Reel cover background for "{{topic}}". {{Subject}}. {{St
 
 **Deterministic checks**
 - [ ] Runtime plan ≥50.0 s (target 50-65 s; 125-175 words)
+- [ ] Film Look: every shot photorealistic, with shot size, lens, camera move and light named
 - [ ] Zero slide / card beats; no planned static hold >2-3 s
 - [ ] Re-hooks at ~15 s and ~32 s
 - [ ] Motion + Continuity Block in every prompt

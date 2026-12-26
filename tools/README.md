@@ -17,7 +17,13 @@ For the Reel maker's built-in voice, also run `pip install -r tools/requirements
 node tools/make-reel.mjs examples/reel.json --preview --out output/my-reel
 node tools/make-reel.mjs examples/reel.json --out output/my-reel
 ```
-`--preview` speaks the script and draws three moments from every scene into `preview.jpg`, in about a minute. The full run writes `reel.mp4`, `reel-cover.jpg` and `captions.srt`; it took 6 minutes on a 4-core machine. Later runs reuse finished scenes, so changing captions, music or one scene's text is much quicker. Changing the script speaks it again, which shifts the timing and redraws everything. Copy `examples/reel.json` to start; its claims are an example and must be checked before anyone posts them.
+For animated projects, `--preview` speaks the script and draws three moments from every scene into `preview.jpg`, in about a minute. The full run writes `reel.mp4`, `reel-cover.jpg` and `captions.srt`; it took 6 minutes on a 4-core machine. Later runs reuse finished scenes, so changing captions, music or one scene's text is much quicker. Changing the script speaks it again, which shifts the timing and redraws everything. Copy `examples/reel.json` to start and delete its `"look": "animated"` line; its claims are an example and must be checked before anyone posts them.
+
+**Reels must look like real film.** By default every shot needs a `file` with real or photorealistic footage, and the build stops if one uses a built-in 3D scene:
+```json
+"shots": [{ "file": "clips/01-desk-close-up.mp4", "from": 0.5, "transition": "cut" }]
+```
+Set `"look": "animated"` only when the owner asks for an animated Reel, as the example does. The tool cannot judge whether a clip looks real, so check each one.
 
 A project is a theme plus **beats**. A beat has spoken `lines` and the `shots` shown while they are heard:
 ```json

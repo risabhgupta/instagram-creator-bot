@@ -32,11 +32,11 @@ Cover / profile grid: the grid shows a 3:4 tile, i.e. the middle 1080x1440 of a 
 ## 0. Fast path: the repository tools
 
 ### Make the whole Reel here
-When the owner asks for a finished Reel and has no footage, use `tools/make-reel.mjs` (format in `tools/README.md`):
+When the owner asks for a finished Reel, use `tools/make-reel.mjs` (format in `tools/README.md`) with real footage or photorealistic clips. If there are none, say so and deliver the Film Look shot list and prompts first.
 1. Finish the research and the script first. Every spoken claim needs a source in `research-context.md`.
-2. Copy `examples/reel.json` and write one beat per idea. Start shots and cues on the spoken word they illustrate.
-3. Choose scenes with `node tools/make-reel.mjs --scenes`. If none fits the topic, ask for footage or build a new scene; never force an unrelated one.
-4. Run `--preview` and look at every scene. Fix cropped subjects, and move captions off faces, labels and screens with `caption`.
+2. Copy `examples/reel.json`, delete its `"look": "animated"` line, and write one beat per idea. Start shots and cues on the spoken word they illustrate.
+3. Give every shot or panel a `file` that passes **Film Look** in `instagram-ai-visuals-and-motion-prompts`. The built-in scenes are 3D animation: use them only when the owner explicitly asks for an animated Reel, and set `"look": "animated"` in the project.
+4. Look at every clip (for animated scenes, run `--preview`). Fix cropped subjects, and move captions off faces, labels and screens with `caption`.
 5. Render, run `qc.mjs`, then look at the hook, each cue moment and the last frame at full size.
 6. Tell the owner what you could not check: you cannot hear the voice, and invented props (digits, notes, scores) are illustrations. Ask them to listen once and to turn on Instagram's AI label.
 
@@ -65,14 +65,15 @@ Change layout **on a re-hook** (~15 s, ~32 s) so the visual turn lands with the 
 - Use one theme from `design/themes.json` for the whole Reel. Its grade unifies clips from different sources; fix exposure and white balance first.
 - Check skin after grading. If it turns blue, green or orange, set `"grade": false` and grade by hand.
 - Each shot shows the place: set, light, one or two props and something moving in the air.
-- Prefer real footage for proof, hands, food and faces. Use AI shots for what cannot be filmed.
+- Follow **Film Look** in `instagram-ai-visuals-and-motion-prompts` on every shot. Prefer real footage for proof, hands, food and faces; use photorealistic AI shots for what cannot be filmed.
+- Match exposure, white balance, grain and motion blur across clips so real and AI shots feel like one camera.
 
 ## 1. Prepare
 - Check tools: `node -v`, `ffmpeg -version`, `ffprobe -version`, a headless browser (Playwright/Chromium) if rendering HTML, Python + Pillow for sheets.
 - Collect assets: scene images/clips (AI-generated, stock with a licence, screen recordings, user footage), layered plates for parallax, fonts (open-licence such as Inter, Poppins, Montserrat, Anton), music and SFX the creator has rights to. Avoid third-party watermarks (they reduce distribution).
 - Pick the renderer:
   - **Remotion** (React): best for reusable templates, kinetic text tracked into the scene, data-driven scenes. `npx create-video@latest`, preview with `npx remotion studio`, render with `npx remotion render <comp-id> out.mp4 --codec h264`. Remotion is free for individuals and small companies; larger companies need a licence.
-  - **HTML/CSS/canvas or Three.js + frame capture**: deterministic frame-by-frame screenshots (e.g. Playwright driving `window.renderAt(t)`), then encode the frames with FFmpeg. Good for custom animated explainers.
+  - **HTML/CSS/canvas or Three.js + frame capture**: deterministic frame-by-frame screenshots (e.g. Playwright driving `window.renderAt(t)`), then encode the frames with FFmpeg. Good for tracked text over footage, or an animated Reel the owner explicitly asked for.
   - **FFmpeg**: concatenating clips, overlays, captions, audio mixing, and Ken Burns only as a supporting move on a plate that already has subject or ambient motion.
 
 ## 2. Audio first, then time the visuals
@@ -91,6 +92,7 @@ Ban slide-style, PowerPoint and static card-deck Reels. Use a **full-bleed conti
 - Keep kinetic text inside safe zones `x 90-900, y 250-1440`.
 - Frame 0 already shows the full hook text and motion; no blank or fade-in intro. Frame 0 and the cover must also earn an Explore tap to full-screen.
 - A small in-video beat progress counter (for example `03 / 10`) is allowed. Do not burn in episode/issue numbering (`#06`, `Ep 7`).
+- Every shot looks like live-action film: photorealistic people, objects and places. Fail any shot that looks drawn, rendered or plastic.
 - One focal point per scene; change the frame every beat.
 - Continuous, purposeful motion (push-ins, parallax, progressive reveals, subject action, ambient motion). Ken Burns zooms/pans alone are not sufficient.
 - Type: bold sans-serif (700+), high contrast (white with dark outline/shadow). Headline large (on 1080 width, roughly 80 px+), body captions roughly 48-64 px. Minimum supporting text ~44 px.

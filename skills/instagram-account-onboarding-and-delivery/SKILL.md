@@ -22,7 +22,7 @@ Capture only what is missing; propose sensible defaults for the rest:
 - **Goal:** reach, followers, saves/sends, community, leads, sales or bookings.
 - **Content pillars:** 3-5 recurring themes the account will own.
 - **Formats:** faceless motion-first Reels (≥50.0 s, full-bleed), talking head, voiceover over footage, carousels, static posts, Stories. Card layouts belong on carousels unless the owner explicitly requests them on a Reel.
-- **Visual identity:** style family (e.g. bright 3D clay, flat vector, editorial photo, hand-drawn, paper collage, high-contrast light editorial, neo-brutalist grid, dark editorial), palette, fonts, mascot or on-camera person, cover system. Palette may vary by topic.
+- **Visual identity:** Reels are always live-action film with real or photorealistic people and objects. For carousels, a style family (e.g. bright 3D clay, flat vector, editorial photo, hand-drawn, paper collage, high-contrast light editorial, neo-brutalist grid, dark editorial), palette, fonts, mascot or on-camera person, cover system. Palette may vary by topic.
 - **Voice and tone:** language, humour, formality, words to avoid.
 - **Constraints:** claims that need care (health, finance, legal), disclosure rules, licensed media only, brand partners.
 - **Cadence and tools:** posts per week, preferred AI models (Nano Banana, Veo, Kling, Seedance, Runway, image tools), editors (CapCut, Canva, Remotion), voiceover tools.

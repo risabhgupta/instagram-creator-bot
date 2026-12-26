@@ -1,4 +1,5 @@
 {
+  "look": "animated",
   "theme": "mono-signal",
   "voice": { "voice": 5, "lang": "en", "speed": 0.93, "pause": 1.2 },
   "pronounce": { "astra": "AE S T R AH", "openai's": "OW P AH N EY AY Z", "passcode": "P AE S K OW D", "passcodes": "P AE S K OW D Z" },

@@ -17,7 +17,7 @@ Save as `instagram-content/_brand/brand-brief.md`. Every topic pack reads this f
 - **Real places we can film:** {{kitchen, workshop, trail, studio}}
 - **Set, light, props, air:** {{start from the theme, then swap in things the owner really has}}
 - **Recurring hero object:** {{object, colour, material, scale}}
-- **Person or mascot on camera:** {{who, and consent status}}
+- **Lead person on camera:** {{owner or team member with consent, or an invented photorealistic person}}
 
 ## Voice
 - **Who speaks:** {{owner recording / licensed TTS voice and its fixed ID}}

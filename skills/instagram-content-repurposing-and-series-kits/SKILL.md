@@ -42,12 +42,12 @@ Assets: Reel cover, carousel cover, Story frames, Highlight candidate
 - Adapt natively: a Reel script is spoken and timed; a carousel is read and skimmed; Stories are conversational.
 
 ## 4. Shared visual system
-- One style bible for the kit: palette, fonts, label style, mascot/illustration style, cover layout.
+- One style bible for the kit: palette, fonts, label style, lead person, cover layout. The Reel and its cover stay live-action film; illustration or mascots are for carousels only.
 - Covers: Reel cover 1080x1920 with title inside the 3:4 grid crop; carousel cover 1080x1350 or 1080x1440 with text in the centre; Story frames 1080x1920 with text between y ~250 and ~1600.
 - Reuse generated plates and graphics across formats by re-cropping and re-laying out, not by stretching.
 
 ## 5. Motion-graphic explainer assets
-For diagrams, flows, counters, maps or charts inside a Reel or carousel, prefer code-driven graphics over AI video: text stays exact and timing is controllable.
+For diagrams, flows, counters, maps or charts, prefer code-driven graphics over AI video: text stays exact and timing is controllable. In a Reel, place them inside a filmed shot (on a screen, page or wall); never cut to a full-screen graphic.
 - **HTML/CSS/SVG + headless browser frame capture** (Playwright/Puppeteer): render each frame by setting time deterministically, then encode with FFmpeg. Good for UI mockups and kinetic text integrated into a moving Reel scene. Card layouts stay on carousels.
 - **Remotion** (React): reusable components, data-driven scenes, captions.
 - **Manim Community** (Python): precise diagrams, graphs, transformations. Vertical output:

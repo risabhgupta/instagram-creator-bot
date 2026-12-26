@@ -10,6 +10,7 @@ Turn one idea into a complete Reel people finish and send. A Reel is decided in 
 **Owner rules for every Reel**
 - Finished runtime is **≥50.0 seconds**. Target **50-65 seconds** (~125-175 spoken words at 150-165 wpm).
 - Storytelling is **full-bleed, continuous-motion, 9:16**. Ban slide-style, PowerPoint and static card-deck Reels. Card layouts belong on carousels, or when the owner explicitly requests them.
+- Every shot is written as **live-action film**: real or photorealistic people, objects and places, following **Film Look** in `instagram-ai-visuals-and-motion-prompts`. Animation only on the owner's explicit request.
 - Kinetic text lives **inside** the moving scene: attached to objects, revealed by camera moves, or placed on surfaces. Never standalone static text cards.
 
 2026 length research: 30-60 s maximizes reach (FeedHive 2026) and 45-60 s maximizes engagement (Socialinsider 2026). 65-90 s can be tested selectively. Reels longer than 3 minutes lose non-follower recommendations. Default every Reel to the 50-65 s complete-story window so it sits inside both the reach and engagement bands while clearing the ≥50.0 s owner minimum.
@@ -88,11 +89,12 @@ Produce a table:
 | Time | Beat | Voiceover | On-screen text | Visual / motion | Camera / Transition Out | Continuity Anchor | Audio cue |
 |---|---|---|---|---|---|---|---|
 
-- **Camera / Transition Out:** the camera move and how this shot hands off (match cut, first/last-frame chain, whip, push-through, object morph).
+- **Visual / motion:** the person or object, one action, the real place, shot size and light source.
+- **Camera / Transition Out:** lens, one motivated camera move, and how this shot hands off (cut on action, match cut, first/last-frame chain, whip, push-through).
 - **Continuity Anchor:** the subject identity, palette, lighting direction, lens feel, and recurring hero object that must match the next shot.
 
-Then, if the visuals will be AI-generated or animated:
-- A consistent style guide (palette, lighting, type style, illustration style) so every scene matches. High-contrast light editorial and neo-brutalist grid styles work alongside dark styles, so the palette can vary by topic while the account still reads as one system.
+Then, if the visuals will be AI-generated:
+- A consistent style guide (palette, lighting, lens, wardrobe, type style) so every scene matches. High-contrast light editorial and neo-brutalist grid styles work alongside dark styles, so the palette can vary by topic while the account still reads as one system.
 - One visual prompt per scene: full-bleed moving world, subject, composition, motion, style, continuity block, and "no text in the image" if kinetic text is added later in editing.
 - A cover prompt (1080x1920) with the title kept inside the 3:4 grid crop (rows ~240-1680, ideally 280-1640) and away from edges. The cover is also the Explore first-frame tap target: readable topic, strong contrast, no episode/issue number.
 
