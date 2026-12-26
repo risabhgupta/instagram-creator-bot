@@ -33,4 +33,12 @@ The research used search results. The article pages could not be opened from the
 | Instagram's head expects raw, human content to stand out from AI material ([Nation Thailand](https://www.nationthailand.com/news/general/40060637)) | Reported statement about 2026 | real footage first, small voice imperfections kept |
 | Reels UI margins of 14% top, 35% bottom, 6% sides ([Zeely](https://zeely.ai/blog/master-instagram-safe-zones/), [Influencer Marketing Hub](https://influencermarketinghub.com/resources/instagram-video-sizes-safe-zones-and-crop-guide-for-2026/)) | Third-party reports that disagree with each other | captions end above `y=1248` |
 
+## Cross-check of the bot's own rules (26 December 2026)
+| Rule in this repository | What other sources say | Result |
+|---|---|---|
+| Always 15 hashtags | Many guides report that Instagram's Help Center now caps posts at **five**, announced on 18 December 2025 ([Ignis](https://ignisapp.co/blog/instagram-hashtag-limit-2026), [Instapect](https://instapect.com/blog/do-hashtags-work-on-instagram)). Some note that Meta's API text still says 30 | **At risk.** Kept as the owner's rule. Put the five strongest tags first, and use `post-check.mjs --five` if a post is rejected |
+| Reels of 50-65 s | [FeedHive](https://www.feedhive.com/blog/instagram-reels-length) favours 30-60 s for reach. Socialinsider, as reported by others, favours 45-60 s for engagement. [Buffer](https://buffer.com/resources/instagram-reels-length/) found the most reach at 90 s to 3 min | **Reasonable, not settled.** Test longer cuts against the account's own data |
+| *Your Algorithm* is global on Reels, Explore and Feed since June 2026 | Launched on Reels in December 2025 ([Instagram](https://about.instagram.com/blog/announcements/reels-algorithm-control)). Later reports cover Explore and the main feed | **Partly confirmed.** No source found confirms a complete global rollout |
+| Captions above y=1248 | The 35% bottom margin is widely repeated by third parties. No page by Meta stating it was found | **Cautious choice**, not an official number |
+
 Nothing here promises reach. Test one variable at a time and let the account's own Insights decide.

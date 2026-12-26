@@ -1,7 +1,8 @@
-import { readFileSync, mkdirSync } from "node:fs";
+import { readFileSync, mkdirSync, realpathSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { spawnSync } from "node:child_process";
+import opentype from "opentype.js";
 
 export const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 export const DESIGN = JSON.parse(readFileSync(join(ROOT, "design/themes.json"), "utf8"));
@@ -33,6 +34,28 @@ export function args(argv, spec) {
   }
   return out;
 }
+
+/** True when a file is run directly. Real paths, so spaces and symlinked folders work. */
+export const isMain = url => !!process.argv[1] && realpathSync(process.argv[1]) === realpathSync(fileURLToPath(url));
+
+/** Read a numeric option; anything that is not a number in range is an error. */
+export function num(a, key, dflt, min = 0, max = Infinity) {
+  const v = a[key] === undefined ? dflt : Number(a[key]);
+  if (a[key] === "" || !Number.isFinite(v) || v < min || v > max) throw new Error(`--${key} must be a number${max < Infinity ? ` from ${min} to ${max}` : ` of at least ${min}`}`);
+  return v;
+}
+
+// Letters with their combining marks, so Hindi vowel signs do not split a word.
+export const WORD = /[\p{L}\p{N}][\p{L}\p{M}\p{N}'’.,:%\u200c\u200d-]*/gu;
+export const countWords = s => (s.match(WORD) ?? []).length;
+
+const parsed = new Map();
+export function parseFont(key) {
+  if (!parsed.has(key)) parsed.set(key, opentype.parse(new Uint8Array(readFileSync(font(key).path)).buffer));
+  return parsed.get(key);
+}
+/** Visible characters in `text` that this font cannot draw. */
+export const missing = (key, text) => [...new Set(text.replace(/[\s\u200b-\u200d\ufe0f]/g, ""))].filter(c => !parseFont(key).charToGlyphIndex(c));
 
 export function run(cmd, a) {
   const r = spawnSync(cmd, a, { encoding: "utf8", maxBuffer: 1 << 28 });

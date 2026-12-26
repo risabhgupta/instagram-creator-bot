@@ -23,7 +23,7 @@ The ask   One only: send to a specific named person, save, comment a keyword, or
 Hashtags  Always 15 relevant, non-duplicate tags in the tiered mix below, on their own line at the end.
 ```
 - Limit 2,200 characters; most good captions are far shorter.
-- Lock the caption to the same **one clear, nameable topic** as the post. Instagram's *Your Algorithm* has been live globally across Feed, Reels and Explore since June 2026. Put that topic in the search phrases a person would type, and keep it consistent with the spoken audio, on-screen text and alt text so viewers who opted into the topic get matched reliably.
+- Lock the caption to the same **one clear, nameable topic** as the post. Instagram's *Your Algorithm* launched on Reels in December 2025 and has since been extended to Explore and the main feed (availability may vary). Put that topic in the search phrases a person would type, and keep it consistent with the spoken audio, on-screen text and alt text so viewers who opted into the topic get matched reliably.
 
 ### 1.1 SEO alignment across all 4 surfaces
 The locked topic and its keywords must be recoverable from:
@@ -35,6 +35,8 @@ The locked topic and its keywords must be recoverable from:
 If any surface uses a different topic, *Your Algorithm* matching splits.
 
 ### 1.2 Always 15 hashtags
+**Put the five strongest first** (3 exact-topic, then the 2 best niche tags). Many 2026 guides report a hard limit of five per post, so an upload may be rejected or trimmed. Run `node tools/post-check.mjs caption.txt --topic "<locked topic>"`; `--five` prints the fallback version. After publishing, confirm how many tags are live and tell the owner if Instagram dropped any.
+
 Every post and Reel caption includes **always 15 relevant, non-duplicate hashtags** in this clean tiered mix:
 
 | Tier | Count | Role | Example shape (any niche) |

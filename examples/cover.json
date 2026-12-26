@@ -1,0 +1,8 @@
+{
+  "theme": "aqua-current",
+  "handle": "@yourhandle",
+  "size": "9:16",
+  "slides": [
+    { "layout": "cover", "kicker": "Kitchen storage", "title": "Your fridge door is *lying*" }
+  ]
+}

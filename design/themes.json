@@ -46,6 +46,11 @@
       "family": "Caveat",
       "file": "caveat/700Bold/Caveat_700Bold.ttf",
       "weight": 700
+    },
+    "baloo": {
+      "family": "Baloo 2",
+      "file": "baloo-2/800ExtraBold/Baloo2_800ExtraBold.ttf",
+      "weight": 800
     }
   },
   "themes": {
@@ -321,5 +326,6 @@
       "music": "dark garage or synthwave, 118-130 BPM",
       "captions": "pop"
     }
-  }
+  },
+  "fallback_font": "baloo"
 }

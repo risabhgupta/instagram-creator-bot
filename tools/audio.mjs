@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 // Polish a voiceover, build ambience and effects around it, duck the beds and master for Instagram.
 import { existsSync, readFileSync, rmSync } from "node:fs";
-import { join, resolve } from "node:path";
-import { args, duration, ensureDir, fail, run, theme } from "./lib.mjs";
+import { join } from "node:path";
+import { args, duration, ensureDir, fail, isMain, num, run, theme } from "./lib.mjs";
 import { AMBIENCE, SFX, SR, ambience, rng, writeWav } from "./synth.mjs";
 
 // EQ then control. Input is levelled to -18 LUFS first, so thresholds mean the same on every recording.
@@ -82,14 +82,14 @@ export function build({ voice, preset, music, amb, cues = [], tail = 1.2, denois
   return { ...m, seconds: duration(p("master.wav")), stems };
 }
 
-if (process.argv[1] && resolve(process.argv[1]) === resolve(new URL(import.meta.url).pathname)) {
+if (isMain(import.meta.url)) {
   const a = args(process.argv.slice(2), { theme: 1, preset: 1, music: 1, ambience: 1, sfx: 1, tail: 1, denoise: "flag", draft: "flag", out: 1 });
   if (!a._[0]) fail("usage: audio.mjs voice.wav --theme id [--preset p] [--music f] [--ambience kind|file|none] [--sfx cues.json] [--denoise] [--draft] [--out dir]");
   try {
     const t = a.theme && theme(a.theme), out = a.out ?? "output/audio";
     const r = build({
       voice: a._[0], preset: a.preset ?? t?.voice.preset ?? "clear", music: a.music, amb: a.ambience ?? t?.ambience,
-      cues: a.sfx ? JSON.parse(readFileSync(a.sfx, "utf8")) : [], tail: Number(a.tail ?? 1.2), denoise: a.denoise, out,
+      cues: a.sfx ? JSON.parse(readFileSync(a.sfx, "utf8")) : [], tail: num(a, "tail", 1.2, 0, 10), denoise: a.denoise, out,
     });
     console.log(`master.wav: ${r.seconds.toFixed(1)} s, ${r.lufs} LUFS, peak ${r.peak} dBTP. Stems: ${r.stems.join(", ")} (in ${out})`);
     const bad = [];
