@@ -25,11 +25,24 @@ Write a short style bible before generating anything and reuse it verbatim in ev
 - Aspect ratio and resolution for each asset type: 9:16 for Reel scenes and covers, 4:5 or 3:4 for carousel/feed, 9:16 for Stories.
 Build a **master image** first (style + character + palette), get it approved, then branch each scene 1-2 edits from the master. Long chains of sequential edits soften detail.
 
+Start from a theme in `design/themes.json`: it already has the palette, light, set, props, moving air and camera. Then replace generic props with things from the owner's real life.
+
+### 1.0 Build the surroundings
+A subject on a plain gradient looks generated. Describe a place someone could walk into:
+- **Set:** where exactly, and what is worn or used there.
+- **Light:** source, direction, time of day, colour temperature. One key light, kept across the Reel.
+- **Props:** two or three that belong to the story, one of them the hero object.
+- **Depth:** something near the lens, the subject, something happening behind.
+- **Air:** the ambient motion (steam, dust, ripples, leaves).
+- **Imperfection:** a crumb, a crease, an uneven stack. Avoid spotless symmetry and glossy skin.
+
+Fill the frame with the theme's `surroundings` block, then paste the same words into the Continuity Block below.
+
 ### 1.1 Verbatim Continuity Block
 Write this block once and paste it **unchanged** into every Reel scene prompt and every motion prompt:
 
 ```
-CONTINUITY: subject identity = {{full character/subject spec}}; palette = {{hex codes}}; lighting = {{direction, softness, colour temperature}}; lens feel = {{e.g. 35mm, slight wide, shallow depth}}; recurring hero object = {{object, colour, material, scale}}. Keep these identical to the master.
+CONTINUITY: subject identity = {{full character/subject spec}}; palette = {{hex codes}}; lighting = {{direction, softness, colour temperature}}; lens feel = {{e.g. 35mm, slight wide, shallow depth}}; surroundings = {{set, props, air from the theme}}; recurring hero object = {{object, colour, material, scale}}. Keep these identical to the master.
 ```
 
 Models have no memory between generations. A shortened or paraphrased continuity block is a continuity break.

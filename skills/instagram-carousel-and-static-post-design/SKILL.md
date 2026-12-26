@@ -51,7 +51,23 @@ Offer 3 cover hook options from different angles (numbered list, contrarian, mis
 - Images: only the user's own or licensed images, screenshots or logos. Do not fabricate screenshots of real products. Otherwise design with type, numbers, cards and simple shapes.
 - Build each element as its own positioned layer so later edits ("move the title up") are one change.
 
-## Build and render (HTML -> image)
+## Themes and layouts
+Pick the account's theme from `design/themes.json`, write a deck JSON and render it:
+```bash
+node tools/carousel.mjs deck.json --theme <id> --out output/carousel
+```
+- **Vary the rhythm.** Never use the same layout three times in a row. A strong default: cover, statement, compare, number, photo, steps, recap, cta.
+- **One idea per slide:** one sentence, one number or one image.
+- **Carry the swipe.** The continuous ribbon runs through the whole deck, so each edge shows something unfinished. Do not add "swipe" text or arrows.
+- **Include real evidence.** At least one `photo` slide when the topic can be photographed.
+- **Cutout covers:** a transparent PNG of the subject under a huge headline is the strongest option when you have a clean photo.
+- **One accent word per headline**, marked with `*asterisks*`.
+- **Consider music.** Instagram's head has said carousels with music seem to do better; use a licensed track that suits the theme.
+- If the tool says copy does not fit, cut words. Do not shrink the type.
+
+Layouts and fields are in `tools/README.md`. Hand-build only what the tool cannot do.
+
+## Build by hand (HTML -> image)
 ```html
 <!-- slide-01.html -->
 <style>
@@ -59,7 +75,7 @@ Offer 3 cover hook options from different angles (numbered list, contrarian, mis
   .slide{position:relative;width:1080px;height:1350px;overflow:hidden;background:#F7F1E6;color:#1B1B1B;font-family:Inter,Arial,sans-serif}
   .L{position:absolute}
   .hook{font-size:112px;font-weight:800;line-height:1.05}
-  .foot{left:88px;right:88px;bottom:60px;display:flex;justify-content:bottom;font-size:30px;opacity:.7}
+  .foot{left:88px;right:88px;bottom:60px;display:flex;font-size:30px;opacity:.7}
 </style>
 <div class="slide">
   <div class="L hook" style="left:88px;top:380px;width:904px">Your 6-word cover hook</div>

@@ -1,0 +1,30 @@
+{
+  "name": "instagram-creator-bot",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "carousel": "node tools/carousel.mjs",
+    "script-check": "node tools/script-check.mjs",
+    "audio": "node tools/audio.mjs",
+    "captions": "node tools/captions.mjs",
+    "reel": "node tools/reel.mjs",
+    "test": "node --test tests/*.test.mjs"
+  },
+  "dependencies": {
+    "@expo-google-fonts/anton": "0.4.2",
+    "@expo-google-fonts/archivo-black": "0.4.1",
+    "@expo-google-fonts/bricolage-grotesque": "0.4.2",
+    "@expo-google-fonts/caveat": "0.4.2",
+    "@expo-google-fonts/dm-sans": "0.4.2",
+    "@expo-google-fonts/fraunces": "0.4.3",
+    "@expo-google-fonts/instrument-serif": "0.4.1",
+    "@expo-google-fonts/inter": "0.4.3",
+    "@expo-google-fonts/space-grotesk": "0.4.1",
+    "opentype.js": "2.0.2"
+  }
+}

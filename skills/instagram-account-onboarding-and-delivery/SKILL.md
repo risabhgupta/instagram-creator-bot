@@ -28,7 +28,9 @@ Capture only what is missing; propose sensible defaults for the rest:
 - **Cadence and tools:** posts per week, preferred AI models (Nano Banana, Veo, Kling, Seedance, Runway, image tools), editors (CapCut, Canva, Remotion), voiceover tools.
 - **Approval rules:** what may be published without asking, and what always needs the owner's explicit approval (default: every publish, comment, DM and profile change).
 
-Save the result as a brand brief (e.g. `instagram-content/_brand/brand-brief.md`) and reuse it for every topic.
+Show the owner two or three themes from `design/themes.json` that suit the niche, rendered with their own words (`node tools/carousel.mjs`), and let them choose a home theme. Existing brand colours always win.
+
+Save the result as `instagram-content/_brand/brand-brief.md`, using `templates/google-drive-topic-pack/brand-brief.md`, and reuse it for every topic. It fixes the theme, surroundings, voice and sound.
 
 ## Stage 2: Google Drive content workspace
 Create (or locate) a root folder named `instagram-content/` with this layout:

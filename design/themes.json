@@ -1,0 +1,325 @@
+{
+  "updated": "2026-12-26",
+  "note": "palette: ink is text on bg and on surface; accent_ink is text on accent. second is decorative only.",
+  "fonts": {
+    "anton": {
+      "family": "Anton",
+      "file": "anton/400Regular/Anton_400Regular.ttf",
+      "weight": 400
+    },
+    "archivo": {
+      "family": "Archivo Black",
+      "file": "archivo-black/400Regular/ArchivoBlack_400Regular.ttf",
+      "weight": 400
+    },
+    "bricolage": {
+      "family": "Bricolage Grotesque",
+      "file": "bricolage-grotesque/800ExtraBold/BricolageGrotesque_800ExtraBold.ttf",
+      "weight": 800
+    },
+    "fraunces": {
+      "family": "Fraunces",
+      "file": "fraunces/600SemiBold/Fraunces_600SemiBold.ttf",
+      "weight": 600
+    },
+    "spacegrotesk": {
+      "family": "Space Grotesk",
+      "file": "space-grotesk/700Bold/SpaceGrotesk_700Bold.ttf",
+      "weight": 700
+    },
+    "instrument": {
+      "family": "Instrument Serif",
+      "file": "instrument-serif/400Regular/InstrumentSerif_400Regular.ttf",
+      "weight": 400
+    },
+    "inter": {
+      "family": "Inter",
+      "file": "inter/500Medium/Inter_500Medium.ttf",
+      "weight": 500
+    },
+    "dmsans": {
+      "family": "DM Sans",
+      "file": "dm-sans/500Medium/DMSans_500Medium.ttf",
+      "weight": 500
+    },
+    "caveat": {
+      "family": "Caveat",
+      "file": "caveat/700Bold/Caveat_700Bold.ttf",
+      "weight": 700
+    }
+  },
+  "themes": {
+    "aqua-current": {
+      "name": "Aqua Current",
+      "best_for": "wellness, travel, tech, education, skincare",
+      "evidence": "Pantone 2027 Color of the Year, Aqua Splash 14-4812 (screen hex is a third-party approximation)",
+      "palette": {
+        "bg": "#07191D",
+        "surface": "#0F2A30",
+        "ink": "#F1FAFA",
+        "accent": "#85CED1",
+        "accent_ink": "#07191D",
+        "second": "#FF8A5B"
+      },
+      "fonts": {
+        "display": "bricolage",
+        "body": "dmsans"
+      },
+      "look": "glow",
+      "grade": "eq=contrast=1.06:saturation=1.08,colorbalance=rs=-0.03:bs=0.05:bh=0.02",
+      "surroundings": {
+        "set": "poolside tile, wet stone, glass and rippling water",
+        "light": "late-morning sun bounced off water, moving caustics, 5200K",
+        "props": "ribbed glass, linen towel, citrus, polished pebbles",
+        "air": "drifting mist and light ripples on every wall",
+        "camera": "slow glide at water level, 35mm"
+      },
+      "voice": {
+        "preset": "clear",
+        "wpm": 155,
+        "direction": "bright, calm and lightly amused; smile on the hook, slow down for the proof"
+      },
+      "ambience": "water",
+      "music": "airy electronic, soft pluck, 100-110 BPM",
+      "captions": "pop"
+    },
+    "luminous-blue": {
+      "name": "Luminous Blue",
+      "best_for": "business, finance, news, careers, sport",
+      "evidence": "WGSN x Coloro 2027 Colour of the Year, Luminous Blue, with S/S 27 key colour Energy Orange (hexes are approximations)",
+      "palette": {
+        "bg": "#1F2BD8",
+        "surface": "#1620A8",
+        "ink": "#FFFFFF",
+        "accent": "#FFB38A",
+        "accent_ink": "#141C8C",
+        "second": "#FF6A2B"
+      },
+      "fonts": {
+        "display": "archivo",
+        "body": "inter"
+      },
+      "look": "grid",
+      "grade": "eq=contrast=1.1:saturation=1.12,colorbalance=bs=0.06:rh=0.02",
+      "surroundings": {
+        "set": "modern concrete atrium with one saturated blue wall",
+        "light": "hard directional sun, crisp shadow edges, 5600K",
+        "props": "steel rail, orange chair, stacked paper, long escalator",
+        "air": "commuters blurred behind, moving shadow bars",
+        "camera": "confident dolly forward, 28mm"
+      },
+      "voice": {
+        "preset": "energetic",
+        "wpm": 162,
+        "direction": "direct and certain, short sentences, land hard on numbers"
+      },
+      "ambience": "city",
+      "music": "punchy drums and bass, 115-125 BPM",
+      "captions": "pop"
+    },
+    "paper-collage": {
+      "name": "Paper Collage",
+      "best_for": "behind the scenes, recaps, parenting, crafts, books",
+      "evidence": "Collage and scrapbook layouts named in 2027 design round-ups (opinion)",
+      "palette": {
+        "bg": "#F3EBDD",
+        "surface": "#FFFDF7",
+        "ink": "#221D18",
+        "accent": "#C8391F",
+        "accent_ink": "#FFFFFF",
+        "second": "#2F6B57"
+      },
+      "fonts": {
+        "display": "archivo",
+        "body": "dmsans"
+      },
+      "look": "paper",
+      "grade": "eq=contrast=1.03:saturation=0.96:gamma=1.03,colorbalance=rs=0.03:bh=-0.04",
+      "surroundings": {
+        "set": "craft table seen from above, torn paper hills and card buildings",
+        "light": "soft north window from the left, real paper shadows, 5000K",
+        "props": "washi tape, scissors, stamps, dried flowers",
+        "air": "scraps flutter, tape corners lift",
+        "camera": "stop-motion top-down slide, 50mm"
+      },
+      "voice": {
+        "preset": "warm",
+        "wpm": 152,
+        "direction": "like telling a friend across the table; leave small imperfections in"
+      },
+      "ambience": "room",
+      "music": "brushed drums, upright piano, 90-100 BPM",
+      "captions": "karaoke"
+    },
+    "type-poster": {
+      "name": "Type Poster",
+      "best_for": "opinions, myths, lists, marketing, food",
+      "evidence": "Oversized readable type; WGSN S/S 27 key colour Pop Pink (approximate hex)",
+      "palette": {
+        "bg": "#FF5FA2",
+        "surface": "#FFE45C",
+        "ink": "#17120F",
+        "accent": "#17120F",
+        "accent_ink": "#FFFFFF",
+        "second": "#FFE45C"
+      },
+      "fonts": {
+        "display": "anton",
+        "body": "inter"
+      },
+      "look": "brutal",
+      "grade": "eq=contrast=1.12:saturation=1.18",
+      "surroundings": {
+        "set": "seamless colour studio sweep with giant physical props",
+        "light": "hard flash with a sharp drop shadow, 5600K",
+        "props": "oversized everyday object, painted blocks, checker floor",
+        "air": "confetti, rolling balls, swinging sign",
+        "camera": "snap zoom, then hold on strong subject action, 24mm"
+      },
+      "voice": {
+        "preset": "energetic",
+        "wpm": 165,
+        "direction": "playful and punchy; raise the last word of questions, drop it on verdicts"
+      },
+      "ambience": "none",
+      "music": "bouncy percussion, handclaps, 120-128 BPM",
+      "captions": "pop"
+    },
+    "clay-home": {
+      "name": "Clay Home",
+      "best_for": "interiors, cooking, local business, beauty, slow living",
+      "evidence": "WGSN S/S 27 key colour Clay (approximate hex)",
+      "palette": {
+        "bg": "#F4E6DA",
+        "surface": "#FFF7F0",
+        "ink": "#38211A",
+        "accent": "#A8492D",
+        "accent_ink": "#FFFFFF",
+        "second": "#6F7A4B"
+      },
+      "fonts": {
+        "display": "fraunces",
+        "body": "dmsans"
+      },
+      "look": "arch",
+      "grade": "eq=contrast=1.02:saturation=1.02:gamma=1.04,colorbalance=rs=0.05:rm=0.03:bh=-0.05",
+      "surroundings": {
+        "set": "limewashed kitchen with terracotta and worn wood",
+        "light": "golden-hour side light through a curtain, 3800K",
+        "props": "handmade ceramics, olive branch, linen, copper pan",
+        "air": "steam, dust in the light, curtain moving",
+        "camera": "slow push-in at counter height, 50mm"
+      },
+      "voice": {
+        "preset": "warm",
+        "wpm": 150,
+        "direction": "low, close and unhurried; let the natural sounds finish"
+      },
+      "ambience": "room",
+      "music": "nylon guitar, soft rhodes, 80-92 BPM",
+      "captions": "editorial"
+    },
+    "meadow": {
+      "name": "Meadow",
+      "best_for": "outdoors, fitness, pets, gardening, sustainability",
+      "evidence": "WGSN S/S 27 key colour Meadowland Green (approximate hex)",
+      "palette": {
+        "bg": "#EAF0D8",
+        "surface": "#FBFDF3",
+        "ink": "#1C2B14",
+        "accent": "#3F6B1F",
+        "accent_ink": "#FFFFFF",
+        "second": "#E2602B"
+      },
+      "fonts": {
+        "display": "bricolage",
+        "body": "dmsans"
+      },
+      "look": "arch",
+      "grade": "eq=contrast=1.05:saturation=1.1,colorbalance=gs=0.02:rh=0.03:bh=-0.03",
+      "surroundings": {
+        "set": "tall-grass field edge with a dirt path and distant trees",
+        "light": "early sun behind the subject, dewy haze, 4600K",
+        "props": "enamel mug, canvas bag, wildflowers, worn boots",
+        "air": "grass waves, pollen, birds crossing",
+        "camera": "walking follow shot at knee height, 28mm"
+      },
+      "voice": {
+        "preset": "clear",
+        "wpm": 155,
+        "direction": "open and encouraging, outdoors energy without shouting"
+      },
+      "ambience": "wind",
+      "music": "acoustic strums, hand percussion, 98-108 BPM",
+      "captions": "karaoke"
+    },
+    "mono-signal": {
+      "name": "Mono Signal",
+      "best_for": "design, photography, productivity, fashion, essays",
+      "evidence": "Monochrome with one accent, named in 2027 carousel round-ups (opinion)",
+      "palette": {
+        "bg": "#F5F5F2",
+        "surface": "#FFFFFF",
+        "ink": "#111111",
+        "accent": "#D92B04",
+        "accent_ink": "#FFFFFF",
+        "second": "#6B6B66"
+      },
+      "fonts": {
+        "display": "spacegrotesk",
+        "body": "inter"
+      },
+      "look": "swiss",
+      "grade": "hue=s=0.12,eq=contrast=1.12:gamma=0.98",
+      "surroundings": {
+        "set": "empty gallery with one red object",
+        "light": "single large softbox, deep falloff, 5000K",
+        "props": "plinth, steel ruler, black cable, folded paper",
+        "air": "one shadow crossing the wall",
+        "camera": "precise lateral track, 50mm"
+      },
+      "voice": {
+        "preset": "intimate",
+        "wpm": 150,
+        "direction": "dry, precise, near the microphone; use silence as emphasis"
+      },
+      "ambience": "none",
+      "music": "minimal pulse, sub bass, 100 BPM",
+      "captions": "editorial"
+    },
+    "chrome-night": {
+      "name": "Chrome Night",
+      "best_for": "music, gaming, beauty, AI, nightlife, launches",
+      "evidence": "Soft glow and chrome numerals named in 2027 post-design round-ups (opinion)",
+      "palette": {
+        "bg": "#0B0A12",
+        "surface": "#1A1728",
+        "ink": "#F6F4FF",
+        "accent": "#C9B8FF",
+        "accent_ink": "#0B0A12",
+        "second": "#FF6FB1"
+      },
+      "fonts": {
+        "display": "spacegrotesk",
+        "body": "inter"
+      },
+      "look": "chrome",
+      "grade": "eq=contrast=1.1:saturation=1.1,colorbalance=bs=0.05:rs=0.02:bh=0.03",
+      "surroundings": {
+        "set": "rain-wet city roof with liquid-metal sculpture",
+        "light": "lavender rim light, pink practicals, dark fill, 4300K",
+        "props": "chrome sphere, glass panel, wet leather, cable",
+        "air": "steam, rain beads, passing headlight sweeps",
+        "camera": "slow orbit, 35mm, shallow depth"
+      },
+      "voice": {
+        "preset": "intimate",
+        "wpm": 155,
+        "direction": "quiet confidence; almost whispered hook, full voice on the reveal"
+      },
+      "ambience": "rain",
+      "music": "dark garage or synthwave, 118-130 BPM",
+      "captions": "pop"
+    }
+  }
+}

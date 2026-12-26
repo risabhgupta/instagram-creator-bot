@@ -29,6 +29,30 @@ Published guides vary slightly; when unsure, use the more conservative box. Safe
 
 Cover / profile grid: the grid shows a 3:4 tile, i.e. the middle 1080x1440 of a 1080x1920 cover, cutting rows 0-239 and 1680-1919. Keep cover text and key graphics within rows ~280-1640 and clear of the bottom corners where grid icons sit.
 
+## 0. Fast path: the repository tools
+When this repository is available and the clips exist, use `tools/` first (see `tools/README.md`) and hand-build only what it cannot do:
+1. `audio.mjs` for voice polish, ambience, ducking and mastering.
+2. `captions.mjs` for themed kinetic captions and the frame-0 hook.
+3. `reel.mjs` for layouts, transitions, themed grade, encode and QC.
+
+### Moving layouts
+Every panel must contain moving footage; a panel holding a text card is still a slide.
+| Layout | Use | Limit |
+|---|---|---|
+| `full` | default | at least two thirds of the runtime |
+| `split` | two things at once, reaction and process | up to 6 s at a time |
+| `wipe` | before and after, same framing | once per Reel, ideally at the payoff |
+| `pip` | process with a face or detail inset | keep captions below the inset |
+| `strips` | three quick proofs | once, under 4 s |
+
+Change layout **on a re-hook** (~15 s, ~32 s) so the visual turn lands with the verbal one. Use at most two transition types plus cuts; most joins should be cuts.
+
+### Colour and surroundings
+- Use one theme from `design/themes.json` for the whole Reel. Its grade unifies clips from different sources; fix exposure and white balance first.
+- Check skin after grading. If it turns blue, green or orange, set `"grade": false` and grade by hand.
+- Each shot shows the place: set, light, one or two props and something moving in the air.
+- Prefer real footage for proof, hands, food and faces. Use AI shots for what cannot be filmed.
+
 ## 1. Prepare
 - Check tools: `node -v`, `ffmpeg -version`, `ffprobe -version`, a headless browser (Playwright/Chromium) if rendering HTML, Python + Pillow for sheets.
 - Collect assets: scene images/clips (AI-generated, stock with a licence, screen recordings, user footage), layered plates for parallax, fonts (open-licence such as Inter, Poppins, Montserrat, Anton), music and SFX the creator has rights to. Avoid third-party watermarks (they reduce distribution).
@@ -107,6 +131,9 @@ ffprobe -v error -show_entries format=duration -of csv=p=0 reel.mp4
 
 # 2. Anti-slide / freeze gate: any freeze ≥ 2.5 s fails QC
 ffmpeg -i reel.mp4 -vf freezedetect=n=0.003:d=2.5 -map 0:v:0 -f null -
+
+# Run the freeze gate on the cut BEFORE grain and captions: both hide a frozen shot.
+# (tools/reel.mjs does this for you.)
 
 # 3. Dense contact sheet across the full runtime
 ffmpeg -i reel.mp4 -vf "fps=1,scale=108:-1,tile=10x6" -frames:v 1 qc/contact-10x6.png
