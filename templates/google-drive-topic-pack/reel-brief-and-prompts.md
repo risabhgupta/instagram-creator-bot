@@ -173,6 +173,7 @@ Live-action film still, vertical 9:16, Instagram Reel cover background for "{{to
 
 **Deterministic checks**
 - [ ] Runtime plan ≥50.0 s (target 50-65 s; 125-175 words)
+- [ ] All 12 skills accounted for and every check cross-verified in the log in `research-context.md`
 - [ ] Film Look: every shot photorealistic, with shot size, lens, camera move and light named
 - [ ] Zero slide / card beats; no planned static hold >2-3 s
 - [ ] Re-hooks at ~15 s and ~32 s

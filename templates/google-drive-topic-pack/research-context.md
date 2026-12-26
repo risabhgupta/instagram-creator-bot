@@ -83,3 +83,13 @@
 - [ ] Idea can become a ≥50.0 s complete motion-first Reel (or is correctly assigned to a carousel)
 - [ ] Card-list ideas redesigned as a visual journey, or moved to a carousel
 - [ ] Specific send trigger and specific debate/identity comment prompt recorded
+
+---
+
+## Skill and verification log
+
+List all 12 skills. Mark each applied, or not applicable with a reason. Add a row for each fact and file, and mark anything you could not check "not verified".
+
+| Skill or item | Applied / N/A (reason) | First check | Second check | Result |
+|---|---|---|---|---|
+| {{skill, fact or file}} | {{...}} | {{source or tool}} | {{different source or method}} | {{pass / fixed / not verified}} |

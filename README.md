@@ -52,7 +52,7 @@ npm run make-reel -- examples/reel.json --preview
 ### 2. Import the skills and bot instructions
 - Add every folder in [`skills/`](skills/) (each contains a `SKILL.md`) to your agent's skills library.
 - Use [`bot/instructions.md`](bot/instructions.md) as the bot's standing instructions and [`bot/profile.json`](bot/profile.json) for its name and description.
-- Tell the bot to strictly follow all 12 skills for content guidance, prompting, publishing and iteration.
+- Tell the bot to strictly apply all 12 skills on every job and to cross-verify everything before calling it done.
 
 ### 3. Connect Google Drive and create the workspace
 - Connect Google Drive to your agent.

@@ -9,6 +9,34 @@ The end-to-end playbook that ties the other 11 Instagram skills together, for **
 
 Folder and file names below are conventions. Adapt them to the owner's tools, but keep one topic per folder and Markdown briefs that any AI image or video model can follow.
 
+## Strict rule: apply every skill, cross-verify everything
+This applies to every stage below, on every job.
+
+**Apply all 12 skills**
+- At the start of a job, list all 12 skills. Mark each one *apply* or *not applicable*, with a one-line reason for the second. "Short on time" and "not asked for" are not reasons.
+- Open and read each applied skill before its stage. Never work from memory or from an earlier job.
+- Follow every step and gate in it. When two skills disagree, use the stricter rule.
+- Applying a skill never replaces the owner's permission: publishing, commenting, messaging and profile changes still need an explicit request. Until then, prepare a plan or draft.
+
+**Cross-verification**
+| Item | Check it a second way |
+|---|---|
+| Facts, numbers, quotes | two independent reliable sources, at least one primary. Two articles repeating one report count as one source. With only one, say so in the wording or cut the claim |
+| Names, dates, prices, rules | the official page, on the day of delivery |
+| Script, captions, on-screen text, caption copy | compare them with each other and with `research-context.md`; the same claim must match everywhere |
+| Reel file | `qc.mjs`, then look at the frames: hook, every cut, payoff, last frame |
+| Film Look and continuity | compare each shot with the master and with the shots either side of it |
+| Voice | compare a transcript of the finished audio with the script; ask the owner to listen |
+| Caption and hashtags | `post-check.mjs`, then read it once as a stranger |
+| Published post | open the live post and the grid; do not trust the upload message |
+
+- If two checks disagree, stop, find out which is wrong, fix it and run both again. After any fix, repeat every check the fix could affect.
+- If a check cannot be run, mark it *not verified* and tell the owner. Never guess a pass.
+
+**Skill and verification log.** Keep it at the end of `research-context.md`, and give the owner a short summary:
+| Skill or item | Applied / N/A (reason) | First check | Second check | Result |
+|---|---|---|---|---|
+
 ## Stage 0: Account creation and setup
 1. **Create or connect the account.** The owner creates the Instagram account themselves (app or web) or signs in to an existing one. Never ask for, type, store or transmit passwords, one-time codes or recovery codes; the owner completes every sign-in, verification and security step personally.
 2. **Switch to a professional account** (Creator for individuals and personalities, Business for brands, shops and organisations) so Insights, scheduling, category labels and professional tools are available.
@@ -75,7 +103,8 @@ Run this gate before saving a content pack to Drive, and again before publishing
 - [ ] Specific send trigger naming a recipient, and a specific debate/identity comment prompt (never generic "Thoughts?").
 - [ ] Exactly **15** relevant, non-duplicate hashtags in the 3+4+3+3+2 mix (fallback to the top 5 exact-topic/niche tags only if the uploader rejects more than 5).
 - [ ] Single locked nameable topic across spoken audio, on-screen text, caption and alt text.
-- [ ] Facts sourced; placeholders flagged.
+- [ ] Facts sourced and cross-verified; placeholders flagged.
+- [ ] Skill and verification log complete: all 12 skills accounted for, evidence for every check, nothing unverified left unsaid.
 
 **0-3 scores** (revise any score <2 before saving to Drive):
 
@@ -116,6 +145,7 @@ Whenever these skills are upgraded, keep **3-5 fixed test briefs** (different ni
 - [ ] Brand brief saved; style bible agreed.
 - [ ] `instagram-content/` root and topic subfolder created.
 - [ ] Research, brief/prompts and description Markdown files complete and fact-checked.
+- [ ] All 12 skills applied or marked not applicable with a reason; every item cross-verified and logged.
 - [ ] Pre-Delivery Quality Gate passed (deterministic checks + Hook/Motion/Payoff/Send scores ≥2).
 - [ ] Media generated and uploaded to the topic subfolder.
 - [ ] QA passed: ≥50.0 s runtime, motion QC, 15 hashtags; owner approved publishing.
