@@ -11,13 +11,17 @@
     "carousel": "node tools/carousel.mjs",
     "script-check": "node tools/script-check.mjs",
     "audio": "node tools/audio.mjs",
+    "words": "node tools/words.mjs",
     "captions": "node tools/captions.mjs",
     "reel": "node tools/reel.mjs",
+    "qc": "node tools/qc.mjs",
+    "post-check": "node tools/post-check.mjs",
     "test": "node --test tests/*.test.mjs"
   },
   "dependencies": {
     "@expo-google-fonts/anton": "0.4.2",
     "@expo-google-fonts/archivo-black": "0.4.1",
+    "@expo-google-fonts/baloo-2": "0.4.2",
     "@expo-google-fonts/bricolage-grotesque": "0.4.2",
     "@expo-google-fonts/caveat": "0.4.2",
     "@expo-google-fonts/dm-sans": "0.4.2",

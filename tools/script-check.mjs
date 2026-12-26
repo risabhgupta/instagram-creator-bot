@@ -1,12 +1,11 @@
 #!/usr/bin/env node
 // Check a voiceover script for speech, and prepare it for a TTS engine.
 import { readFileSync, writeFileSync } from "node:fs";
-import { resolve } from "node:path";
-import { args, fail, theme } from "./lib.mjs";
+import { args, countWords as rawCount, fail, isMain, num, theme } from "./lib.mjs";
 
 const PAUSES = { "short pause": 0.3, pause: 0.6, "long pause": 1.0 };
 const TAG = /\[([^\]]+)\]/g;
-const countWords = s => (s.replace(TAG, " ").match(/[\p{L}\p{N}][\p{L}\p{N}'’.,:%-]*/gu) ?? []).length;
+const countWords = s => rawCount(s.replace(TAG, " "));
 
 export function analyse(text, wpm = 155) {
   const errors = [], warnings = [];
@@ -25,7 +24,7 @@ export function analyse(text, wpm = 155) {
   if (seconds > 65) warnings.push(`about ${seconds.toFixed(1)} s; the target is 50-65 s`);
 
   const plain = text.replace(TAG, " ").replace(/\s+/g, " ").trim();
-  const sentences = plain.match(/[^.!?…]+(?:[.!?…]+(?=\s|$)|$|[.!?…]+)/g)?.map(s => s.trim()).filter(s => countWords(s)) ?? [];
+  const sentences = plain.match(/[^.!?…।]+(?:[.!?…।]+(?=\s|$)|$|[.!?…।]+)/g)?.map(s => s.trim()).filter(s => countWords(s)) ?? [];
   const lens = sentences.map(countWords);
   if (lens[0] > 10) warnings.push(`the first sentence has ${lens[0]} words; a hook should be done in about 3 s (8-10 words)`);
   if (/^(hi|hey|hello|welcome|in this video|today (we|i))\b/i.test(plain)) errors.push("opens with a greeting or intro; start on the hook");
@@ -46,18 +45,17 @@ export function analyse(text, wpm = 155) {
 export function prepare(text, mode) {
   if (mode === "tags") return text.trim() + "\n";
   return text
-    .replace(/([.!?…,])?\s*\[(?:short pause|pause|long pause)\]\s*/gi, (_, p) => (p && p !== "," ? `${p}\n\n` : "... "))
+    .replace(/([.!?…।,])?\s*\[(?:short pause|pause|long pause)\]\s*/gi, (_, p) => (p && p !== "," ? `${p}\n\n` : "... "))
     .replace(TAG, "").replace(/[ \t]+/g, " ").replace(/ ?\n ?/g, "\n").replace(/\n{3,}/g, "\n\n").trim() + "\n";
 }
 
-if (process.argv[1] && resolve(process.argv[1]) === resolve(new URL(import.meta.url).pathname)) {
+if (isMain(import.meta.url)) {
   const a = args(process.argv.slice(2), { theme: 1, wpm: 1, mode: 1, out: 1 });
   if (!a._[0]) fail("usage: script-check.mjs script.txt [--theme id | --wpm n] [--mode tags|plain --out file]");
   if (a.mode && !["tags", "plain"].includes(a.mode)) fail("--mode must be tags or plain");
   try {
     const text = readFileSync(a._[0], "utf8"), t = a.theme && theme(a.theme);
-    const wpm = Number(a.wpm ?? t?.voice.wpm ?? 155);
-    if (!(wpm > 60 && wpm < 260)) fail("--wpm must be between 60 and 260");
+    const wpm = num(a, "wpm", t?.voice.wpm ?? 155, 60, 260);
     const r = analyse(text, wpm);
     console.log(`${r.words} words, about ${r.seconds.toFixed(1)} s at ${wpm} wpm`);
     if (t) console.log(`voice direction (${t.name}): ${t.voice.direction}`);

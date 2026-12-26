@@ -35,6 +35,9 @@ When this repository is available and the clips exist, use `tools/` first (see `
 2. `captions.mjs` for themed kinetic captions and the frame-0 hook.
 3. `reel.mjs` for layouts, transitions, themed grade, encode and QC.
 
+4. `carousel.mjs` with `"size": "9:16"` for the cover, including its 3:4 grid crop.
+5. `qc.mjs reel.mp4` on every finished file, whoever edited it.
+
 ### Moving layouts
 Every panel must contain moving footage; a panel holding a text card is still a slide.
 | Layout | Use | Limit |

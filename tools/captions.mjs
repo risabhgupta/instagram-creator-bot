@@ -2,8 +2,7 @@
 // Turn word timestamps into animated, themed ASS captions plus an SRT sidecar.
 import { readFileSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
-import opentype from "opentype.js";
-import { args, contrast, ensureDir, fail, font, theme } from "./lib.mjs";
+import { DESIGN, args, contrast, ensureDir, fail, font, isMain, missing, num, parseFont, theme } from "./lib.mjs";
 
 // Bottom 35% of the frame can sit under Instagram's UI, so captions end above y=1248.
 const LEFT = 90, RIGHT = 900, CX = 495, BASE_Y = 1230, MAXW = RIGHT - LEFT, LEAD = 1.12;
@@ -20,7 +19,7 @@ const ass = hex => `&H${hex.slice(5, 7)}${hex.slice(3, 5)}${hex.slice(1, 3)}&`.t
 const clean = s => s.replace(/[{}\\]/g, "").trim();
 
 export function loadFont(key) {
-  const f = font(key), o = opentype.parse(new Uint8Array(readFileSync(f.path)).buffer);
+  const f = font(key), o = parseFont(key);
   const names = o.names.windows ?? o.names, os2 = o.tables.os2;
   return {
     path: f.path, family: names.fontFamily.en, bold: /bold/i.test(names.fontSubfamily.en),
@@ -28,6 +27,13 @@ export function loadFont(key) {
     // ASS sizes are line height (usWinAscent + usWinDescent), not em size.
     fs: em => Math.round(em * (os2.usWinAscent + os2.usWinDescent) / o.unitsPerEm),
   };
+}
+
+/** The first given font that can draw the whole text, else the Devanagari and ₹ capable fallback. */
+export function fontFor(text, keys) {
+  const all = [...keys, DESIGN.fallback_font], key = all.find(k => !missing(k, text).length);
+  if (!key) throw new Error(`no font can draw ${missing(all.at(-1), text).join(" ")} in "${text}"; remove it from the caption`);
+  return loadFont(key);
 }
 
 /** Best split into at most `lines` lines: least-wide longest line. Returns arrays of word indexes. */
@@ -61,7 +67,7 @@ export function group(words, max) {
   words.forEach((w, i) => {
     cur.push(w);
     const next = words[i + 1];
-    if (!next || cur.length >= max || /[.!?…,;:]$/.test(w.word) || next.start - w.end > 0.45) { cues.push(cur); cur = []; }
+    if (!next || cur.length >= max || /[.!?…।,;:]$/.test(w.word) || next.start - w.end > 0.45) { cues.push(cur); cur = []; }
   });
   return cues.map((c, i) => {
     const next = cues[i + 1]?.[0].start ?? Infinity, end = c.at(-1).end;
@@ -81,11 +87,12 @@ export function checkWords(words) {
 export function buildAss(input, t, { style, hook, hookEnd = 2.6, places = [], emphasis = [] } = {}) {
   const words = checkWords(input), st = STYLES[style ??= t.captions];
   if (!st) throw new Error(`unknown caption style "${style}". Choose: ${Object.keys(STYLES).join(", ")}`);
-  const disp = loadFont(t.fonts.display), body = style === "karaoke" ? loadFont(t.fonts.body) : disp;
+  const { display, body: text } = t.fonts, order = [style === "karaoke" ? text : display];
+  const disp = loadFont(display), body = loadFont(order[0]);
   // The highlight must read against a black outline on any footage.
   const p = t.palette, hi = [p.accent, p.second, p.surface].find(c => contrast(c, "#000000") >= 8 && contrast(c, "#ffffff") > 1.25) ?? "#FFD84D";
   const caseOf = s => (st.upper ? s.toUpperCase() : s), keys = new Set(emphasis.map(e => e.toLowerCase()));
-  const bare = s => s.toLowerCase().replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, "");
+  const bare = s => s.toLowerCase().replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{M}\p{N}]+$/gu, "");
   const styleLine = (n, f, em, o, sh) => `Style: ${n},${f.family},${f.fs(em)},&H00FFFFFF,&H00FFFFFF,&H00101010,&H78000000,${f.bold ? -1 : 0},0,0,0,100,100,0,0,1,${o},${sh},2,${LEFT},${1080 - RIGHT},0,1`;
   const ev = [];
   const add = (layer, a, b, s, text) => b > a && ev.push(`Dialogue: ${layer},${stamp(a)},${stamp(b)},${s},,0,0,0,,${text}`);
@@ -94,10 +101,10 @@ export function buildAss(input, t, { style, hook, hookEnd = 2.6, places = [], em
     const hw = clean(hook).split(/\s+/), marks = [];
     let on = false;
     for (const w of hw) { const stars = (w.match(/\*/g) ?? []).length; marks.push(on || stars > 0); if (stars % 2) on = !on; }
-    const txt = hw.map(w => caseOf(w.replace(/\*/g, ""))), l = layout(txt, disp, { em: 168, min: 84, lines: 4 });
+    const txt = hw.map(w => caseOf(w.replace(/\*/g, ""))), hf = fontFor(txt.join(" "), [display]), l = layout(txt, hf, { em: 168, min: 84, lines: 4 });
     // Complete on frame 0, then grows slowly so it never sits still.
     l.lines.forEach((x, j) => add(2, 0, cs(hookEnd), "Hook",
-      `{\\an5\\pos(${CX},${Math.round(600 + (j - (l.lines.length - 1) / 2) * l.em * LEAD)})\\fs${disp.fs(l.em)}\\fscx96\\fscy96\\t(0,${Math.round(hookEnd * 1000)},\\fscx100\\fscy100)\\fad(0,120)}`
+      `{\\an5\\pos(${CX},${Math.round(600 + (j - (l.lines.length - 1) / 2) * l.em * LEAD)})\\fn${hf.family}\\b${+hf.bold}\\fs${hf.fs(l.em)}\\fscx96\\fscy96\\t(0,${Math.round(hookEnd * 1000)},\\fscx100\\fscy100)\\fad(0,120)}`
       + x.map(i => `{\\c${ass(marks[i] ? hi : "#ffffff")}}${txt[i]}`).join(" ")));
   }
 
@@ -106,7 +113,7 @@ export function buildAss(input, t, { style, hook, hookEnd = 2.6, places = [], em
     // While the hook is up it is the caption, so nothing is said twice on screen.
     if (hook && (full.start + full.end) / 2 < hookEnd) continue;
     const c = hook ? { ...full, start: Math.max(full.start, hookEnd) } : full;
-    const txt = c.words.map(w => caseOf(w.word)), l = layout(txt, body, st);
+    const txt = c.words.map(w => caseOf(w.word)), f = fontFor(txt.join(" "), order), l = layout(txt, f, st);
     const pl = places.find(q => c.start >= q.start && c.start < q.end) ?? {};
     c.words.forEach((w, k) => {
       const a = Math.max(cs(c.start), cs(k ? w.start : c.start)), b = cs(c.words[k + 1]?.start ?? c.end);
@@ -115,7 +122,7 @@ export function buildAss(input, t, { style, hook, hookEnd = 2.6, places = [], em
       const show = i => (style === "editorial" ? `\\alpha${i > k ? "&HFF&" : "&H00&"}` : "");
       // One event per line: every word on a line shares a baseline, and leading is ours to set.
       l.lines.forEach((x, j) => add(1, a, b, "Cap",
-        `{\\an2\\pos(${pl.x ?? CX},${Math.round((pl.y ?? BASE_Y) - (l.lines.length - 1 - j) * l.em * LEAD)})\\fs${body.fs(l.em)}${pop}}`
+        `{\\an2\\pos(${pl.x ?? CX},${Math.round((pl.y ?? BASE_Y) - (l.lines.length - 1 - j) * l.em * LEAD)})\\fn${f.family}\\b${+f.bold}\\fs${f.fs(l.em)}${pop}}`
         + x.map(i => `{${colour(i)}${show(i)}}${txt[i]}`).join(" ")));
     });
   }
@@ -138,13 +145,13 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
   return { ass: header + ev.join("\n") + "\n", srt, cues };
 }
 
-if (process.argv[1] && resolve(process.argv[1]) === resolve(new URL(import.meta.url).pathname)) {
+if (isMain(import.meta.url)) {
   const a = args(process.argv.slice(2), { theme: 1, style: 1, hook: 1, "hook-end": 1, places: 1, emphasis: 1, out: 1 });
   if (!a._[0] || !a.theme) fail('usage: captions.mjs words.json --theme id [--style pop|karaoke|editorial] [--hook "Text *accent*"] [--hook-end s] [--places places.json] [--emphasis word,word] [--out captions.ass]');
   try {
     const out = a.out ?? join("output", "captions.ass");
     const r = buildAss(JSON.parse(readFileSync(a._[0], "utf8")), theme(a.theme), {
-      style: a.style, hook: a.hook, hookEnd: Number(a["hook-end"] ?? 2.6), emphasis: a.emphasis?.split(",").map(s => s.trim()) ?? [],
+      style: a.style, hook: a.hook, hookEnd: num(a, "hook-end", 2.6, 0.5, 6), emphasis: a.emphasis?.split(",").map(s => s.trim()) ?? [],
       places: a.places ? JSON.parse(readFileSync(a.places, "utf8")) : [],
     });
     ensureDir(dirname(resolve(out)));

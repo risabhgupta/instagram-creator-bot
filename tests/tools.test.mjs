@@ -52,8 +52,8 @@ test("captions keep order, hide behind the hook and escape markup", () => {
 
 test("deck validation names the slide", () => {
   assert.deepEqual(validateDeck(deck), []);
-  const e = validateDeck({ handle: "@a", slides: [{ layout: "nope" }, { layout: "photo", title: "x", image: "missing.jpg" }] }).join();
-  assert.match(e, /slide 1: unknown layout/); assert.match(e, /slide 2: image not found/);
+  const e = validateDeck({ handle: "@a", slides: [{ layout: "nope", title: "x" }, { layout: "photo", title: "x", image: "missing.jpg" }] }).join();
+  assert.match(e, /theme must be one of/); assert.match(e, /slide 1: unknown layout/); assert.match(e, /slide 2: image not found/);
 });
 
 test("carousel renders cleanly and reports copy that cannot fit", async t => {

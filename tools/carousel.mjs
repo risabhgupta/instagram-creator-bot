@@ -5,9 +5,9 @@ import { dirname, extname, join, resolve } from "node:path";
 import { createRequire } from "node:module";
 import { pathToFileURL } from "node:url";
 import { spawnSync } from "node:child_process";
-import { args, ensureDir, fail, font, theme } from "./lib.mjs";
+import { DESIGN, args, ensureDir, fail, font, isMain, missing, theme } from "./lib.mjs";
 
-const W = 1080, SIZES = { "4:5": 1350, "3:4": 1440 };
+const W = 1080, SIZES = { "4:5": 1350, "3:4": 1440, "9:16": 1920 };
 const REQUIRED = {
   cover: ["title"], statement: ["title"], photo: ["title", "image"], number: ["number", "title"],
   list: ["title", "items"], steps: ["title", "items"], recap: ["title", "items"],
@@ -19,7 +19,10 @@ export function validateDeck(deck, base = ".") {
   if (!SIZES[deck.size ?? "4:5"]) errs.push(`size must be one of ${Object.keys(SIZES).join(", ")}`);
   if (!deck.handle) errs.push("handle is required");
   const slides = deck.slides ?? [];
-  if (slides.length < 2 || slides.length > 20) errs.push("a carousel needs 2-20 slides");
+  const tall = deck.size === "9:16"; // Reel covers and Story frames, which can stand alone
+  if (slides.length < (tall ? 1 : 2) || slides.length > 20) errs.push("a carousel needs 2-20 slides");
+  const fonts = DESIGN.themes[deck.theme]?.fonts;
+  if (!fonts) errs.push(`theme must be one of ${Object.keys(DESIGN.themes).join(", ")}`);
   slides.forEach((s, i) => {
     const at = `slide ${i + 1}`;
     if (!REQUIRED[s.layout]) return errs.push(`${at}: unknown layout "${s.layout}"`);
@@ -27,7 +30,10 @@ export function validateDeck(deck, base = ".") {
     for (const k of ["image", "cutout"]) if (s[k] && !existsSync(resolve(base, s[k]))) errs.push(`${at}: ${k} not found: ${s[k]}`);
     if ((s.items?.length ?? 0) > 6) errs.push(`${at}: max 6 items, split the slide`);
     if (s.layout === "compare") for (const k of ["left", "right"]) if (s[k] && !(s[k].label && s[k].text)) errs.push(`${at}: ${k} needs label and text`);
-    const words = [s.title, s.body, s.number, ...(s.items ?? []), s.left?.text, s.right?.text].filter(Boolean).join(" ").split(/\s+/).length;
+    const copy = [s.title, s.body, s.number, ...(s.items ?? []), s.left?.text, s.right?.text].filter(Boolean).join(" "), words = copy.split(/\s+/).length;
+    const all = [copy, s.kicker, s.button, s.left?.label, s.right?.label].filter(Boolean).join(" ");
+    const gap = !fonts ? [] : [...new Set(all.replace(/[\s*]/g, ""))].filter(c => [fonts.display, fonts.body, DESIGN.fallback_font].every(k => missing(k, c).length));
+    if (gap.length) errs.push(`${at}: no theme font can draw ${gap.join(" ")}`);
     if (words > (s.layout === "recap" ? 45 : 30)) errs.push(`${at}: ${words} words is too many to read on a phone`);
   });
   return errs;
@@ -35,7 +41,7 @@ export function validateDeck(deck, base = ".") {
 
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const rich = s => esc(s).replace(/\*([^*]+)\*/g, "<em>$1</em>").replace(/\n/g, "<br>")
-  .replace(/[\p{L}\p{N}]+(?:-[\p{L}\p{N}]+)+/gu, '<span class="nb">$&</span>');
+  .replace(/[\p{L}\p{M}\p{N}]+(?:-[\p{L}\p{M}\p{N}]+)+/gu, '<span class="nb">$&</span>');
 
 function dataUri(file) {
   const mime = { ".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".webp": "image/webp" }[extname(file).toLowerCase()];
@@ -56,10 +62,11 @@ function ribbon(i, n, H, color, torn) {
   return `<svg class="ribbon" viewBox="${i * W} 0 ${W} ${H}" width="${W}" height="${H}">${filter}<path d="${d}" fill="none" stroke="${color}" stroke-width="150" ${torn ? 'filter="url(#torn)"' : ""}/></svg>`;
 }
 
-function css(t, H) {
-  const p = t.palette, d = font(t.fonts.display), b = font(t.fonts.body);
+function css(t, H, indic) {
+  const p = t.palette, d = font(t.fonts.display), b = font(t.fonts.body), z = font(DESIGN.fallback_font);
+  const stack = `"${b.family}","${z.family}",sans-serif`;
   const face = f => `@font-face{font-family:"${f.family}";src:url(data:font/ttf;base64,${readFileSync(f.path).toString("base64")});font-weight:${f.weight}}`;
-  const tight = { anton: 1.06, archivo: 1.02 }[t.fonts.display] ?? 1.03;
+  const tight = indic ? 1.24 : { anton: 1.06, archivo: 1.02 }[t.fonts.display] ?? 1.03;
   const looks = {
     glow: `.bgfx{background:radial-gradient(620px circle at 100% 0,${p.accent}66,transparent 70%),radial-gradient(520px circle at 0 100%,${p.second}38,transparent 70%)}`,
     grid: `.bgfx{background-image:linear-gradient(#ffffff1c 2px,transparent 2px),linear-gradient(90deg,#ffffff1c 2px,transparent 2px);background-size:135px 135px}`,
@@ -79,24 +86,24 @@ function css(t, H) {
       em,.num{background:linear-gradient(175deg,#fff 12%,#a9a4c4 42%,#f4f1ff 54%,#b9a6f0 78%,#fff);-webkit-background-clip:text;color:transparent}
       .row,.panel{border:2px solid #ffffff30;border-radius:28px}`,
   };
-  return `${face(d)}${face(b)}${t.look === "paper" ? face(font("caveat")) : ""}
+  return `${face(d)}${face(b)}${indic ? face(z) : ""}${t.look === "paper" ? face(font("caveat")) : ""}
   *{box-sizing:border-box;margin:0}body{margin:0}
-  .slide{position:relative;width:${W}px;height:${H}px;overflow:hidden;background:${p.bg};color:${p.ink};font:${b.weight} 40px/1.38 "${b.family}",sans-serif}
+  .slide{position:relative;width:${W}px;height:${H}px;overflow:hidden;background:${p.bg};color:${p.ink};font:${b.weight} 40px/1.38 ${stack}}
   .bgfx,.ribbon,.photo,.shade{position:absolute;inset:0}.photo{width:100%;height:100%;object-fit:cover}
   .shade{background:linear-gradient(180deg,#0009 0,#0003 26%,#0006 48%,#000d 82%)}
   .cutout{position:absolute;left:0;right:0;bottom:0;width:100%;height:62%;object-fit:contain;object-position:bottom}
   .onphoto{color:#fff}${["paper", "brutal"].includes(t.look) ? "" : `.onphoto em{color:${t.captionHex}}`}
-  .box{position:absolute;left:88px;right:88px;top:88px;bottom:160px;display:flex;flex-direction:column;gap:36px;align-items:flex-start}
+  .box{position:absolute;left:88px;right:${H === 1920 ? 180 : 88}px;top:${H === 1920 ? 290 : 88}px;bottom:${H === 1920 ? 672 : 160}px;display:flex;flex-direction:column;gap:36px;align-items:flex-start}
   .kicker{font-size:34px;line-height:1.2}
-  .title{font-family:"${d.family}",sans-serif;font-weight:${d.weight};line-height:${tight};letter-spacing:${t.fonts.display === "anton" ? 0 : "-.025em"};text-wrap:balance;width:100%}
+  .title{font-family:"${d.family}",${stack};font-weight:${d.weight};line-height:${tight};letter-spacing:${indic || t.fonts.display === "anton" ? 0 : "-.025em"};text-wrap:balance;width:100%}
   em{font-style:normal;color:${p.accent}}
   .body{font-size:42px;text-wrap:pretty;max-width:860px}
   .grow{flex:1;min-height:0;width:100%;display:flex;flex-direction:column;justify-content:center;gap:36px}
   .end{justify-content:flex-end}
-  .num{font-family:"${d.family}",sans-serif;font-weight:${d.weight};line-height:1;letter-spacing:-.04em;color:${p.accent};white-space:nowrap;width:100%}
+  .num{font-family:"${d.family}",${stack};font-weight:${d.weight};line-height:1;letter-spacing:-.04em;color:${p.accent};white-space:nowrap;width:100%}
   .nb{white-space:nowrap}.items{display:flex;flex-direction:column;gap:22px;width:100%;flex:1;min-height:0;justify-content:center}.title,.kicker,.body{flex-shrink:0}
   .row{display:flex;gap:28px;align-items:center;background:${p.surface};border-radius:22px;padding:20px 38px;font-size:48px;line-height:1.2;flex:0 1 190px;box-shadow:0 0 0 10px ${p.bg}}
-  .row b{font-family:"${d.family}",sans-serif;font-weight:${d.weight};font-size:76px;line-height:1;color:${p.accent};min-width:78px}
+  .row b{font-family:"${d.family}",${stack};font-weight:${d.weight};font-size:76px;line-height:1;color:${p.accent};min-width:78px}
   .recap .row{font-size:42px}.recap .row b{font-size:60px}
   .halves{display:grid;grid-template-rows:1fr 1fr;gap:32px;flex:1;min-height:0;width:100%}
   .panel{background:${p.surface};border-radius:28px;padding:44px;display:flex;flex-direction:column;justify-content:space-between;gap:20px;min-height:0}
@@ -114,7 +121,7 @@ function slideHtml(s, i, n, deck, t, H, base) {
   const body = s.body ? `<p class="body">${rich(s.body)}</p>` : "";
   const rows = numbered => `<div class="items">${s.items.map((x, k) => `<div class="row">${numbered ? `<b>${k + 1}</b>` : ""}<span>${rich(x)}</span></div>`).join("")}</div>`;
   const inner = {
-    cover: () => `${kicker}<div class="grow${s.cutout ? `" style="justify-content:flex-start;flex:none;height:${Math.round(H * 0.38 + 30 - 88 - (s.kicker ? 80 : 0))}px` : img ? " end" : ""}">${title(210, 84)}${body}</div>`,
+    cover: () => `${kicker}<div class="grow${s.cutout ? `" style="justify-content:flex-start;flex:none;height:${Math.round(H * 0.38 + 30 - (H === 1920 ? 290 : 88) - (s.kicker ? 80 : 0))}px` : img ? " end" : ""}">${title(210, 84)}${body}</div>`,
     statement: () => `${kicker}<div class="grow">${title(150, 72)}${body}</div>`,
     photo: () => `${kicker}<div class="grow end">${title(120, 64)}${body}</div>`,
     number: () => `${kicker}<div class="grow"><div class="num" data-fit="460,160">${rich(s.number)}</div>${title(84, 52)}${body}</div>`,
@@ -125,12 +132,12 @@ function slideHtml(s, i, n, deck, t, H, base) {
     quote: () => `<div class="grow">${title(118, 64)}${body}</div>`,
     cta: () => `${kicker}<div class="grow">${title(150, 72)}${body}${s.button ? `<div><span class="pill">${rich(s.button)}</span></div>` : ""}</div>`,
   }[s.layout]();
-  return `<!doctype html><html lang="${esc(deck.lang ?? "en")}"><meta charset="utf-8"><style>${css(t, H)}</style>
+  return `<!doctype html><html lang="${esc(deck.lang ?? "en")}"><meta charset="utf-8"><style>${css(t, H, /\p{Script=Devanagari}/u.test(JSON.stringify(deck)))}</style>
 <div class="slide ${s.layout}${img ? " onphoto" : ""}">
 ${img ? `<img class="photo" src="${img}" alt=""><div class="shade"></div>` : `<div class="bgfx"></div>${deck.thread === false || t.look === "arch" ? "" : ribbon(i, n, H, t.palette.surface, t.look === "paper")}`}
 <div class="box">${inner}</div>
 ${s.cutout ? `<img class="cutout" src="${dataUri(resolve(base, s.cutout))}" alt="">` : ""}
-<div class="foot"><span>${esc(deck.handle)}</span><span>${i + 1}/${n}</span></div></div></html>`;
+${H === 1920 ? "" : `<div class="foot"><span>${esc(deck.handle)}</span><span>${i + 1}/${n}</span></div>`}</div></html>`;
 }
 
 // Runs in the page: shrink display type to fit, then report anything clipped, overlapping or outside the margins.
@@ -155,7 +162,7 @@ function fitAndCheck(H) {
   for (const el of box.querySelectorAll(".row span")) if (over(el)) errs.push(`"${el.textContent}" is too wide`);
   for (const el of box.querySelectorAll(".title,.body,.kicker,.num,.row,.pill")) {
     const r = el.getBoundingClientRect();
-    if (r.left < 60 || r.right > 1020 || r.top < 60 || r.bottom > H - 130) errs.push(`"${el.textContent.slice(0, 40)}" leaves the margins`);
+    if (r.left < 60 || r.right > 1020 || r.top < 60 || r.bottom > H - (H === 1920 ? 660 : 130)) errs.push(`"${el.textContent.slice(0, 40)}" leaves the margins`);
   }
   return errs;
 }
@@ -168,10 +175,10 @@ function loadPlaywright() {
 }
 
 export async function render(deck, { base, out, themeId }) {
-  const t = theme(themeId ?? deck.theme);
+  const t = theme(themeId ?? deck.theme ?? "(none)");
   t.captionHex = t.palette.accent; // on a darkened photo, use the accent only if it is light enough
   if (parseInt(t.captionHex.slice(3, 5), 16) < 0xa0) t.captionHex = "#FFD84D";
-  const errs = validateDeck(deck, base);
+  const errs = validateDeck({ ...deck, theme: t.id }, base);
   if (errs.length) throw new Error(errs.join("\n"));
   const H = SIZES[deck.size ?? "4:5"], n = deck.slides.length;
   ensureDir(out);
@@ -187,6 +194,8 @@ export async function render(deck, { base, out, themeId }) {
       await page.evaluate(() => document.fonts.ready);
       problems.push(...(await page.evaluate(fitAndCheck, H)).map(e => `slide ${i + 1}: ${e}`));
       await page.screenshot({ path: `${name}.jpg`, type: "jpeg", quality: 93 });
+      // What the 3:4 profile grid keeps of a tall cover.
+      if (H === 1920 && i === 0) await page.screenshot({ path: join(out, "grid-crop.jpg"), type: "jpeg", quality: 90, clip: { x: 0, y: 240, width: W, height: 1440 } });
     }
     const cells = deck.slides.map((_, i) => `<img src="slide-${String(i + 1).padStart(2, "0")}.jpg" width="360">`).join("");
     writeFileSync(join(out, "sheet.html"), `<body style="margin:0;font-size:0;background:#888">${cells}`);
@@ -198,7 +207,7 @@ export async function render(deck, { base, out, themeId }) {
   return problems;
 }
 
-if (process.argv[1] && resolve(process.argv[1]) === resolve(new URL(import.meta.url).pathname)) {
+if (isMain(import.meta.url)) {
   const a = args(process.argv.slice(2), { theme: 1, out: 1 });
   if (!a._[0]) fail("usage: carousel.mjs deck.json [--theme id] [--out dir]");
   try {

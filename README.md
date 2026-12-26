@@ -21,11 +21,14 @@ Eight themes in [`design/`](design/README.md) each combine colour, type, surroun
 
 | Tool | Does |
 |---|---|
-| `carousel.mjs` | ten slide layouts with a ribbon that runs through the swipe |
+| `carousel.mjs` | ten slide layouts with a ribbon that runs through the swipe, plus Reel covers and Story frames |
 | `script-check.mjs` | checks a voiceover for length, rhythm and pauses, and prepares it for TTS |
 | `audio.mjs` | voice polish, ambience, sound effects, ducking, mastering to about -14 LUFS |
-| `captions.mjs` | three animated caption styles plus SRT |
+| `words.mjs` | word timing from a transcript, or estimated from pauses |
+| `captions.mjs` | three animated caption styles plus SRT, in English and Hindi |
 | `reel.mjs` | five moving layouts, transitions, themed grade and quality checks |
+| `qc.mjs` | checks any finished Reel, whichever editor made it |
+| `post-check.mjs` | checks a caption and its hashtags, with a five-tag fallback |
 
 ```bash
 npm install
@@ -163,7 +166,7 @@ instagram-content/
 - Every Reel is a **complete story of at least 50.0 seconds**. Target **50-65 seconds** (~125-175 spoken words at 150-165 wpm). 2026 length research: 30-60 s maximizes reach (FeedHive 2026) and 45-60 s maximizes engagement (Socialinsider 2026); 65-90 s can be tested selectively; Reels longer than 3 minutes lose non-follower recommendations.
 - Reels are **full-bleed continuous-motion 9:16** stories. Slide-style, PowerPoint and static card-deck Reels are banned. Kinetic text sits inside the moving scene. UI safe zones stay `x 90-900, y 250-1440`. Card layouts are reserved for carousels or an explicit owner request. QC fails any shot with no meaningful motion for more than 2-3 seconds (`freezedetect=n=0.003:d=2.5` plus `fps=1,tile=10x6`).
 - Every caption uses **always 15** relevant, non-duplicate hashtags: 3 exact-topic + 4 niche + 3 format/audience + 3 broader category + 2 series/brand. No spam tags. Instagram's Help Center documents a 5-tag policy, so if the uploader ever rejects more than 5 tags on a specific account or surface, trim to the top 5 exact-topic/niche tags; otherwise publish all 15 (verified working on Instagram web).
-- Each post locks **one clear, nameable topic** and repeats it in spoken audio, on-screen text, caption search phrases and alt text, so Instagram *Your Algorithm* (live globally across Feed, Reels and Explore since June 2026) can match viewers who opted into that topic.
+- Each post locks **one clear, nameable topic** and repeats it in spoken audio, on-screen text, caption search phrases and alt text, so Instagram *Your Algorithm* (launched on Reels in December 2025, since extended to Explore and the main feed; availability may vary) can match viewers who opted into that topic.
 - Reel ranking notes: Meta predicts watch time against **same-length Reels**, and predicts whether a viewer taps an Explore Reel open full-screen. `reels_skip_rate` is compared with the account's own 20-Reel median. 50 s+ retention is also read at 3 s, 8 s, 15 s, 32 s, 45 s and the end.
 - Storyboards default to **recognition hooks** ("Bad news up front", "You know that feeling when…", expectation vs reality) ahead of "How to…" openings, with re-hooks at ~15 s and ~32 s.
 - Outlier research borrows **structure**, never material, under Instagram's April 2026 originality rules.

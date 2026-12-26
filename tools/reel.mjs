@@ -3,7 +3,7 @@
 import { copyFileSync, existsSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { basename, dirname, extname, join, resolve } from "node:path";
 import { spawnSync } from "node:child_process";
-import { args, duration, ensureDir, fail, font, run, theme } from "./lib.mjs";
+import { DESIGN, args, duration, ensureDir, fail, font, isMain, run, theme } from "./lib.mjs";
 
 const W = 1080, H = 1920, FPS = 30, TR = 0.3;
 export const LAYOUTS = { full: 1, split: 2, wipe: 2, pip: 2, strips: 3 };
@@ -92,7 +92,7 @@ export function assemble(r, { base, out, draft, log = console.log }) {
     if (r.captions) {
       copyFileSync(path("captions"), join(work, "captions.ass"));
       ensureDir(join(work, "fonts"));
-      for (const k of [t.fonts.display, t.fonts.body]) { const f = font(k); copyFileSync(f.path, join(work, "fonts", basename(f.path))); }
+      for (const k of [t.fonts.display, t.fonts.body, DESIGN.fallback_font]) { const f = font(k); copyFileSync(f.path, join(work, "fonts", basename(f.path))); }
       vf.push("ass=captions.ass:fontsdir=fonts");
     }
     const a = r.audio ? ["-i", path("audio")] : ["-f", "lavfi", "-i", "anullsrc=r=48000:cl=stereo"];
@@ -114,7 +114,7 @@ export function assemble(r, { base, out, draft, log = console.log }) {
   } finally { rmSync(work, { recursive: true, force: true }); }
 }
 
-if (process.argv[1] && resolve(process.argv[1]) === resolve(new URL(import.meta.url).pathname)) {
+if (isMain(import.meta.url)) {
   const a = args(process.argv.slice(2), { theme: 1, out: 1, draft: "flag" });
   if (!a._[0]) fail("usage: reel.mjs reel.json [--theme id] [--out reel.mp4] [--draft]");
   try {

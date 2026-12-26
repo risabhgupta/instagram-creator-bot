@@ -29,6 +29,15 @@ Writes numbered JPEGs, their HTML sources and `contact-sheet.jpg`. It shrinks he
 
 Wrap words in `*asterisks*` for the accent. `size` is `4:5` or `3:4`. The ribbon that runs through the swipe is on by default; `"thread": false` removes it, and the arch themes (`clay-home`, `meadow`) never use it.
 
+### Reel covers and Story frames
+Set `"size": "9:16"`. One slide is enough. Text stays between y=290 and y=1248, and `grid-crop.jpg` shows what the profile grid keeps.
+```bash
+node tools/carousel.mjs examples/cover.json --theme clay-home --out output/cover
+```
+
+### Hindi and other text
+Hindi, Hinglish and `₹` work in slides and captions: any text the theme font cannot draw switches to Baloo 2. Characters no font covers stop the render instead of printing boxes.
+
 ## 2. Voice
 ```bash
 node tools/script-check.mjs examples/script.txt --theme aqua-current --mode tags --out output/tts.txt
@@ -44,13 +53,21 @@ Cleans and levels the voice, adds ambience, ducks the beds, masters to about -14
 - `--sfx` is a list such as `[{"t": 15, "type": "riser"}, {"t": 15, "type": "hit"}]`. Types: `whoosh`, `riser`, `hit`, `pop`, `tick`, `chime`. `t` is when the sound lands, so a riser starts earlier by itself. Optional `gain` in dB.
 - `--denoise` for noisy recordings. Leave it off for TTS.
 
-## 3. Captions
+## 3. Word timing
+```bash
+node tools/words.mjs script.txt --heard transcript.json --out output/words.json
+```
+Takes the timing from a faster-whisper transcript and the spelling from your script, so misheard names never reach the screen. It stops if the recording does not match the script.
+
+No transcript? `--voice output/audio/voiceover.wav` estimates timing from the pauses. On synthetic speech with added noise, uneven pauses and hesitations, sentence starts were off by about 0.05 s on average and 0.7 s at worst. Real speech will be less regular: check it by eye, and use a transcript for the final cut.
+
+## 4. Captions
 ```bash
 node tools/captions.mjs words.json --theme aqua-current --hook "Your fridge door is *lying* to you" --out output/captions.ass
 ```
-`words.json` is the `[{word, start, end}]` list from the faster-whisper step in the voiceover skill, timed against `output/audio/master.wav`. Styles: `pop` (1-3 big words), `karaoke` (full phrase, active word lit), `editorial` (words appear as spoken; `--emphasis word,word` colours the key ones). While the hook is on screen it replaces the spoken captions; the `.srt` keeps every word. `--places` moves captions to suit the scene: `[{"start": 8, "end": 15, "x": 495, "y": 700}]`.
+`words.json` comes from step 3. Styles: `pop` (1-3 big words), `karaoke` (full phrase, active word lit), `editorial` (words appear as spoken; `--emphasis word,word` colours the key ones). While the hook is on screen it replaces the spoken captions; the `.srt` keeps every word. `--places` moves captions to suit the scene: `[{"start": 8, "end": 15, "x": 495, "y": 700}]`.
 
-## 4. Reel
+## 5. Reel
 ```bash
 node tools/reel.mjs reel.json --out output/reel/reel.mp4
 ```
@@ -78,6 +95,17 @@ Paths are relative to the JSON file. Shot durations must add up to the audio len
 Transitions: `cut`, `whip`, `push`, `zoom`, `reveal`, `fade`. The theme's grade and light grain are applied; turn them off with `"grade": false` or `"grain": false`.
 
 It refuses anything under 50 s unless you pass `--draft`, reports frozen stretches of 2.5 s or more, and writes a contact sheet plus first and last frames to `qc/`. Look at them before posting. A one-minute Reel can take a few minutes to render.
+
+## 6. Final checks
+```bash
+node tools/qc.mjs output/reel/reel.mp4
+```
+Checks any finished Reel, including one exported from CapCut or Canva: size, codec, length, frozen shots (even under grain), black frames, loudness, peak and silent gaps. Moving captions can hide a frozen background, so look at the contact sheet too.
+
+```bash
+node tools/post-check.mjs caption.txt --topic "fridge storage"
+```
+Checks 15 unique hashtags, spam tags, length, placeholders and the locked topic. `--five` prints a version with only the first five hashtags, for accounts where Instagram rejects more.
 
 ## Tests
 ```bash

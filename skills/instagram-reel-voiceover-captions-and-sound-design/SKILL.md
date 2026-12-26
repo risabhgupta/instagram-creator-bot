@@ -67,6 +67,8 @@ json.dump(words, open("words.json", "w"), indent=1)
 PY
 ffmpeg -i voiceover.wav -af silencedetect=noise=-35dB:d=0.25 -f null -   # pauses for scene cuts
 ```
+- Save the list as `transcript.json`, then run `node tools/words.mjs script.txt --heard transcript.json`. It keeps the script's spelling and the transcript's timing. Without a transcript, `--voice voiceover.wav` estimates timing from pauses for a draft.
+- For Hindi or Hinglish, set `language="hi"` in the transcription step. Write the script in the script you want on screen; Hinglish typed in Latin letters will not match a Devanagari transcript.
 - For TTS, the script text is the ground truth: align the transcript words to the script and fix misheard brand names, numbers and niche-specific terms before captioning.
 - If the voiceover was built from separate scene clips, offset each clip's word times by its start in the master timeline.
 - Never cut inside a word; snap cuts to word boundaries with 30-200 ms padding because timestamps drift.

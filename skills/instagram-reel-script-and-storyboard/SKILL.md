@@ -19,7 +19,7 @@ Turn one idea into a complete Reel people finish and send. A Reel is decided in 
 - If the idea is thin, get one specific true thing: what happened, to whom, what it cost or changed.
 - Verify facts from primary sources. Never invent numbers, metrics or outcomes; use `{{placeholder}}` and flag it.
 - One idea per Reel. If there are two, propose two Reels.
-- Lock **one clear, nameable topic** for the Reel (a short noun phrase a viewer could add in Instagram's *Your Algorithm*). *Your Algorithm* has been live globally across Feed, Reels and Explore since June 2026, so topic match now affects recommendations on all three surfaces. Carry that same topic through spoken audio, on-screen text, and the later caption search phrases and alt text.
+- Lock **one clear, nameable topic** for the Reel (a short noun phrase a viewer could add in Instagram's *Your Algorithm*). *Your Algorithm* launched on Reels in December 2025 and has since been extended to Explore and the main feed (availability may vary), so topic match now affects recommendations on all three surfaces. Carry that same topic through spoken audio, on-screen text, and the later caption search phrases and alt text.
 - Reject card-list ideas unless they are redesigned as a visual journey (process, transformation, before/after in motion).
 
 ## 50-65 s Retention Architecture

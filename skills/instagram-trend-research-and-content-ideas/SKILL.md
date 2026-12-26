@@ -65,7 +65,7 @@ Choose format by the idea: motion, a payoff that must be seen, or a process/jour
 A list of cards, tips or slides is a carousel idea. Redesign it as a visual journey (process, transformation, before/after in motion) before recommending it as a Reel.
 
 ### 5.1 Lock one nameable topic (Your Algorithm)
-Instagram's *Your Algorithm* has been live globally across Feed, Reels and Explore since June 2026. Viewers can see the topics Instagram associates with them, add topics they want more of, and remove ones they want less of. Changes apply across all three surfaces as one system. Recommended posts can even carry a topic label such as "From Running" or "From Street Style".
+Instagram's *Your Algorithm* launched on Reels in December 2025 and has since been extended to Explore and the main feed (availability may vary). Viewers can see the topics Instagram associates with them, add topics they want more of, and remove ones they want less of. Changes apply across all three surfaces as one system. Recommended posts can even carry a topic label such as "From Running" or "From Street Style".
 
 - Lock each recommended post to **one clear, nameable topic** a person could type or tap (for example "budget travel tips", "beginner strength training", "weeknight pasta"). Two topics on one post split the match.
 - Write that topic as a short noun phrase. Avoid vibes ("cozy", "aesthetic") and formats ("Reel ideas") as the topic name.
