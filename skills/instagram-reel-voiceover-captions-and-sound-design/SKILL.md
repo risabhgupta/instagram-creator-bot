@@ -17,7 +17,35 @@ Every Reel voiceover is a **complete 50-65 second** read. Target **125-175 spoke
 - Listen to every clip: mispronunciations, odd pacing, clipped endings. Regenerate problem lines instead of patching.
 - Clean voice: high-pass around 80 Hz, reduce mud at 200-400 Hz, gentle presence at 3-5 kHz, de-ess lightly (3-6 dB max). Trim long silences but keep natural breaths (~0.15-0.3 s gaps between beats).
 
-### 1.1 50-65 s pacing
+### 1.1 Direct the performance
+A flat read loses people even when the words are good. Give every beat one intention.
+
+| Beat | Intention | Delivery |
+|---|---|---|
+| Hook | tell a friend something they missed | slightly faster, no warm-up, smile or raised brow |
+| Setup | "you know this feeling" | conversational, contractions |
+| Re-hooks | lean in | micro-pause, then lower and slower for the first few words |
+| Proof | certain | steady, land the number, brief silence after it |
+| Payoff and CTA | warm, to one person | slow down slightly, no announcer voice |
+
+- **Vary sentence length.** Three sentences of the same length in a row sound robotic. Follow a long one with two to four words.
+- **One stressed word per sentence.** Mark it in the script.
+- **Tags** such as `[curious]`, `[whispers]` or `[short pause]`: only for engines that perform them, about one per beat, and matched to the voice. Eleven v3 does not read SSML break tags, so use pause tags, ellipses or paragraph breaks. Its Creative and Natural stability settings follow tags more closely than Robust. ElevenLabs also lists a v4 that takes the same tags; check its docs for the current model before generating.
+- **Other engines:** put the direction in the instructions field if there is one, and strip the tags so they are not read aloud (`--mode plain`).
+- Generate 2-3 takes of the hook and payoff and choose by ear. Keep breaths and small imperfections.
+- Run `node tools/script-check.mjs script.txt --theme <id>` before generating, and fix every error.
+
+### 1.2 Voice presets
+`node tools/audio.mjs voice.wav --theme <id>` applies the theme's preset. Override with `--preset`.
+
+| Preset | Character | Use |
+|---|---|---|
+| `clear` | clean, light presence | explainers, tutorials |
+| `warm` | fuller low end, gentle control | cooking, home, stories |
+| `intimate` | close microphone, tighter control | essays, beauty, quiet reveals |
+| `energetic` | bright and dense | news, sport, opinions |
+
+### 1.3 50-65 s pacing
 - Count words before generating. **125-175 spoken words** at 150-165 wpm fills 50-65 s. Under ~125 words usually finishes short of 50.0 s; over ~175 words rushes or overruns 65 s.
 - Keep ~150-165 wpm. Longer Reels need more story, not faster speech.
 - Place a **micro-pause** (about 0.2-0.4 s) immediately before Re-hook 1 (~15 s) and Re-hook 2 (~32 s) so the verbal turn lands.
@@ -86,6 +114,19 @@ ffmpeg -i reel.mp4 -vf "ass=captions.ass:fontsdir=fonts" -c:a copy reel_captione
 ```
 Check the ffmpeg log for font fallback. Karaoke plates: avoid inline colour changes inside a BorderStyle=3 box (causes seams).
 
+### 4.1 Caption styles
+`node tools/captions.mjs words.json --theme <id> --hook "Text with *accent*"` builds these with exact font measurement, one baseline per line and an SRT.
+
+| Style | Look | Use |
+|---|---|---|
+| `pop` | 1-3 big words, active word lit | fast, high energy |
+| `karaoke` | phrase of up to 7 words, active word lit | tutorials, sound-off viewing |
+| `editorial` | words appear as spoken, key words coloured | calm, premium, essays |
+
+- One style per Reel. Never stack the hook title and a spoken caption: the tool shows only the hook until `--hook-end`.
+- Published guides disagree on the bottom UI margin. End captions above **y=1248** (bottom 35% clear), which satisfies the strictest one and the wider zone above.
+- Use `--places` to move captions with the scene and off faces.
+
 ## 5. Sound effects and music
 - Map each visual event to one sound: whoosh/swish for whips and push-throughs, pop for icons/badges, click for UI taps, tick for counters, thud for landings, riser before a reveal, chime for the payoff. Nothing harsh in the first ~0.4 s.
 - **Sound design at re-hooks:** a **0.5-1 s riser** into the ~15 s and ~32 s turns, then a **hit, whoosh or drop** on the transition. Repeat the pattern at optional Re-hook 3 (~45 s).
@@ -95,6 +136,13 @@ Check the ffmpeg log for font fallback. Karaoke plates: avoid inline colour chan
 - For music-led edits, measure the beat grid (BPM, beat times, downbeats), land emphasis cuts on downbeats, place cuts 1-2 frames early, and land the last cut on a beat. Emphasis, not every beat.
 - Before a big hit, a 0.5-1 s near-silence makes the hit feel loud.
 - **Audio loop bridge:** the last 1-2 s should echo the opening (same bed sting, same first word pickup, or a matched whoosh) so a replay feels continuous. Do not fade to silence on a frozen end card.
+
+### 5.1 Surroundings you can hear
+Give every scene a place. A quiet bed of the real location makes a voiceover feel filmed, not pasted on.
+- Best: 30 s recorded on a phone where the clip was shot. Next: licensed ambience. Fallback: the built-in `room`, `wind`, `water`, `city` or `rain`.
+- Keep it well under the voice; it should be missed when muted, not noticed when on.
+- Let one real sound finish on its own per Reel (a pour, a zip, a latch), with music down and no speech.
+- Built-in effects land on their cue: `{"t": 15, "type": "riser"}` peaks at 15 s.
 
 ## 6. Ducking music under speech
 - Music sits 12-18 dB below the voice (bed ~18-25 dB below when it should be barely noticed).
@@ -131,7 +179,7 @@ ffprobe -v error -show_entries format=duration -of csv=p=0 master.wav
 ## Non-Negotiable Karaoke Caption, Sync & SFX Guardrails
 
 - **Shared typographic baseline:** Always render every word in a caption line on a single shared baseline (e.g., Pillow `anchor="ls"` with `font.getmetrics()` ascent/descent). Never offset individual words by their own bounding-box top (`bb[1]`), which causes vertical jumping between tall and short words.
-- **High-contrast active highlight:** Render the active spoken word in bright amber (`#FBBF24`) directly on an 85–90% opaque dark plate (`#0F172A`). Never draw a semi-transparent colored fill rectangle on an RGBA Pillow `ImageDraw` canvas (it replaces pixels instead of alpha-blending and creates unreadable yellow-on-yellow boxes).
+- **High-contrast active highlight:** Render the active spoken word in a bright colour that reads against a black outline (the caption tool picks one from the theme, or amber) or, when using a plate, bright amber (`#FBBF24`) on an 85–90% opaque dark plate (`#0F172A`). Never draw a semi-transparent colored fill rectangle on an RGBA Pillow `ImageDraw` canvas (it replaces pixels instead of alpha-blending and creates unreadable yellow-on-yellow boxes).
 - **Pause-anchored word timing:** When `faster-whisper` is unavailable, run 10 ms RMS energy VAD on each beat WAV to detect internal silence islands (`>140 ms`) and align script clauses to actual speech islands before distributing word timestamps so `<short pause>` beats never drift.
 - **Layered UI foley SFX:** Avoid bare single sine-wave beeps. Layer harmonic overtones, short attack transients, and subtle stereo panning, high-passed at 160 Hz, before sidechain ducking and two-pass `loudnorm` (`I=-14`, `TP=-1.5`).
 - **Kinetic in-scene captions:** Caption type travels with the moving scene. A static caption bar that reads like a slide fails this guardrail.

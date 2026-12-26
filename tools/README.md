@@ -1,0 +1,85 @@
+# Production tools
+
+Command-line tools that turn a content pack into finished files. All output goes to `output/`, which git ignores.
+
+## Setup
+Needs Node 20+ and FFmpeg (with libass).
+
+```bash
+npm install
+npm install --no-save playwright && npx playwright install chromium   # carousels only
+```
+
+## 1. Carousel
+```bash
+node tools/carousel.mjs examples/deck.json --theme paper-collage --out output/carousel
+```
+Writes numbered JPEGs, their HTML sources and `contact-sheet.jpg`. It shrinks headlines to fit, and exits with an error naming the slide if copy still does not fit.
+
+| Layout | Fields | Use |
+|---|---|---|
+| `cover` | `title`, `kicker`, `body`, `image` or `cutout` | `image` fills the slide; `cutout` (transparent PNG) stands below the headline |
+| `statement` | `title`, `body` | one sentence |
+| `number` | `number`, `title`, `body` | one figure |
+| `compare` | `left`, `right`, each `{label, text}` | before and after, myth and fact |
+| `list`, `steps`, `recap` | `title`, `items` (max 6) | scan, follow, save |
+| `photo` | `title`, `image` | real evidence |
+| `quote` | `title`, `body` | a line worth sharing |
+| `cta` | `title`, `button` | one action |
+
+Wrap words in `*asterisks*` for the accent. `size` is `4:5` or `3:4`. The ribbon that runs through the swipe is on by default; `"thread": false` removes it, and the arch themes (`clay-home`, `meadow`) never use it.
+
+## 2. Voice
+```bash
+node tools/script-check.mjs examples/script.txt --theme aqua-current --mode tags --out output/tts.txt
+```
+Checks length, hook, rhythm, numerals and pauses before you spend TTS credits. `--mode tags` keeps `[curious]`-style tags for engines that perform them. `--mode plain` removes them and turns pauses into punctuation, so no engine reads a tag aloud. This tool does not generate speech: record it, or use your TTS engine.
+
+```bash
+node tools/audio.mjs voice.wav --theme aqua-current --music bed.wav --sfx sfx.json --out output/audio
+```
+Cleans and levels the voice, adds ambience, ducks the beds, masters to about -14 LUFS and writes stems.
+- `--preset` `clear`, `warm`, `intimate` or `energetic` (default: the theme's).
+- `--ambience` `room`, `wind`, `water`, `city`, `rain`, `none`, or a recording of the real place. The built-in ones are synthetic texture; a real recording is better.
+- `--sfx` is a list such as `[{"t": 15, "type": "riser"}, {"t": 15, "type": "hit"}]`. Types: `whoosh`, `riser`, `hit`, `pop`, `tick`, `chime`. `t` is when the sound lands, so a riser starts earlier by itself. Optional `gain` in dB.
+- `--denoise` for noisy recordings. Leave it off for TTS.
+
+## 3. Captions
+```bash
+node tools/captions.mjs words.json --theme aqua-current --hook "Your fridge door is *lying* to you" --out output/captions.ass
+```
+`words.json` is the `[{word, start, end}]` list from the faster-whisper step in the voiceover skill, timed against `output/audio/master.wav`. Styles: `pop` (1-3 big words), `karaoke` (full phrase, active word lit), `editorial` (words appear as spoken; `--emphasis word,word` colours the key ones). While the hook is on screen it replaces the spoken captions; the `.srt` keeps every word. `--places` moves captions to suit the scene: `[{"start": 8, "end": 15, "x": 495, "y": 700}]`.
+
+## 4. Reel
+```bash
+node tools/reel.mjs reel.json --out output/reel/reel.mp4
+```
+```json
+{
+  "theme": "aqua-current",
+  "audio": "output/audio/master.wav",
+  "captions": "output/captions.ass",
+  "shots": [
+    { "layout": "full", "clips": ["hook.mp4"], "duration": 5, "transition": "whip" },
+    { "layout": "wipe", "clips": ["before.mp4", "after.mp4"], "from": [0, 2.5], "duration": 6, "transition": "cut" }
+  ]
+}
+```
+Paths are relative to the JSON file. Shot durations must add up to the audio length. A shot followed by any transition except `cut` needs 0.3 s of spare footage.
+
+| Layout | Clips | Use |
+|---|---|---|
+| `full` | 1 | default; most of the Reel |
+| `split` | 2 | two things happening at once |
+| `wipe` | 2 | before and after with the same framing |
+| `pip` | 2 | process with a face or detail inset (top left) |
+| `strips` | 3 | three quick proofs |
+
+Transitions: `cut`, `whip`, `push`, `zoom`, `reveal`, `fade`. The theme's grade and light grain are applied; turn them off with `"grade": false` or `"grain": false`.
+
+It refuses anything under 50 s unless you pass `--draft`, reports frozen stretches of 2.5 s or more, and writes a contact sheet plus first and last frames to `qc/`. Look at them before posting. A one-minute Reel can take a few minutes to render.
+
+## Tests
+```bash
+npm test
+```

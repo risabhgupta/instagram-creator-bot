@@ -1,0 +1,16 @@
+{
+  "theme": "aqua-current",
+  "handle": "@yourhandle",
+  "size": "4:5",
+  "thread": true,
+  "slides": [
+    { "layout": "cover", "kicker": "Kitchen storage", "title": "Your fridge door is *lying* to you", "body": "Where five everyday foods really belong." },
+    { "layout": "statement", "title": "The door is the *warmest* spot in the fridge", "body": "It meets room air every time you open it." },
+    { "layout": "compare", "left": { "label": "What we do", "text": "Milk in the door" }, "right": { "label": "What works", "text": "Milk at the back" } },
+    { "layout": "number", "number": "4°C", "title": "Keep the fridge at or below this", "body": "That is 40°F. A cheap thermometer will tell you." },
+    { "layout": "list", "title": "Fine in the *door*", "items": ["Ketchup and mustard", "Jam", "Pickles", "Soft drinks"] },
+    { "layout": "steps", "title": "The two-minute *reset*", "items": ["Move milk to the back", "Put raw meat on the lowest shelf", "Fill the door with condiments"] },
+    { "layout": "recap", "kicker": "Save this one", "title": "Fridge *map*", "items": ["Door: condiments", "Top: leftovers", "Back: milk", "Bottom: raw meat", "Drawers: fruit and veg"] },
+    { "layout": "cta", "title": "Send this to whoever puts milk in the *door*", "button": "Save for your next shop" }
+  ]
+}

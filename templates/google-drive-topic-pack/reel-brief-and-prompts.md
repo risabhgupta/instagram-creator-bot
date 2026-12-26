@@ -5,6 +5,8 @@
 **Format:** {{50-65}}-second full-bleed motion-first 9:16 vertical Instagram Reel (1080x1920), **{{VISUAL STYLE}}**. Finished runtime **≥50.0 s**.
 **Deliverable:** Brief and AI visual prompts. Generate layered keyframes in Nano Banana (or another image model), animate with a video model (Veo, Kling, Seedance, Runway) or the editor of choice, and upload the finished MP4 and cover to this folder.
 
+**Theme:** {{id from design/themes.json}} (from the brand brief)
+
 **Owner rules:** no slide-style / PowerPoint / card-deck beats; kinetic text integrated into the moving scene; safe zones `x 90-900, y 250-1440`; re-hooks at ~15 s and ~32 s.
 
 ---
@@ -42,6 +44,8 @@ Default to recognition hooks. Include at least two recognition formulas. Use a "
 
 ## 3. Storyboard ({{50-65}} s, 50-65 s Retention Architecture)
 
+Give each shot a layout (`full`, `split`, `wipe`, `pip`, `strips`) at the start of its Visual / motion cell. Default to `full`; change on a re-hook.
+
 | Time | Beat | Voiceover | On-screen text | Visual / motion | Camera / Transition Out | Continuity Anchor | Audio cue |
 |---|---|---|---|---|---|---|---|
 | 0:00-0:02 | Hook | {{...}} | {{kinetic, in-scene}} | {{motion from frame 0}} | {{camera move / match}} | {{subject, palette, hero object}} | {{...}} |
@@ -65,7 +69,7 @@ Plan 8-12 clips of 4-8 s each. No shot without meaningful motion for more than 2
 {{Full voiceover, ~150-165 words per minute, 125-175 words, ≥50.0 s}}
 ```
 
-Word count: {{n}}. Estimated length: {{s}} s (must be ≥50.0; target 50-65). Voice direction: {{tone, pace, emphasis}}. Micro-pauses before re-hooks at ~15 s and ~32 s.
+Word count: {{n}}. Estimated length: {{s}} s (must be ≥50.0; target 50-65). Voice direction: {{preset, tone, pace}}. Stressed words: {{one per sentence}}. `script-check.mjs` result: {{pass / warnings}}. Micro-pauses before re-hooks at ~15 s and ~32 s.
 
 ## 5. On-screen captions
 
@@ -82,6 +86,7 @@ Word count: {{n}}. Estimated length: {{s}} s (must be ≥50.0; target 50-65). Vo
 - **Palette:** {{hex codes}}
 - **Lighting:** {{direction, softness, colour temperature}}
 - **Lens feel:** {{e.g. 35mm, slight wide}}
+- **Surroundings:** set {{...}}; props {{...}}; moving air {{...}}; one imperfection {{...}}
 - **Background:** {{full-bleed world}}
 - **Characters / mascot:** {{character spec, if any}}
 - **Recurring hero object:** {{object, colour, material, scale}}
@@ -90,7 +95,7 @@ Word count: {{n}}. Estimated length: {{s}} s (must be ≥50.0; target 50-65). Vo
 ### Verbatim Continuity Block (paste unchanged into every scene and motion prompt)
 
 ```
-CONTINUITY: subject identity = {{...}}; palette = {{hex codes}}; lighting = {{direction, softness, colour temperature}}; lens feel = {{...}}; recurring hero object = {{...}}. Keep these identical to the master.
+CONTINUITY: subject identity = {{...}}; palette = {{hex codes}}; lighting = {{direction, softness, colour temperature}}; lens feel = {{...}}; surroundings = {{...}}; recurring hero object = {{...}}. Keep these identical to the master.
 ```
 
 Reference locking: Nano Banana 3 layered outputs (background / subject / foreground); Veo 3.1 Ingredients; Kling 3.0 Elements.
@@ -103,7 +108,7 @@ Generate text-free **full-bleed layered plates** (background / subject / foregro
 
 **Scene 1: Hook**
 ```
-Vertical 9:16 full-bleed moving-world plate for an Instagram Reel scene about {{topic}}. {{Subject and action}}. {{Environment filling the frame}}. {{Composition and camera}}. {{Lighting and materials}}. {{Style bible line}}. {{Layer note: background / subject / foreground; surface where kinetic text can later sit}}. CONTINUITY: subject identity = {{...}}; palette = {{...}}; lighting = {{...}}; lens feel = {{...}}; recurring hero object = {{...}}. No text, no letters, no logos, no watermarks.
+Vertical 9:16 full-bleed moving-world plate for an Instagram Reel scene about {{topic}}. {{Subject and action}}. {{Environment filling the frame}}. {{Composition and camera}}. {{Lighting and materials}}. {{Style bible line}}. {{Layer note: background / subject / foreground; surface where kinetic text can later sit}}. CONTINUITY: subject identity = {{...}}; palette = {{...}}; lighting = {{...}}; lens feel = {{...}}; surroundings = {{...}}; recurring hero object = {{...}}. No text, no letters, no logos, no watermarks.
 ```
 
 **Scene 2: {{Beat}}**
@@ -147,6 +152,8 @@ Vertical 9:16 Instagram Reel cover background for "{{topic}}". {{Subject}}. {{St
 ## 10. Audio and SFX notes
 
 - **Voice:** {{voice / TTS engine, settings}}; 125-175 words at 150-165 wpm.
+- **Ambience:** {{recording of the real place, or room / wind / water / city / rain}}; one natural sound left clear at {{time}}
+- **Caption style:** {{pop / karaoke / editorial}}
 - **Music:** {{mood, energy}}; licensed or platform library only; ducked 12-18 dB under the voice; energy shifts across acts.
 - **SFX map:** 0.5-1 s riser into ~15 s and ~32 s re-hooks, then hit/whoosh/drop on the transition; {{other beat -> sound}}.
 - **Loop:** last 1-2 s echo the opening word, motion or sting.

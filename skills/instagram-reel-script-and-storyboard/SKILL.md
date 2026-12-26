@@ -98,6 +98,8 @@ Then, if the visuals will be AI-generated or animated:
 
 Plan **8-12 clips of 4-8 s each** so a 50-65 s Reel stays in continuous motion.
 
+Name the **theme**, and give each shot a **layout** (`full`, `split`, `wipe`, `pip`, `strips`) and a **sound of the place**. Most shots are `full`; change layout on a re-hook. Write the voiceover with blank lines between beats and `[short pause]` before each re-hook, then run `node tools/script-check.mjs script.txt --theme <id>`.
+
 ## Output
 1. Locked nameable topic, then a hook options table with formula labels and the chosen one.
 2. Voiceover script in a fenced block, with word count and estimated length (≥50.0 s; target 50-65 s).

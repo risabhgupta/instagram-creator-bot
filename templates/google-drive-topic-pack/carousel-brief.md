@@ -4,6 +4,7 @@
 **Niche:** {{NICHE}}
 **Slides:** {{6-10}}
 **Size:** 1080x1350 (4:5) or 1080x1440 (3:4); all slides the same ratio; JPEG preferred, under ~8 MB each.
+**Theme:** {{id from design/themes.json}}
 **Style:** {{VISUAL STYLE, palette, fonts from the brand brief}}
 
 ---
@@ -20,16 +21,20 @@
 
 ## 2. Slides
 
-| Slide | Role | Headline (3-7 words) | Body (max ~25 words) | Visual | Image prompt (text-free plate, optional) |
+| Slide | Role and layout | Headline (3-7 words) | Body (max ~25 words) | Visual | Image prompt (text-free plate, optional) |
 |---|---|---|---|---|---|
-| 1 | Cover | {{hook, 6-8 words max}} | {{optional one-line promise}} | {{...}} | {{prompt}} |
-| 2 | Stake | {{why it matters}} | {{one sentence}} | {{...}} | {{prompt}} |
-| 3 | Value | {{...}} | {{...}} | {{...}} | {{prompt}} |
-| 4 | Value | {{...}} | {{...}} | {{...}} | {{prompt}} |
-| 5 | Value | {{...}} | {{...}} | {{...}} | {{prompt}} |
-| 6 | Value | {{...}} | {{...}} | {{...}} | {{prompt}} |
-| {{n-1}} | Recap | {{the whole thing as a list}} | {{...}} | {{...}} | {{prompt}} |
-| {{n}} | CTA | {{one action: save / send / comment keyword / follow}} | {{...}} | {{...}} | {{prompt}} |
+| 1 | Cover: `cover` | {{hook, 6-8 words max}} | {{optional one-line promise}} | {{...}} | {{prompt}} |
+| 2 | Stake: `statement` | {{why it matters}} | {{one sentence}} | {{...}} | {{prompt}} |
+| 3 | Value: `compare` | {{...}} | {{...}} | {{...}} | {{prompt}} |
+| 4 | Value: `number` | {{...}} | {{...}} | {{...}} | {{prompt}} |
+| 5 | Value: `photo` | {{...}} | {{...}} | {{...}} | {{prompt}} |
+| 6 | Value: `steps` | {{...}} | {{...}} | {{...}} | {{prompt}} |
+| {{n-1}} | Recap: `recap` | {{the whole thing as a list}} | {{...}} | {{...}} | {{prompt}} |
+| {{n}} | CTA: `cta` | {{one action: save / send / comment keyword / follow}} | {{...}} | {{...}} | {{prompt}} |
+
+---
+
+Layouts: `cover`, `statement`, `number`, `compare`, `list`, `steps`, `photo`, `quote`, `recap`, `cta`. Never the same one three times in a row. Render with `tools/carousel.mjs`.
 
 ---
 

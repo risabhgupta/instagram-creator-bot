@@ -11,7 +11,27 @@ It covers the whole journey, from creating a brand-new Instagram account to deli
 5. **Publish**: run pre-publish QA, post with a custom 3:4-safe cover, and pin a starter comment.
 6. **Grow**: amplify with Stories, optimise profile SEO and the grid, and iterate from 48-hour Insights.
 
-The workflow is a set of **12 reusable agent skills** plus a bot profile and operating instructions. It works with Grok Bot, Cursor, Claude, or any agent that can read `SKILL.md` files.
+The workflow is a set of **12 reusable agent skills**, a bot profile and operating instructions, a **design system** with eight themes, and **production tools** that render the results. It works with Grok Bot, Cursor, Claude, or any agent that can read `SKILL.md` files.
+
+---
+
+## Themes and tools
+
+Eight themes in [`design/`](design/README.md) each combine colour, type, surroundings, voice, ambience and grade, so a carousel and a Reel on the same topic feel like one brand. The tools in [`tools/`](tools/README.md) apply them:
+
+| Tool | Does |
+|---|---|
+| `carousel.mjs` | ten slide layouts with a ribbon that runs through the swipe |
+| `script-check.mjs` | checks a voiceover for length, rhythm and pauses, and prepares it for TTS |
+| `audio.mjs` | voice polish, ambience, sound effects, ducking, mastering to about -14 LUFS |
+| `captions.mjs` | three animated caption styles plus SRT |
+| `reel.mjs` | five moving layouts, transitions, themed grade and quality checks |
+
+```bash
+npm install
+npm install --no-save playwright && npx playwright install chromium
+npm run carousel -- examples/deck.json --theme type-poster
+```
 
 ---
 
@@ -93,6 +113,10 @@ instagram-creator-bot/
 ├── bot/
 │   ├── profile.json                 generic bot name and description
 │   └── instructions.md              standing operating manual: use all 12 skills in sequence
+├── design/                          themes.json, how to choose one, trend sources
+├── tools/                           carousel, script, audio, caption and Reel tools
+├── examples/                        sample deck and voiceover script
+├── tests/                           npm test
 ├── skills/
 │   ├── instagram-account-onboarding-and-delivery/SKILL.md
 │   ├── instagram-trend-research-and-content-ideas/SKILL.md
@@ -108,6 +132,7 @@ instagram-creator-bot/
 │   └── instagram-content-repurposing-and-series-kits/SKILL.md
 └── templates/
     └── google-drive-topic-pack/
+        ├── brand-brief.md
         ├── research-context.md
         ├── reel-brief-and-prompts.md
         ├── carousel-brief.md
