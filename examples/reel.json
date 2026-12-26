@@ -1,0 +1,41 @@
+{
+  "theme": "mono-signal",
+  "voice": { "voice": 5, "lang": "en", "speed": 0.93, "pause": 1.2 },
+  "pronounce": { "astra": "AE S T R AH", "openai's": "OW P AH N EY AY Z", "passcode": "P AE S K OW D", "passcodes": "P AE S K OW D Z" },
+  "hook": { "text": "It never *saw* the page", "until": 3 },
+  "captions": { "emphasis": ["passcode", "passcodes", "lips", "lip", "privacy", "page", "pen", "screen", "fingerprint", "paper", "shaky", "nonsense", "tested", "hide", "random"] },
+  "beats": [
+    { "id": "hook", "lines": [{ "text": "An AI read a reporter's note without seeing the page.", "say": "An AI red a reporter's note, without seeing the page.", "pause": 0.45 }],
+      "shots": [{ "scene": "pen-hidden", "transition": "whip" }] },
+    { "id": "clips", "lines": [{ "text": "You've probably seen the clips.", "speed": 1.05, "pause": 0.22 }, { "text": "People say OpenAI's new model, Astra, can steal your passcode, read your lips, and end AI privacy for good.", "speed": 1.05 }],
+      "shots": [
+        { "layout": "strips", "panels": [{ "scene": "phone-typing" }, { "scene": "lips" }, { "scene": "shredder" }] },
+        { "scene": "camera-eye", "at": "people" },
+        { "scene": "phone-typing", "at": "steal" },
+        { "scene": "lips", "at": "read", "caption": { "y": 1360 } },
+        { "scene": "shredder", "at": "and", "transition": "whip" }
+      ] },
+    { "id": "turn", "lines": [{ "text": "So reporters tested it.", "pause": 0.6 }], "sfx": [{ "type": "riser", "at": 0, "offset": -0.1, "gain": -6 }],
+      "shots": [{ "scene": "cameras-wake", "cues": { "on": "tested" }, "transition": "push" }] },
+    { "id": "passcodes", "lines": [{ "text": "First, passcodes.", "pause": 0.3 }, { "text": "When The Verge tried, the AI barely beat a random guess.", "speed": 1.03 }],
+      "shots": [{ "scene": "digits-spin" }] },
+    { "id": "clearer", "lines": [{ "text": "Clearer footage did better in other tests.", "speed": 1.03, "pause": 0.3 }, { "text": "So it's shaky, not harmless.", "pause": 0.55 }],
+      "shots": [{ "scene": "digits-lock", "cues": { "shake": "shaky" }, "options": { "hits": 3 }, "transition": "whip" }] },
+    { "id": "lips", "lines": [{ "text": "Then, lip reading.", "pause": 0.3 }, { "text": "One reporter got nonsense.", "pause": 0.3 }],
+      "shots": [{ "layout": "split", "panels": [{ "scene": "lips", "options": { "view": "side", "blur": 10 } }, { "scene": "lips", "options": { "view": "front" } }] }] },
+    { "id": "straight", "lines": [{ "text": "Another, filmed straight on, got about three words in four.", "pause": 0.75 }],
+      "shots": [{ "scene": "lips-score", "cues": { "count": "three" }, "options": { "hits": 3, "total": 4 }, "transition": "fade" }] },
+    { "id": "pen", "music": "quiet", "lines": [{ "text": "But then came the pen.", "speed": 0.95, "pause": 0.55 }, { "text": "A reporter wrote short sentences and kept the page out of view.", "pause": 0.4 }], "sfx": [{ "type": "riser", "at": 0, "offset": -0.15, "gain": -4 }],
+      "shots": [{ "scene": "pen-covered", "cues": { "cover": "kept" }, "options": { "text": "meet me at nine" } }] },
+    { "id": "worked", "lines": ["The AI wrote them back.", { "text": "Word for word.", "speed": 0.95, "pause": 0.3 }, { "text": "Several times.", "speed": 0.95, "pause": 0.65 }],
+      "shots": [{ "scene": "notes-copied", "cues": { "reveal": "word", "more": "several" }, "options": { "texts": ["meet me at nine", "the red door", "call me after six"] }, "caption": { "y": 290 }, "transition": "whip" }] },
+    { "id": "unlock", "lines": [{ "text": "So here's what changes.", "pause": 0.3 }, { "text": "In public, unlock with your face or fingerprint.", "pause": 0.3 }],
+      "shots": [{ "scene": "fingerprint", "cues": { "touch": "fingerprint" }, "caption": { "y": 480 } }] },
+    { "id": "cover", "lines": ["Cover your screen."], "shots": [{ "scene": "screen-cover" }] },
+    { "id": "hide", "lines": [{ "text": "And if you're writing something private, hide the pen, not just the page.", "pause": 0.6 }],
+      "shots": [{ "scene": "folder-cover", "cues": { "hide": "hide" }, "options": { "label": "private" }, "caption": { "y": 500, "from": "hide" }, "transition": "push" }] },
+    { "id": "send", "lines": [{ "text": "Send this to the friend who writes passwords on paper.", "pause": 0.45 }],
+      "shots": [{ "scene": "paper-plane", "cues": { "fold": "writes" }, "options": { "lines": ["my password", "is ••••••"] }, "caption": { "y": 1330 } }] },
+    { "id": "loop", "lines": [{ "text": "An AI may not need to see it.", "speed": 0.97 }], "shots": [{ "scene": "pen-hidden", "options": { "ends": "loop" } }] }
+  ]
+}

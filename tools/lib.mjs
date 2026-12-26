@@ -1,5 +1,6 @@
 import { readFileSync, mkdirSync, realpathSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
+import { createRequire } from "node:module";
 import { fileURLToPath } from "node:url";
 import { spawnSync } from "node:child_process";
 import opentype from "opentype.js";
@@ -80,3 +81,11 @@ export const contrast = (a, b) => {
   const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p);
   return (x + 0.05) / (y + 0.05);
 };
+
+/** Playwright from this project or a global install. */
+export function loadPlaywright() {
+  const req = createRequire(import.meta.url);
+  const roots = [undefined, spawnSync("npm", ["root", "-g"], { encoding: "utf8" }).stdout?.trim()];
+  for (const r of roots) try { return req(r ? join(r, "playwright") : "playwright"); } catch { /* try next */ }
+  fail("Playwright is needed to render slides and scenes: npm i --no-save playwright && npx playwright install chromium");
+}

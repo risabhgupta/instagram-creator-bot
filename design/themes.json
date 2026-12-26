@@ -290,7 +290,8 @@
       },
       "ambience": "none",
       "music": "minimal pulse, sub bass, 100 BPM",
-      "captions": "editorial"
+      "captions": "editorial",
+      "caption_highlight": "#FF5A2E"
     },
     "chrome-night": {
       "name": "Chrome Night",

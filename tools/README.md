@@ -10,6 +10,41 @@ npm install
 npm install --no-save playwright && npx playwright install chromium   # carousels only
 ```
 
+For the Reel maker's built-in voice, also run `pip install -r tools/requirements.txt` (Python 3.10+).
+
+## Quick route: a whole Reel from one file
+```bash
+node tools/make-reel.mjs examples/reel.json --preview --out output/my-reel
+node tools/make-reel.mjs examples/reel.json --out output/my-reel
+```
+`--preview` speaks the script and draws three moments from every scene into `preview.jpg`, in about a minute. The full run writes `reel.mp4`, `reel-cover.jpg` and `captions.srt`; it took 6 minutes on a 4-core machine. Later runs reuse finished scenes, so changing captions, music or one scene's text is much quicker. Changing the script speaks it again, which shifts the timing and redraws everything. Copy `examples/reel.json` to start; its claims are an example and must be checked before anyone posts them.
+
+A project is a theme plus **beats**. A beat has spoken `lines` and the `shots` shown while they are heard:
+```json
+{ "id": "turn", "lines": [{ "text": "So reporters tested it.", "pause": 0.6 }],
+  "shots": [{ "scene": "cameras-wake", "cues": { "on": "tested" }, "transition": "push" }] }
+```
+| Field | Meaning |
+|---|---|
+| line `say` | how to pronounce it when that differs from the caption ("red" for the past tense of "read") |
+| line `pause`, `speed` | seconds after the line; 1 is normal pace |
+| shot `at` | the word that starts this shot; `"word#2"` is its second use in the beat |
+| shot `cues` | what happens in the scene on which word |
+| shot `options` | the scene's own text and settings |
+| shot `layout`, `panels` | `split`, `strips`, `wipe` or `pip`, with one scene per panel |
+| shot `caption` | `{ "y": 480 }` moves captions off the subject; `"from": "word"` delays it |
+| shot or panel `file` | your own footage instead of a scene, with `from` in seconds |
+| beat `music` | `"quiet"` drops the beat out |
+| beat `sfx` | extra sounds: `[{ "type": "riser", "at": "word", "gain": -4 }]` |
+
+`node tools/make-reel.mjs --scenes` lists the animated scenes with their cues and options. They suit technology, privacy and writing topics. For other topics, use your own footage, or add a scene to `tools/scenes/library.js` from the parts in `kit.js` and list it in `catalog.mjs`. Scenes take their colours from the theme.
+
+**Voice.** `"voice": { "voice": 5 }` picks one of ten: 0-4 are higher, 5-9 lower. The model (Supertonic 3, OpenRAIL-M licence, which has use restrictions) downloads once, about 150 MB, checked against a fixed checksum, and then runs offline. `lang` accepts `en`, `hi` and others; words are timed exactly in English and estimated inside each line in other languages. `pronounce` teaches the timing step an unusual English word. To use a real recording, set `"voice": { "file": "me.wav", "heard": "transcript.json" }`.
+
+**Music** is generated and rights-free. Use `"music": { "file": "bed.wav" }` for your own, or `false` for none.
+
+Label a Reel with a synthetic voice as AI when you post it.
+
 ## 1. Carousel
 ```bash
 node tools/carousel.mjs examples/deck.json --theme paper-collage --out output/carousel
@@ -42,7 +77,7 @@ Hindi, Hinglish and `₹` work in slides and captions: any text the theme font c
 ```bash
 node tools/script-check.mjs examples/script.txt --theme aqua-current --mode tags --out output/tts.txt
 ```
-Checks length, hook, rhythm, numerals and pauses before you spend TTS credits. `--mode tags` keeps `[curious]`-style tags for engines that perform them. `--mode plain` removes them and turns pauses into punctuation, so no engine reads a tag aloud. This tool does not generate speech: record it, or use your TTS engine.
+Checks length, hook, rhythm, numerals and pauses before you spend TTS credits. `--mode tags` keeps `[curious]`-style tags for engines that perform them. `--mode plain` removes them and turns pauses into punctuation, so no engine reads a tag aloud. This tool does not generate speech: record it, use your TTS engine, or let `make-reel.mjs` speak it.
 
 ```bash
 node tools/audio.mjs voice.wav --theme aqua-current --music bed.wav --sfx sfx.json --out output/audio

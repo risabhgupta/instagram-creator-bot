@@ -34,6 +34,7 @@ A flat read loses people even when the words are good. Give every beat one inten
 - **Other engines:** put the direction in the instructions field if there is one, and strip the tags so they are not read aloud (`--mode plain`).
 - Generate 2-3 takes of the hook and payoff and choose by ear. Keep breaths and small imperfections.
 - Run `node tools/script-check.mjs script.txt --theme <id>` before generating, and fix every error.
+- No TTS engine? `tools/make-reel.mjs` has a built-in neural voice with exact English word timing. Use `say` for words it could misread, such as "read" in the past tense.
 
 ### 1.2 Voice presets
 `node tools/audio.mjs voice.wav --theme <id>` applies the theme's preset. Override with `--preset`.
