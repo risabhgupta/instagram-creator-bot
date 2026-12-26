@@ -44,7 +44,7 @@ export async function makeReel(p, { base, out, preview, log = console.log }) {
   if (r.seconds > 65) log("warning: longer than the 50-65 s target");
 
   if (preview) {
-    if (!r.clips.length) throw new Error("there are no scenes to preview");
+    if (!r.clips.length) throw new Error("every shot is footage, so there are no animated scenes to preview; run the full build");
     const tmp = mkdtempSync(join(work, "preview-")), sheet = join(out, "preview.jpg");
     try {
       (await stills(r.clips, p.theme)).forEach((b, i) => writeFileSync(join(tmp, `${String(i).padStart(3, "0")}.jpg`), b));
@@ -72,6 +72,7 @@ export async function makeReel(p, { base, out, preview, log = console.log }) {
 if (isMain(import.meta.url)) {
   const a = args(process.argv.slice(2), { out: 1, preview: "flag", scenes: "flag" });
   if (a.scenes) {
+    console.log('3D animation, only for projects with "look": "animated":');
     for (const [k, s] of Object.entries(SCENES)) console.log(`${k.padEnd(14)} ${s.about}${s.cues ? `; cues: ${Object.keys(s.cues).join(", ")}` : ""}${s.options ? `; options: ${s.options.join(", ")}` : ""}`);
   } else {
     if (!a._[0]) fail("usage: make-reel.mjs project.json [--out folder] [--preview] | --scenes");

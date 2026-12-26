@@ -15,6 +15,7 @@ const panels = s => s.panels ?? [s];
 export function validateProject(p, base = ".") {
   const errs = [], ids = new Set();
   if (!DESIGN.themes[p.theme]) errs.push(`theme must be one of ${Object.keys(DESIGN.themes).join(", ")}`);
+  if (p.look && !["film", "animated"].includes(p.look)) errs.push('look must be "film" (the default) or "animated"');
   if (!p.beats?.length) return [...errs, "beats are required"];
   if (p.voice?.file && !existsSync(resolve(base, p.voice.file))) errs.push(`voice file not found: ${p.voice.file}`);
   p.beats.forEach((b, i) => {
@@ -31,6 +32,7 @@ export function validateProject(p, base = ".") {
       for (const q of panels(s)) {
         if (q.file) { if (!existsSync(resolve(base, q.file))) errs.push(`${w}: clip not found: ${q.file}`); continue; }
         const c = SCENES[q.scene];
+        if (c && p.look !== "animated") { errs.push(`${w}: "${q.scene}" is 3D animation, and Reels must look like real film. Give a "file" with real or photorealistic footage, or set "look": "animated" if the owner asked for animation`); continue; }
         if (!c) { errs.push(`${w}: unknown scene "${q.scene}". Choose: ${Object.keys(SCENES).join(", ")}, or give a "file"`); continue; }
         for (const n of Object.keys(q.cues ?? {})) if (!(n in (c.cues ?? {}))) errs.push(`${w}: ${q.scene} has no cue "${n}"`);
         for (const n of Object.keys(q.options ?? {})) if (!c.options?.includes(n)) errs.push(`${w}: ${q.scene} has no option "${n}"`);

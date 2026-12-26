@@ -21,7 +21,7 @@ Eight themes in [`design/`](design/README.md) each combine colour, type, surroun
 
 | Tool | Does |
 |---|---|
-| `make-reel.mjs` | a whole Reel from one project file: voice, 3D animated scenes, music, captions and edit |
+| `make-reel.mjs` | a whole Reel from one project file and your clips: voice, music, captions and edit (3D animated scenes on request) |
 | `carousel.mjs` | ten slide layouts with a ribbon that runs through the swipe, plus Reel covers and Story frames |
 | `script-check.mjs` | checks a voiceover for length, rhythm and pauses, and prepares it for TTS |
 | `audio.mjs` | voice polish, ambience, sound effects, ducking, mastering to about -14 LUFS |
@@ -52,7 +52,7 @@ npm run make-reel -- examples/reel.json --preview
 ### 2. Import the skills and bot instructions
 - Add every folder in [`skills/`](skills/) (each contains a `SKILL.md`) to your agent's skills library.
 - Use [`bot/instructions.md`](bot/instructions.md) as the bot's standing instructions and [`bot/profile.json`](bot/profile.json) for its name and description.
-- Tell the bot to strictly follow all 12 skills for content guidance, prompting, publishing and iteration.
+- Tell the bot to strictly apply all 12 skills on every job and to cross-verify everything before calling it done.
 
 ### 3. Connect Google Drive and create the workspace
 - Connect Google Drive to your agent.
@@ -76,7 +76,7 @@ Blank templates are in [`templates/google-drive-topic-pack/`](templates/google-d
 ### 5. Generate the media
 - Open the prompts in Nano Banana or your preferred AI image/video model and generate the scene plates, cover, slides or clips.
 - Assemble and caption the Reel in your editor (CapCut, Canva, Remotion, FFmpeg, ...).
-- Or skip both steps: ask the bot to *"make the Reel here"*, and `tools/make-reel.mjs` builds an animated one with voice, music and captions.
+- Or skip the editor: ask the bot to *"make the Reel here"*, and `tools/make-reel.mjs` adds voice, music, captions and the edit to your real or photorealistic clips. Reels look like real film unless you ask for animation.
 - Upload the finished files (e.g. `<topic>-reel.mp4`, `<topic>-cover.png`) into the same Drive folder.
 
 ### 6. Publish with the bot

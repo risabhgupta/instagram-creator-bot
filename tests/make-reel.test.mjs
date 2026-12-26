@@ -34,6 +34,14 @@ test("project mistakes are named before anything renders", () => {
   assert.throws(() => plan(q, speak(q)), /"banana" is not spoken/);
 });
 
+test("animated scenes are refused unless the project asks for them", () => {
+  const p = project(); delete p.look;
+  assert.match(validateProject(p).join("\n"), /must look like real film/);
+  for (const b of p.beats) for (const s of b.shots) for (const q of s.panels ?? [s]) { delete q.scene; delete q.cues; delete q.options; q.file = "package.json"; }
+  assert.deepEqual(validateProject(p, ROOT), []);
+  assert.equal(plan(p, speak(p)).clips.length, 0);
+});
+
 test("every scene draws, moves and takes the theme's colours", async () => {
   const clips = Object.entries(SCENES).map(([scene, s]) => ({ scene, d: 4, lead: 0, frames: 1, size: [1080, 1920], options: {}, cues: Object.fromEntries(Object.entries(s.cues ?? {}).map(([k, v]) => [k, v * 4])) }));
   const a = await stills(clips, "mono-signal", [0.3, 0.7], 108), b = await stills(clips.slice(0, 1), "aqua-current", [0.3], 108);

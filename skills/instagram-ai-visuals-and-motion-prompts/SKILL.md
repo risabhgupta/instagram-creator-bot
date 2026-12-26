@@ -11,17 +11,59 @@ Produce scene images, consistent characters and animated clips for Instagram con
 - Reels are **full-bleed moving worlds**, not static plates with headline boxes.
 - Generate **layered plates** (background / subject / foreground) so the edit can add parallax.
 - Kinetic text is integrated into the scene later: attached to objects, revealed by camera moves, or placed on surfaces.
+- Every Reel shot follows **Film Look** (section 0): photorealistic people, objects and places, filmed like cinema.
 - Every scene prompt repeats a **Verbatim Continuity Block**.
 - Plan **8-12 clips of 4-8 s each** for a 50-65 s Reel.
 
 Card layouts and reserved negative-space headline bands belong on carousels, static posts, covers, or when the owner explicitly requests them.
 
+## 0. Film Look (every Reel and Reel cover)
+A viewer should believe a camera was there. This is mandatory unless the owner explicitly asks for an animated Reel.
+
+**Source, in this order:** the owner's own footage; licensed live-action stock; photorealistic AI video. Film hands, faces, food and proof for real whenever possible.
+
+**People ("avatars")**
+- Photorealistic adults with natural skin texture, pores, stray hair, uneven features, real fabric and believable weight. No waxy skin, perfect symmetry or fixed stare.
+- Cast one lead and keep face, hair, wardrobe and age identical in every shot, using a character sheet as reference.
+- Direct behaviour, not poses: "she rereads the line, exhales, folds the paper".
+- An AI person is an invented one. Never copy a real person's face or voice without their consent, and never present an AI person as a real customer, expert or witness.
+- For a speaking shot, check lip sync frame by frame. If it slips, use a cutaway and voiceover.
+
+**Objects and places**
+- Real materials at real scale: scratched metal, creased paper, fingerprints on glass. Correct contact shadows, reflections and gravity.
+- Real, lived-in locations with practical light sources in frame.
+- Add interface text and labels in the edit, tracked to the object.
+
+**Cinematography.** Every shot in the storyboard names all six:
+| Choice | Use |
+|---|---|
+| Shot size | wide, medium, close-up, insert. Change size or angle at every cut |
+| Lens | 24-35mm for place, 50mm for people, 85mm for faces, macro for detail |
+| Camera move | one motivated move: dolly, slow push, handheld, tracking, rack focus, or locked off with action |
+| Light | one motivated key (window, lamp, street), with its direction and colour; let shadows fall |
+| Depth | foreground, subject and background; shallow focus on close shots |
+| Blocking | what the person does and where they move |
+
+- Cover each beat like a film scene: establish the place, show the action, cut to a detail or reaction.
+- Keep screen direction and eyelines consistent (180-degree rule). Cut on action.
+- Shoot or prompt 24 fps with natural motion blur (180-degree shutter), then deliver at 30 fps.
+- Apply one restrained grade with natural skin, soft highlights and light grain. No neon glow, HDR halos or beauty filter.
+
+**Prompt pattern**
+```
+Live-action film still, vertical 9:16. {{shot size}} of {{person or object, with physical detail}} {{doing one action}} in {{real place}}. {{lens}}, {{aperture / depth}}, {{camera height and angle}}. Lit by {{motivated source, direction, colour}}. {{Foreground / background}}. Natural skin and material texture, slight imperfections, natural film grain. CONTINUITY: {{verbatim block}}. Photorealistic photography; no illustration, no 3D render, no text, no logos.
+```
+
+**Reject and redo a shot if** it looks drawn, rendered or plastic; hands, teeth, eyes or reflections break; objects melt or change size; feet slide; the face changes between shots; or the light contradicts the previous shot.
+
+If you have neither footage nor a photorealistic generator, tell the owner and hand over the shot list and prompts. Do not fill the gap with animation.
+
 ## 1. Lock the visual system first
 Write a short style bible before generating anything and reuse it verbatim in every prompt:
-- Style family and render look (e.g. bright 3D clay render, flat vector, editorial photo, paper collage). High-contrast light editorial and neo-brutalist grid styles work alongside dark styles, so the palette can vary by topic while type, layout and cover system stay recognisable.
+- Style family. **Reels and Reel covers are always live-action film (section 0).** Carousels and static posts may use others (e.g. editorial photo, flat vector, paper collage). High-contrast light editorial and neo-brutalist grid styles work alongside dark styles, so the palette can vary by topic while type, layout and cover system stay recognisable.
 - Palette with hex codes, lighting (direction, softness, colour temperature), background treatment.
 - Line/shape language, texture, camera feel / lens.
-- Recurring mascot/character description (see section 3) and a recurring hero object.
+- Recurring lead person (Reels) or character (carousels), described as in section 3, and a recurring hero object.
 - Aspect ratio and resolution for each asset type: 9:16 for Reel scenes and covers, 4:5 or 3:4 for carousel/feed, 9:16 for Stories.
 Build a **master image** first (style + character + palette), get it approved, then branch each scene 1-2 edits from the master. Long chains of sequential edits soften detail.
 
@@ -69,7 +111,8 @@ Describe what IS present rather than what is absent; keep negatives for clean ex
 
 For **carousels, static posts and covers**, clean negative space for a title is still appropriate. For **Reels**, fill the frame; do not leave a top headline band or a bottom caption band as empty cards.
 
-## 3. Character / mascot consistency
+## 3. Character consistency
+Reels use a photorealistic person. Mascots are for carousels and static posts only.
 - Create a **character spec** first: name, species/type, face shape, eyes, colours, outfit, accessories, proportions, personality, signature pose. Get approval before generating many scenes.
 - Generate a **character sheet**: front, 3/4, side, back, plus an expression row (neutral, happy, surprised, confused, worried), neutral background, evenly lit.
 - In every scene prompt, pass the sheet (and/or master) as a reference image and **repeat the full identity block** inside the Continuity Block.
@@ -97,7 +140,7 @@ Lock identity, framing, aspect ratio and composition in the still first. The mot
 
 Example:
 ```
-Slow push-in on the mascot as they lift the lid off the steaming pot; steam rises and kitchen lights pulse gently. Ends on the open pot centred, matching the next shot's first frame. CONTINUITY: subject identity = ...; palette = ...; lighting = ...; lens feel = ...; recurring hero object = the copper pot. No new text, no morphing, no extra objects.
+Slow push-in, 50mm, on the home cook as she lifts the lid off the steaming pot; steam rises through warm window light from the left. Ends on the open pot centred, matching the next shot's first frame. CONTINUITY: subject identity = ...; palette = ...; lighting = ...; lens feel = ...; recurring hero object = the copper pot. No new text, no morphing, no extra objects.
 ```
 
 Rules:
@@ -115,7 +158,7 @@ Plan the handoff in the storyboard's Camera / Transition Out column:
 - **First/last frame transitions:** design clip N's last frame to become clip N+1's first frame.
 - **Frame chaining:** seed clip N+1's first frame with clip N's last frame (image-to-video start frame).
 - **Whip / push-through:** camera travels through a foreground object into the next world.
-- **Object morphs:** the hero object transforms into the next beat's subject, with identity locked by the continuity block.
+- **Object match:** cut from the hero object to a similar shape in the next beat. Avoid morphs in Reels; they break the film look.
 
 Avoid hard cuts onto a static card, a freeze, or a new unrelated plate.
 
@@ -128,6 +171,7 @@ For each Reel scene, prefer three layers:
 Production can then push, drift and parallax even when a model returns a still. A single flat plate with a headline box is a slide, not a Reel scene.
 
 ## 6. Quality check (look at every asset)
+- Film Look passed on every Reel shot; nothing on the reject list.
 - Character identical across scenes (face, colours, outfit, proportions).
 - Continuity Block present and identical in every prompt.
 - Style, palette, lighting direction and lens feel consistent with the master.
