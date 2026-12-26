@@ -23,7 +23,7 @@ For animated projects, `--preview` speaks the script and draws three moments fro
 ```json
 "shots": [{ "file": "clips/01-desk-close-up.mp4", "from": 0.5, "transition": "cut" }]
 ```
-Set `"look": "animated"` only when the owner asks for an animated Reel, as the example does. The tool cannot judge whether a clip looks real, so check each one.
+Set `"look": "animated"` only when the owner asks for an animated Reel, as the example does. A film project is one full-frame story, so it accepts only `cut` and `fade`, and no panels. The build also stops if a clip is a picture, or a picture with only a zoom or pan: people or objects must really move. The tool cannot judge whether a clip looks real, so check each one.
 
 A project is a theme plus **beats**. A beat has spoken `lines` and the `shots` shown while they are heard:
 ```json
@@ -135,7 +135,7 @@ Paths are relative to the JSON file. Shot durations must add up to the audio len
 
 Transitions: `cut`, `whip`, `push`, `zoom`, `reveal`, `fade`. The theme's grade and light grain are applied; turn them off with `"grade": false` or `"grain": false`.
 
-It refuses anything under 50 s unless you pass `--draft`, reports frozen stretches of 2.5 s or more, and writes a contact sheet plus first and last frames to `qc/`. Look at them before posting. A one-minute Reel can take a few minutes to render.
+It refuses anything under 50 s unless you pass `--draft`, reports frozen stretches of 2.5 s or more, and writes a contact sheet, the frames either side of every cut (`cuts.jpg`), and the first and last frames to `qc/`. It refuses pictures, and clips that are only a picture with a zoom or pan. Look at them before posting. A one-minute Reel can take a few minutes to render.
 
 ## 6. Final checks
 ```bash

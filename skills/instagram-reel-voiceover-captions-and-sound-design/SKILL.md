@@ -186,3 +186,27 @@ ffprobe -v error -show_entries format=duration -of csv=p=0 master.wav
 - **Pause-anchored word timing:** When `faster-whisper` is unavailable, run 10 ms RMS energy VAD on each beat WAV to detect internal silence islands (`>140 ms`) and align script clauses to actual speech islands before distributing word timestamps so `<short pause>` beats never drift.
 - **Layered UI foley SFX:** Avoid bare single sine-wave beeps. Layer harmonic overtones, short attack transients, and subtle stereo panning, high-passed at 160 Hz, before sidechain ducking and two-pass `loudnorm` (`I=-14`, `TP=-1.5`).
 - **Kinetic in-scene captions:** Caption type travels with the moving scene. A static caption bar that reads like a slide fails this guardrail.
+
+## Text and layout alignment
+Applies to every artifact with text: Reels, covers, carousels, Stories and documents.
+
+**Place it**
+- Choose one alignment per frame: everything centred on the frame's true middle (x 540 of 1080), or everything starting on one left edge. Never mix them, and never judge the middle from the safe area, which is lopsided.
+- To stay clear of the buttons on the right, make centred text narrower on both sides. Do not slide it left.
+- Stacked lines share one axis and even spacing. Numbers, icons and labels in a row share one baseline or one centre line.
+- Break lines by meaning and balance their lengths. No single word alone on a line, unless it is the punchline.
+- Text on an object (label, screen, sign) is centred in that object, follows its angle, and keeps clear space of at least half its letter height on every side.
+
+**Keep it clean**
+- Nothing is cut by the frame, a crop or an object. Nothing touches: keep at least 27 px between text and any edge, and 8 px between neighbouring boxes.
+- Captions never cover a face, hands doing the action, a label or a screen that matters. Move the caption, not the subject.
+- Reserve the full space from the start. When a word or number appears, nothing already on screen may shift. Show words still to come dimmed, never as an invisible gap.
+- Settled text stays perfectly still. Move it in, then stop it; no drifting or shimmering.
+- Contrast is at least 4.5:1, or 3:1 for large type, against what is really behind it in every frame.
+- Caption lines hold at most about 26 characters and two lines, with one consistent size per style.
+
+**Check it**
+1. The tools centre captions and refuse text outside the safe area. `carousel.mjs` names any block that is out of line.
+2. Open the hook, one frame per caption position, every label, the cover and the last frame at full size. Compare the space left and right of the text.
+3. For text added in another editor or by an AI model, draw a line down x 540 and measure. More than about 10 px off is a fail.
+4. If anything is off, fix it and look again. Never hand over a file with known misaligned text.

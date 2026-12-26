@@ -1,10 +1,11 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { mkdtempSync, readFileSync, rmSync } from "node:fs";
+import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { spawnSync } from "node:child_process";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { basename, join } from "node:path";
 import { AMBIENCE } from "../tools/synth.mjs";
-import { DESIGN, ROOT, contrast, run, theme } from "../tools/lib.mjs";
+import { DESIGN, ROOT, contrast, font, run, theme } from "../tools/lib.mjs";
 import { STYLES, buildAss, checkWords, group } from "../tools/captions.mjs";
 import { VOICE, build } from "../tools/audio.mjs";
 import { analyse, prepare } from "../tools/script-check.mjs";
@@ -90,4 +91,20 @@ test("reel keeps its timeline across transitions and catches a frozen shot", t =
   assert.match(go([shot("full", ["move.mp4"], "cut"), shot("full", ["still.mp4"], "cut", 3.5)]).problems.join(), /nothing moves/);
   assert.throws(() => assemble({ theme: "meadow", shots: [shot("full", ["move.mp4"])] }, { base: d, out: join(d, "x.mp4") }), /minimum is 50 s/);
   assert.match(validateReel({ shots: [shot("pip", ["move.mp4"])] }, d).errs.join(), /needs 2/);
+});
+
+test("captions and hooks sit in the true centre and never leave a hole", t => {
+  const d = tmp(t), fonts = join(d, "fonts"); mkdirSync(fonts);
+  const words = "Send this to the friend who writes passwords on paper".split(" ").map((word, i) => ({ word, start: 1 + i * 0.4, end: 1.3 + i * 0.4 }));
+  for (const [style, theme_] of [["editorial", "mono-signal"], ["pop", "type-poster"], ["karaoke", "clay-home"]]) {
+    const th = theme(theme_), { ass } = buildAss(words, th, { style, hook: "It never *saw* the page", hookEnd: 1 }), f = join(d, `${style}.ass`); writeFileSync(f, ass);
+    for (const k of [th.fonts.display, th.fonts.body]) copyFileSync(font(k).path, join(fonts, basename(font(k).path)));
+    for (const at of [0.5, 1.5, 2.3, 3.1, 4.1]) {
+      const o = spawnSync("ffmpeg", ["-v", "error", "-f", "lavfi", "-i", "color=black:s=1080x1920:r=10:d=6", "-vf", `ass=${f}:fontsdir=${fonts},select='eq(n,${Math.round(at * 10)})',format=gray`, "-frames:v", "1", "-f", "rawvideo", "-"], { maxBuffer: 1 << 24 }).stdout;
+      let a = 1080, b = 0; o.forEach((v, k) => { if (v > 60) { a = Math.min(a, k % 1080); b = Math.max(b, k % 1080); } });
+      assert.ok(b > a, `${style} at ${at}: no text`); assert.ok(Math.abs((a + b) / 2 - 540) <= 12, `${style} at ${at}: centre is ${(a + b) / 2}`);
+      assert.ok(a >= 80 && b <= 1000);
+    }
+  }
+  assert.throws(() => buildAss(words, theme("mono-signal"), { places: [{ start: 0, end: 9, y: 1700 }] }), /safe area/);
 });

@@ -62,7 +62,7 @@ S['notes-copied'] = async (cue, opt) => {
       const a = more + (i - 1) * .32, q = eo(a, a + .4, t); P[i].visible = q > 0;
       P[i].position.set((i === 1 ? -.06 : .08) * q, mix(2.2, .02, q), mix(1.2, .55, q) + i * 1.22); P[i].rotation.y = (i === 1 ? .09 : -.07) * q; P[i].tex.draw(texts[i] ?? texts[0], 1, SOFT);
     }
-    const u = ss(more - .35, more + .55, t); look(c, [mix(.5, 0, ss(0, d, t)), mix(7.4, 11.6, u), mix(3.2, 4.6, u)], [0, 0, mix(-.35, .95, u)], 27);
+    const u = ss(more - .35, more + .55, t); look(c, [mix(.5, 0, ss(0, d, t)), mix(7.9, 13.2, u), mix(3.2, 4.6, u)], [0, 0, mix(-.5, .42, u)], 27);
     return { s, c };
   };
 };
@@ -72,7 +72,7 @@ S['folder-cover'] = async (cue, opt) => {
   const s = stage(), c = cam(), w = await writer(), p = page(1.6, 1.5), lo = folder(2.5, .62), hi = folder(2.9, 1.78), h = cue('hide');
   p.position.set(0, .01, 0); p.tex.draw('', 0); lo.position.set(0, 0, 1); hi.children[2].visible = false; s.add(w, p, lo, hi);
   const lb = canvasTex(640, 260, g => { g.fillStyle = RED; g.fillRect(0, 0, 640, 260); g.fillStyle = ON_RED; g.font = '600 190px Hand, Fallback'; g.textAlign = 'center'; g.fillText(opt('label', 'private'), 320, 185, 580); }); lb.draw();
-  mesh(new T.PlaneGeometry(1.25, .51), new T.MeshStandardMaterial({ map: lb.t, roughness: .7 }), [.1, .95, .031], hi);
+  mesh(new T.PlaneGeometry(1.25, .51), new T.MeshStandardMaterial({ map: lb.t, roughness: .7 }), [.3, .95, .031], hi);
   return (t, d) => {
     s.userData.tick(t + 2); w.go(t + 1.1);
     const k = eo(h - .05, h + .6, t), X = wsm(t + 1.1) * .4 * (1 - k);
@@ -144,7 +144,7 @@ S['digits-spin'] = async () => {
   const o = await phoneScene({ kp: [-4, 7, -5.5], rim: 120, key: 240 }), ti = tiles(o.s, .1, -1), pl = new T.PointLight(0xffffff, 9, 9, 1.6); pl.position.set(1, 2.6, -3.4); o.s.add(pl);
   return (t, d) => {
     o.s.userData.tick(t); o.tap(t, 2.4); ti.forEach((x, i) => { digit(x, t, i, 9 - i); x.position.y = 2.35 + .03 * Math.sin(t * 3 + i); });
-    const a = mix(-.42, .34, ss(0, d, t)); look(o.c, [Math.sin(a) * -6.4, 1.95, -Math.cos(a) * 6.4], [0, 1.5, 0], 31);
+    const a = mix(-.42, .34, ss(0, d, t)); look(o.c, [Math.sin(a) * -7.4, 1.95, -Math.cos(a) * 7.4], [0, 1.5, 0], 31);
     return { s: o.s, c: o.c, over: brackets(t) };
   };
 };
@@ -160,7 +160,7 @@ S['digits-lock'] = async (cue, opt) => {
       if (on) { x.tex.draw('✓', true); x.rotation.x = 0; } else digit(x, t, i, 9);
       x.rotation.z = k * .13 * Math.sin(t * 34 + i * 2); x.position.x = (i - 1.5) * .5 + k * .025 * Math.sin(t * 41 + i); x.position.y = 2.35 + (on ? .05 * Math.exp(-u * 6) * Math.sin(u * 30) : 0);
     });
-    look(o.c, lerp3([1.7, 2.1, 6.4], [.35, 1.95, 5.6], ss(0, d, t)), [0, 1.52, 0], 31);
+    look(o.c, lerp3([1.7, 2.1, 7.8], [.35, 1.95, 7.1], ss(0, d, t)), [0, 1.52, 0], 31);
     return { s: o.s, c: o.c };
   };
 };
