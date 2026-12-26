@@ -56,8 +56,10 @@ function layout(words, f, st) {
   for (let em = st.em; em >= st.min; em -= 4) {
     const one = f.width(words.join(" "), em);
     if (one <= MAXW) return { em, lines: [words.map((_, i) => i)] };
-    const r = wrap(words, s => f.width(s, em), st.lines);
-    if (r.w <= MAXW) return { em, lines: r.lines };
+    for (let n = 2; n <= st.lines; n++) {
+      const r = wrap(words, s => f.width(s, em), n);
+      if (r.w <= MAXW) return { em, lines: r.lines };
+    }
   }
   throw new Error(`caption is too wide even at the smallest size: "${words.join(" ")}"`);
 }
@@ -90,7 +92,7 @@ export function buildAss(input, t, { style, hook, hookEnd = 2.6, places = [], em
   const { display, body: text } = t.fonts, order = [style === "karaoke" ? text : display];
   const disp = loadFont(display), body = loadFont(order[0]);
   // The highlight must read against a black outline on any footage.
-  const p = t.palette, hi = [p.accent, p.second, p.surface].find(c => contrast(c, "#000000") >= 8 && contrast(c, "#ffffff") > 1.25) ?? "#FFD84D";
+  const p = t.palette, hi = t.caption_highlight ?? [p.accent, p.second, p.surface].find(c => contrast(c, "#000000") >= 8 && contrast(c, "#ffffff") > 1.25) ?? "#FFD84D";
   const caseOf = s => (st.upper ? s.toUpperCase() : s), keys = new Set(emphasis.map(e => e.toLowerCase()));
   const bare = s => s.toLowerCase().replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{M}\p{N}]+$/gu, "");
   const styleLine = (n, f, em, o, sh) => `Style: ${n},${f.family},${f.fs(em)},&H00FFFFFF,&H00FFFFFF,&H00101010,&H78000000,${f.bold ? -1 : 0},0,0,0,100,100,0,0,1,${o},${sh},2,${LEFT},${1080 - RIGHT},0,1`;
@@ -135,7 +137,7 @@ ScaledBorderAndShadow: yes
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-${styleLine("Cap", body, st.em, style === "pop" ? 7 : 5, 3)}
+${styleLine("Cap", body, st.em, { pop: 7, editorial: 8 }[style] ?? 5, 3)}
 ${styleLine("Hook", disp, 168, 7, 4)}
 
 [Events]

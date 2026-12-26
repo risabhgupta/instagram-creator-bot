@@ -30,6 +30,17 @@ Published guides vary slightly; when unsure, use the more conservative box. Safe
 Cover / profile grid: the grid shows a 3:4 tile, i.e. the middle 1080x1440 of a 1080x1920 cover, cutting rows 0-239 and 1680-1919. Keep cover text and key graphics within rows ~280-1640 and clear of the bottom corners where grid icons sit.
 
 ## 0. Fast path: the repository tools
+
+### Make the whole Reel here
+When the owner asks for a finished Reel and has no footage, use `tools/make-reel.mjs` (format in `tools/README.md`):
+1. Finish the research and the script first. Every spoken claim needs a source in `research-context.md`.
+2. Copy `examples/reel.json` and write one beat per idea. Start shots and cues on the spoken word they illustrate.
+3. Choose scenes with `node tools/make-reel.mjs --scenes`. If none fits the topic, ask for footage or build a new scene; never force an unrelated one.
+4. Run `--preview` and look at every scene. Fix cropped subjects, and move captions off faces, labels and screens with `caption`.
+5. Render, run `qc.mjs`, then look at the hook, each cue moment and the last frame at full size.
+6. Tell the owner what you could not check: you cannot hear the voice, and invented props (digits, notes, scores) are illustrations. Ask them to listen once and to turn on Instagram's AI label.
+
+### Assemble clips that already exist
 When this repository is available and the clips exist, use `tools/` first (see `tools/README.md`) and hand-build only what it cannot do:
 1. `audio.mjs` for voice polish, ambience, ducking and mastering.
 2. `captions.mjs` for themed kinetic captions and the frame-0 hook.

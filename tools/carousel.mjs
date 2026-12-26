@@ -2,10 +2,8 @@
 // Render a themed Instagram carousel from a deck JSON. See tools/README.md for the format.
 import { readFileSync, writeFileSync, existsSync, readdirSync, rmSync } from "node:fs";
 import { dirname, extname, join, resolve } from "node:path";
-import { createRequire } from "node:module";
 import { pathToFileURL } from "node:url";
-import { spawnSync } from "node:child_process";
-import { DESIGN, args, ensureDir, fail, font, isMain, missing, theme } from "./lib.mjs";
+import { DESIGN, args, ensureDir, fail, font, isMain, loadPlaywright, missing, theme } from "./lib.mjs";
 
 const W = 1080, SIZES = { "4:5": 1350, "3:4": 1440, "9:16": 1920 };
 const REQUIRED = {
@@ -165,13 +163,6 @@ function fitAndCheck(H) {
     if (r.left < 60 || r.right > 1020 || r.top < 60 || r.bottom > H - (H === 1920 ? 660 : 130)) errs.push(`"${el.textContent.slice(0, 40)}" leaves the margins`);
   }
   return errs;
-}
-
-function loadPlaywright() {
-  const req = createRequire(import.meta.url);
-  const roots = [undefined, spawnSync("npm", ["root", "-g"], { encoding: "utf8" }).stdout?.trim()];
-  for (const r of roots) try { return req(r ? join(r, "playwright") : "playwright"); } catch { /* try next */ }
-  fail("Playwright is needed to render slides: npm i --no-save playwright && npx playwright install chromium");
 }
 
 export async function render(deck, { base, out, themeId }) {
